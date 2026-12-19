@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "hf_endpoint": "https://hf-mirror.com",
+  "target_total_tokens": 320000000,
+  "total_train_tokens": 290124968,
+  "total_val_tokens": 1503242,
+  "val_bin_path": "/root/dynareason/artifacts/core_v3/open_qwen_shards/val.bin",
+  "val_sha256": "438a4778a84d6e2fca8061e24a6fab05100d5c35ee57274b6a5eddee65cda7b2",
+  "total_13gram_leaks_dropped": 0,
+  "residual_eval_leakage_rate": 0.0,
+  "tokenizer_json": "/root/dynareason/artifacts/core_v3/open_qwen_shards/tokenizer.json",
+  "vocab_size": 32768,
+  "sources": {
+    "qwen3_235b_infinity": {
+      "repo": "nebius/Qwen3-235B-Instruct-Infinity-Instruct-0625",
+      "train_tokens": 64000855,
+      "val_tokens": 251479,
+      "dropped_13gram_leaks": 0,
+      "parquets_used": 1
+    },
+    "magpie_qwen2_zh": {
+      "repo": "Magpie-Align/Magpie-Qwen2-Pro-200K-Chinese",
+      "train_tokens": 40882109,
+      "val_tokens": 250807,
+      "dropped_13gram_leaks": 0,
+      "parquets_used": 1
+    },
+    "magpie_qwen25_en": {
+      "repo": "Magpie-Align/Magpie-Qwen2.5-Pro-300K-Filtered",
+      "train_tokens": 48000474,
+      "val_tokens": 250470,
+      "dropped_13gram_leaks": 0,
+      "parquets_used": 1
+    },
+    "fineweb_edu_zh_45": {
+      "repo": "opencsg/Fineweb-Edu-Chinese-V2.1",
+      "train_tokens": 41240243,
+      "val_tokens": 250408,
+      "dropped_13gram_leaks": 0,
+      "parquets_used": 14
+    },
+    "opencoder_fineweb_code": {
+      "repo": "OpenCoder-LLM/opc-fineweb-code-corpus",
+      "train_tokens": 48000369,
+      "val_tokens": 250004,
+      "dropped_13gram_leaks": 0,
+      "parquets_used": 1
+    },
+    "core_v3_bash_ontology_native": {
+      "repo": "local:bash_multiturn_factory+pretrain_shard_factory+opencoder_seeds",
+      "train_tokens": 48000918,
+      "val_tokens": 250074,
+      "dropped_13gram_leaks": 0
+    }
+  },
+  "shards": [
+    {
+      "shard_id": 0,
+      "bin_path": "/root/dynareason/artifacts/core_v3/open_qwen_shards/shard_0.bin",
+      "num_tokens": 96638026,
+      "bytes": 193276052,
+      "sha256": "8420df1c1f958d78ed2c9a16dc85f9df74e060578815c04210808d834789a36d"
+    },
+    {
+      "shard_id": 1,
+      "bin_path": "/root/dynareason/artifacts/core_v3/open_qwen_shards/shard_1.bin",
+      "num_tokens": 96750509,
+      "bytes": 193501018,
+      "sha256": "ba4ccb6ee7dccfcca463940259966c1de464cbd7ce759b9700af1daeebf5c13c"
+    },
+    {
+      "shard_id": 2,
+      "bin_path": "/root/dynareason/artifacts/core_v3/open_qwen_shards/shard_2.bin",
+      "num_tokens": 96736433,
+      "bytes": 193472866,
+      "sha256": "80d99c2d185f7837f7a17457cb22549a68c57fbc5fa9367ff06e5d3c6bdf8d45"
+    }
+  ],
+  "wall_seconds": 329.36
+}
