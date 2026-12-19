@@ -1,0 +1,57 @@
+{
+  "tokenizer": {
+    "out_dir": "/root/dynareason/artifacts/core_v2/tokenizer",
+    "tokenizer_json": "/root/dynareason/artifacts/core_v2/tokenizer/tokenizer.json",
+    "tokenizer_sha256": "43f7af8111c25745ad06e44ff96b79b9de01006e9204dda035db25e471816472",
+    "target_vocab_size": 40960,
+    "actual_vocab_size": 40960,
+    "special_token_count": 16,
+    "wall_seconds": 2.49
+  },
+  "compression_benchmark": {
+    "core_v2_vocab": 40960,
+    "qwen_vocab": 248070,
+    "domains": {
+      "zh_logic": {
+        "chars": 159,
+        "core_v2_tokens": 102,
+        "core_v2_chars_per_tok": 1.559,
+        "qwen_tokens": 102,
+        "qwen_chars_per_tok": 1.559,
+        "token_ratio_v2_over_qwen": 1.0
+      },
+      "en_tech": {
+        "chars": 383,
+        "core_v2_tokens": 71,
+        "core_v2_chars_per_tok": 5.394,
+        "qwen_tokens": 68,
+        "qwen_chars_per_tok": 5.632,
+        "token_ratio_v2_over_qwen": 1.0441
+      },
+      "shell_tool": {
+        "chars": 393,
+        "core_v2_tokens": 123,
+        "core_v2_chars_per_tok": 3.195,
+        "qwen_tokens": 125,
+        "qwen_chars_per_tok": 3.144,
+        "token_ratio_v2_over_qwen": 0.984
+      },
+      "code_multi": {
+        "chars": 449,
+        "core_v2_tokens": 115,
+        "core_v2_chars_per_tok": 3.904,
+        "qwen_tokens": 134,
+        "qwen_chars_per_tok": 3.351,
+        "token_ratio_v2_over_qwen": 0.8582
+      }
+    },
+    "overall": {
+      "chars": 1384,
+      "core_v2_tokens": 411,
+      "core_v2_chars_per_tok": 3.367,
+      "qwen_tokens": 429,
+      "qwen_chars_per_tok": 3.226,
+      "token_ratio_v2_over_qwen": 0.958
+    }
+  }
+}
