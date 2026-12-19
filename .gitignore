@@ -27,9 +27,9 @@ zig-out/
 *.ckpt
 *.dkw
 *.dkwp
-models/
-checkpoints/
-artifacts/
+/models/
+/checkpoints/
+/artifacts/
 
 # Local secrets & environment configs (never commit)
 .env
