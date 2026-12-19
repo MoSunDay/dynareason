@@ -1,0 +1,14 @@
+{
+  "arch_version": "dynareason-v2-onto-moe-v1",
+  "compatible_core_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+  "full_bytes_len": 14592,
+  "full_bytes_sha256": "9ad0e3822565b78f2151b8e04455686509d30b03e486730f742fffc00a8ce01d",
+  "full_kb_sha256": "53f4df0a28468c562246d253c47e6ac53928379cdf97a87d0b479a4ee72ee94a",
+  "full_payload_sha256": "200830336f1a6a8ceb55655ffa7c9605d4dcd06560ba97e261404e429bcdb2d8",
+  "merged_kb_sha256": "127c4776cb9c3ec0c838098440e64e6609680639fd06aa9223c44b03df36589f",
+  "patch_base_kb_sha256": "53f4df0a28468c562246d253c47e6ac53928379cdf97a87d0b479a4ee72ee94a",
+  "patch_bytes_len": 8704,
+  "patch_bytes_sha256": "8e8120f471ac8c060a6d1eece87b3d6765f46354ea821bfedb0a8b698ad34f65",
+  "patch_target_kb_sha256": "127c4776cb9c3ec0c838098440e64e6609680639fd06aa9223c44b03df36589f",
+  "spec": "dkw-v2-golden-v1"
+}
