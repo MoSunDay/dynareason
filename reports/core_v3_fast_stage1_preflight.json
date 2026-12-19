@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "run_mode": "preflight_verification",
+  "external_weights_loaded": false,
+  "tier": "tiny",
+  "text_params": 11484300,
+  "device": "cuda:0",
+  "amp_fp16": true,
+  "shared_warmup_steps": 25,
+  "outer_rounds": 2,
+  "inner_steps_per_round": 25,
+  "num_workers": 3,
+  "total_tokens_processed": 97280,
+  "nan_count": 0,
+  "initial_val_ppl": 33519.6797,
+  "final_val_ppl": 2.9748,
+  "checkpoint_path": "/root/dynareason/artifacts/core_v3/stage1_run/core_v3_tiny_stage1.pt",
+  "curve": [
+    {
+      "stage": "random_init",
+      "round": 0,
+      "tokens_seen": 0,
+      "state_sha256": "1b99bdeff6e70575",
+      "val_loss": 10.419888,
+      "val_ppl": 33519.6797,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0,
+      "nan_steps": 0
+    },
+    {
+      "stage": "shared_warmup",
+      "round": 0,
+      "tokens_seen": 12800,
+      "state_sha256": "6839fcd0922ba932",
+      "val_loss": 3.239098,
+      "val_ppl": 25.5107,
+      "basic_logic_pairwise_acc": 0.25,
+      "bash_json_valid_pref_rate": 1.0,
+      "warmup_tokens_per_sec": 17683.7,
+      "nan_steps": 0
+    },
+    {
+      "stage": "diloco_outer_merge",
+      "round": 1,
+      "tokens_seen": 51200,
+      "state_sha256": "fa61378447f82abd",
+      "val_loss": 1.503402,
+      "val_ppl": 4.497,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0,
+      "pseudo_grad_l2": 73.053802,
+      "merge_seconds": 0.1356,
+      "mean_worker_tok_s": 23377.2
+    },
+    {
+      "stage": "diloco_outer_merge",
+      "round": 2,
+      "tokens_seen": 89600,
+      "state_sha256": "f735fa40a2ce9219",
+      "val_loss": 1.165029,
+      "val_ppl": 3.206,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0,
+      "pseudo_grad_l2": 55.525804,
+      "merge_seconds": 0.13,
+      "mean_worker_tok_s": 26359.5
+    },
+    {
+      "stage": "bash_anneal_final",
+      "round": 3,
+      "tokens_seen": 97280,
+      "state_sha256": "2f264e9f20c169f7",
+      "val_loss": 1.090189,
+      "val_ppl": 2.9748,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0,
+      "anneal_tok_s": 23632.2
+    }
+  ],
+  "wall_seconds": 8.17
+}

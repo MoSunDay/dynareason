@@ -8,6 +8,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint as _grad_ckpt
 
+from dynareason_v2.backbone.chunk_gdn import forward_gdn_token_mixer_chunked
 from dynareason_v2.backbone.blocks import (
     forward_full_attn_token_mixer,
     forward_gdn_token_mixer,
@@ -200,7 +201,7 @@ def _forward_core_v3_layer(
     eps = float(cfg["rms_norm_eps"])
     h_in = rmsnorm_qwen35(x, lw["input_layernorm.weight"], eps=eps)
     if ltype == "linear_attention":
-        attn_out = forward_gdn_token_mixer(h_in, lw, cfg)
+        attn_out = forward_gdn_token_mixer_chunked(h_in, lw, cfg) if int(h_in.shape[1]) >= 16 else forward_gdn_token_mixer(h_in, lw, cfg)
     elif not use_mrope_3d:
         attn_out = forward_full_attn_token_mixer(h_in, lw, cfg, pos_3d[0], simulate_orlm_fp8_kv=simulate_orlm_fp8_kv)
     else:
