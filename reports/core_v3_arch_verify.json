@@ -1,0 +1,116 @@
+{
+  "ok": true,
+  "fast_350m": {
+    "ok": true,
+    "tier": "fast",
+    "param_breakdown": {
+      "text_backbone_params": 346362560,
+      "native_hooks_params": 2229272,
+      "active_vision_params": 0,
+      "reserved_vision_params": 82482432,
+      "active_total_params": 348591832,
+      "total_with_reserved_vision_params": 431074264
+    },
+    "vram_estimate": {
+      "weights_bf16_gb": 0.649,
+      "fp8_kv_cache_gb": 0.125,
+      "gdn_state_gb": 0.0059,
+      "scratch_gb": 0.22,
+      "total_resident_gb": 1.0
+    },
+    "layer_parity": {
+      "L1": {
+        "cos_hidden": 0.9999996,
+        "max_abs_hidden": 0.00021
+      },
+      "L4": {
+        "cos_hidden": 0.9999968,
+        "max_abs_hidden": 0.002203
+      },
+      "L8": {
+        "cos_hidden": 0.9999887,
+        "max_abs_hidden": 0.006642
+      },
+      "L12": {
+        "cos_hidden": 0.9999804,
+        "max_abs_hidden": 0.008812
+      },
+      "L16": {
+        "cos_hidden": 0.9999702,
+        "max_abs_hidden": 0.013234
+      }
+    },
+    "min_layer_cos": 0.9999702,
+    "final_logits_cos": 0.9999805,
+    "bench": {
+      "decode_short_tok_s": 575.43,
+      "decode_ctx4096_tok_s": 553.2,
+      "orlm_weights_gb": 0.65,
+      "orlm_scratch_gb": 0.2,
+      "orlm_resident_with_32k_kv_gb": 0.981,
+      "vision_mm_cache_mb": 0
+    }
+  },
+  "main_450m": {
+    "ok": true,
+    "tier": "main",
+    "param_breakdown": {
+      "text_backbone_params": 446143008,
+      "native_hooks_params": 2229272,
+      "active_vision_params": 0,
+      "reserved_vision_params": 82482432,
+      "active_total_params": 448372280,
+      "total_with_reserved_vision_params": 530854712
+    },
+    "vram_estimate": {
+      "weights_bf16_gb": 0.835,
+      "fp8_kv_cache_gb": 0.188,
+      "gdn_state_gb": 0.0088,
+      "scratch_gb": 0.22,
+      "total_resident_gb": 1.251
+    },
+    "layer_parity": {
+      "L4": {
+        "cos_hidden": 0.9999948,
+        "max_abs_hidden": 0.001608
+      },
+      "L24": {
+        "cos_hidden": 0.9999444,
+        "max_abs_hidden": 0.013761
+      }
+    },
+    "min_layer_cos": 0.9999444,
+    "final_logits_cos": 0.9999572,
+    "bench": {
+      "decode_short_tok_s": 435.25,
+      "decode_ctx4096_tok_s": 407.53,
+      "orlm_weights_gb": 0.83,
+      "orlm_scratch_gb": 0.19,
+      "orlm_resident_with_32k_kv_gb": 1.217,
+      "vision_mm_cache_mb": 0
+    }
+  },
+  "fast_mm_reserved_params": {
+    "text_backbone_params": 346362560,
+    "native_hooks_params": 2229272,
+    "active_vision_params": 82482432,
+    "reserved_vision_params": 82482432,
+    "active_total_params": 431074264,
+    "total_with_reserved_vision_params": 431074264
+  },
+  "main_mm_reserved_params": {
+    "text_backbone_params": 446143008,
+    "native_hooks_params": 2229272,
+    "active_vision_params": 82482432,
+    "reserved_vision_params": 82482432,
+    "active_total_params": 530854712,
+    "total_with_reserved_vision_params": 530854712
+  },
+  "fast_mm_vram_estimate": {
+    "weights_bf16_gb": 0.803,
+    "fp8_kv_cache_gb": 0.125,
+    "gdn_state_gb": 0.0059,
+    "scratch_gb": 0.34,
+    "total_resident_gb": 1.274
+  }
+}
