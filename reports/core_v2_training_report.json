@@ -1,0 +1,101 @@
+{
+  "host": "ds",
+  "profile": "compact",
+  "gpus": 1,
+  "precision": "bf16",
+  "stage1": {
+    "stage": "stage1_pretrain",
+    "profile": "compact",
+    "param_breakdown": {
+      "embed_params": 20971520,
+      "lm_head_params": 0,
+      "gdn_layers_params": 26844000,
+      "attn_layers_params": 8391680,
+      "final_norm_params": 512,
+      "text_backbone_params": 56207712,
+      "vision_params": 5192960,
+      "native_hooks_params": 131210,
+      "total_params": 61531882
+    },
+    "device": "cuda:0",
+    "precision": "bf16",
+    "world_size": 1,
+    "start_step": 0,
+    "end_step": 60,
+    "tokens_seen": 47591,
+    "initial_loss": 10.73125,
+    "final_loss": 0.43158,
+    "val_loss": 0.42604,
+    "val_ppl": 1.531,
+    "max_grad_norm": 13.8496,
+    "nan_events": 0,
+    "spike_skips": 0,
+    "peak_vram_mib": 1435.8,
+    "wall_seconds": 219.55
+  },
+  "stage2": {
+    "stage": "stage2_multimodal_align",
+    "device": "cuda:0",
+    "precision": "bf16",
+    "mm_sample_count": 51,
+    "warmup_steps": 16,
+    "joint_steps": 24,
+    "merger_trainable_tensors": 6,
+    "mm_loss_before": 10.54598,
+    "mm_loss_after": 2.45987,
+    "text_val_loss_before": 0.42604,
+    "text_val_loss_after": 0.44611,
+    "text_val_ppl_before": 1.531,
+    "text_val_ppl_after": 1.562,
+    "warmup_final_loss": 6.68667,
+    "joint_final_loss": 1.71217,
+    "nan_events": 0,
+    "peak_vram_mib": 1546.06,
+    "wall_seconds": 86.9
+  },
+  "stage3": {
+    "stage": "stage3_agentic_post",
+    "device": "cuda:0",
+    "precision": "bf16",
+    "sft_steps": 32,
+    "sft_initial_loss": 3.12848,
+    "sft_final_loss": 2.99248,
+    "grpo_steps": 8,
+    "grpo_sandbox_executions": 32,
+    "grpo_mean_reward": -0.125,
+    "nan_events": 0,
+    "peak_vram_mib": 1619.65,
+    "frozen_dir": "/root/dynareason/artifacts/core_v2/frozen",
+    "core_sha256": "75645d44d08622caaeda497f515c514d8d7fce1f9b992ed0d4feb5bbb43e5977",
+    "frozen_bytes": 122973366,
+    "eval_gate": {
+      "suites": {
+        "bilingual_logic_v1": {
+          "evaluated": 16,
+          "passed": 0,
+          "accuracy": 0.0,
+          "qwen35_08b_ref": 0.6094
+        },
+        "terminal_agentic_v1": {
+          "evaluated": 16,
+          "passed": 0,
+          "accuracy": 0.0,
+          "qwen35_08b_ref": 0.4375,
+          "format_compliance_rate": 0.0
+        },
+        "multimodal_vision_v1": {
+          "evaluated": 16,
+          "passed": 0,
+          "accuracy": 0.0,
+          "qwen35_08b_ref": 0.8571
+        }
+      },
+      "core_v2_3suite_mean": 0.0,
+      "qwen35_08b_3suite_mean": 0.6347,
+      "meets_qwen08_baseline": false
+    },
+    "wall_seconds": 214.75
+  },
+  "zero_nan_all_stages": true,
+  "core_sha256": "75645d44d08622caaeda497f515c514d8d7fce1f9b992ed0d4feb5bbb43e5977"
+}
