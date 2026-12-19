@@ -1,0 +1,205 @@
+{
+  "out_dir": "/root/dynareason/artifacts/core_v2/corpus",
+  "tokenizer_vocab_size": 40960,
+  "wall_seconds": 7.61,
+  "pool_filter_stats": {
+    "bilingual_logic": {
+      "input": 160,
+      "output": 139,
+      "dropped": {
+        "sensitive": 0,
+        "quality": 0,
+        "encyclopedia": 0,
+        "contaminated": 0
+      },
+      "dedup": {
+        "input_count": 160,
+        "kept_count": 139,
+        "exact_dups_removed": 0,
+        "near_dups_removed": 21
+      }
+    },
+    "code_systems": {
+      "input": 160,
+      "output": 144,
+      "dropped": {
+        "sensitive": 0,
+        "quality": 0,
+        "encyclopedia": 0,
+        "contaminated": 0
+      },
+      "dedup": {
+        "input_count": 160,
+        "kept_count": 144,
+        "exact_dups_removed": 0,
+        "near_dups_removed": 16
+      }
+    },
+    "math_symbolic": {
+      "input": 160,
+      "output": 159,
+      "dropped": {
+        "sensitive": 0,
+        "quality": 0,
+        "encyclopedia": 0,
+        "contaminated": 0
+      },
+      "dedup": {
+        "input_count": 160,
+        "kept_count": 159,
+        "exact_dups_removed": 1,
+        "near_dups_removed": 0
+      }
+    },
+    "ontology_synth": {
+      "input": 160,
+      "output": 100,
+      "dropped": {
+        "sensitive": 0,
+        "quality": 0,
+        "encyclopedia": 0,
+        "contaminated": 0
+      },
+      "dedup": {
+        "input_count": 160,
+        "kept_count": 100,
+        "exact_dups_removed": 0,
+        "near_dups_removed": 60
+      }
+    },
+    "multimodal_vision": {
+      "input": 80,
+      "output": 39,
+      "dropped": {
+        "sensitive": 0,
+        "quality": 0,
+        "encyclopedia": 0,
+        "contaminated": 0
+      },
+      "dedup": {
+        "input_count": 80,
+        "kept_count": 39,
+        "exact_dups_removed": 1,
+        "near_dups_removed": 40
+      }
+    },
+    "terminal_agentic": {
+      "input": 80,
+      "output": 27,
+      "dropped": {
+        "sensitive": 0,
+        "quality": 0,
+        "encyclopedia": 0,
+        "contaminated": 0
+      },
+      "dedup": {
+        "input_count": 80,
+        "kept_count": 27,
+        "exact_dups_removed": 0,
+        "near_dups_removed": 53
+      }
+    }
+  },
+  "stages": {
+    "stage1_pretrain": {
+      "shard_file": "stage1_pretrain.jsonl",
+      "sha256": "6625e5027c9ea5c3",
+      "num_records": 542,
+      "total_tokens": 53586,
+      "domain_records": {
+        "code_systems": 190,
+        "bilingual_logic": 190,
+        "math_symbolic": 108,
+        "ontology_synth": 54
+      },
+      "domain_tokens": {
+        "code_systems": 22739,
+        "bilingual_logic": 16388,
+        "math_symbolic": 10526,
+        "ontology_synth": 3933
+      },
+      "target_mix_weights": {
+        "bilingual_logic": 0.35,
+        "code_systems": 0.35,
+        "math_symbolic": 0.2,
+        "ontology_synth": 0.1
+      },
+      "actual_token_share": {
+        "code_systems": 0.4243,
+        "bilingual_logic": 0.3058,
+        "math_symbolic": 0.1964,
+        "ontology_synth": 0.0734
+      }
+    },
+    "stage2_multimodal": {
+      "shard_file": "stage2_multimodal.jsonl",
+      "sha256": "7eb153cf9d0d1dbe",
+      "num_records": 79,
+      "total_tokens": 9005,
+      "domain_records": {
+        "multimodal_vision": 51,
+        "bilingual_logic": 16,
+        "code_systems": 12
+      },
+      "domain_tokens": {
+        "multimodal_vision": 6178,
+        "bilingual_logic": 1384,
+        "code_systems": 1443
+      },
+      "target_mix_weights": {
+        "multimodal_vision": 0.65,
+        "bilingual_logic": 0.2,
+        "code_systems": 0.15
+      },
+      "actual_token_share": {
+        "multimodal_vision": 0.6861,
+        "bilingual_logic": 0.1537,
+        "code_systems": 0.1602
+      }
+    },
+    "stage3_agentic": {
+      "shard_file": "stage3_agentic.jsonl",
+      "sha256": "27455897542d6695",
+      "num_records": 54,
+      "total_tokens": 13672,
+      "domain_records": {
+        "multimodal_vision": 11,
+        "terminal_agentic": 30,
+        "bilingual_logic": 8,
+        "code_systems": 5
+      },
+      "domain_tokens": {
+        "multimodal_vision": 1322,
+        "terminal_agentic": 11055,
+        "bilingual_logic": 680,
+        "code_systems": 615
+      },
+      "target_mix_weights": {
+        "terminal_agentic": 0.55,
+        "bilingual_logic": 0.15,
+        "code_systems": 0.1,
+        "multimodal_vision": 0.2
+      },
+      "actual_token_share": {
+        "multimodal_vision": 0.0967,
+        "terminal_agentic": 0.8086,
+        "bilingual_logic": 0.0497,
+        "code_systems": 0.045
+      }
+    }
+  },
+  "total_tokens_all_stages": 76263,
+  "decontamination_audit": {
+    "records_audited": 675,
+    "contaminated_records": 0,
+    "overlap_13gram_hits": 0,
+    "overlap_13gram_rate": 0.0,
+    "zero_leakage": true,
+    "eval_suites": {
+      "bilingual_logic_v1": 64,
+      "multimodal_vision_v1": 56,
+      "ontology_cf_v1": 64,
+      "terminal_agentic_v1": 64
+    }
+  }
+}
