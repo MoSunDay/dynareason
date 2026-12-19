@@ -49,15 +49,30 @@ _SAMPLE_PROMPTS: tuple[tuple[str, str], ...] = (
 )
 
 
-def enable_leaf_compile() -> None:
-    """Compile leaf ops (RMSNorm, SwiGLU, chunkwise GDN) for ~20% higher tok/s & -2.3GB VRAM without graph blowup."""
-    if not getattr(_cg.chunkwise_gated_delta_rule, "_dr_compiled", False):
-        _blk.rmsnorm_qwen35 = torch.compile(_blk.rmsnorm_qwen35)
-        _blk.swiglu_mlp = torch.compile(_blk.swiglu_mlp)
-        _cg.chunkwise_gated_delta_rule = torch.compile(_cg.chunkwise_gated_delta_rule)
-        _c3l.rmsnorm_qwen35 = _blk.rmsnorm_qwen35
-        _c3l.swiglu_mlp = _blk.swiglu_mlp
-        setattr(_cg.chunkwise_gated_delta_rule, "_dr_compiled", True)
+_EAGER_LEAF_OPS: dict[str, Any] = {}
+_COMPILED_LEAF_OPS: dict[str, Any] = {}
+
+
+def set_leaf_compile_active(enabled: bool) -> None:
+    """Toggle fast 2.9s leaf-compiled ops (RMSNorm/SwiGLU/RMSNormGated) for training vs eager for variable-len eval."""
+    if not _EAGER_LEAF_OPS:
+        _EAGER_LEAF_OPS["rmsnorm"] = _blk.rmsnorm_qwen35
+        _EAGER_LEAF_OPS["swiglu"] = _blk.swiglu_mlp
+        _EAGER_LEAF_OPS["gated"] = _blk.rmsnorm_gated
+    if enabled:
+        if not _COMPILED_LEAF_OPS:
+            _COMPILED_LEAF_OPS["rmsnorm"] = torch.compile(_EAGER_LEAF_OPS["rmsnorm"])
+            _COMPILED_LEAF_OPS["swiglu"] = torch.compile(_EAGER_LEAF_OPS["swiglu"])
+            _COMPILED_LEAF_OPS["gated"] = torch.compile(_EAGER_LEAF_OPS["gated"])
+        ops = _COMPILED_LEAF_OPS
+    else:
+        ops = _EAGER_LEAF_OPS
+    _blk.rmsnorm_qwen35 = ops["rmsnorm"]
+    _blk.swiglu_mlp = ops["swiglu"]
+    _blk.rmsnorm_gated = ops["gated"]
+    _cg.rmsnorm_gated = ops["gated"]
+    _c3l.rmsnorm_qwen35 = ops["rmsnorm"]
+    _c3l.swiglu_mlp = ops["swiglu"]
 
 
 def _sample_tokens(
@@ -187,7 +202,7 @@ def run_stage1_proto_training(
         print(f"[RESUME] Loaded {latest_ckpt} at step={start_step}/{total_opt_steps} tokens={tokens_seen:,}", flush=True)
 
     if use_compile and dev.type == "cuda":
-        enable_leaf_compile()
+        set_leaf_compile_active(True)
 
     v_sz = int(cfg["vocab_size"])
     rng = np.random.default_rng(seed + start_step * 17)
@@ -290,8 +305,12 @@ def run_stage1_proto_training(
             t_win, toks_win = time.monotonic(), 0
 
         if step % eval_every_steps == 0 or step == total_opt_steps:
+            if use_compile and dev.type == "cuda":
+                set_leaf_compile_active(False)
             ev = evaluate_stage1_probes(params, cfg, val_bin=val_bin, tokenizer_json=tokenizer_json, device=device, seq_len=256, val_batches=12)
             latest_samples = _greedy_preview(params, cfg, tok, device=device, max_new_tokens=36)
+            if use_compile and dev.type == "cuda":
+                set_leaf_compile_active(True)
             peak_gb = torch.cuda.max_memory_allocated(dev) / (1024**3) if dev.type == "cuda" else 0.0
             elapsed = time.monotonic() - t0
             avg_tps = (tokens_seen - start_step * toks_per_opt_step) / max(1e-6, elapsed)
