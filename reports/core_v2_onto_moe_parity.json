@@ -1,0 +1,150 @@
+{
+  "schema_version": "core_v2_onto_moe_parity_v1",
+  "all_gates_passed": true,
+  "checks": {
+    "core_under_1b": true,
+    "core_sha256_immutable": true,
+    "optimizer_steps_zero": true,
+    "orlm_cuda_parity_lt_1e3": true,
+    "trunk_cos_gt_0999": true,
+    "cf_flip_ge_94pct": true,
+    "unmounted_flips_zero": true,
+    "general_drift_le_05pct": true,
+    "fm1_isotropy_lt_075": true,
+    "vram_le_4gb": true,
+    "cow_reload_and_rollback_ok": true,
+    "xianmeng_untouched": true
+  },
+  "core_sha256": "3fdf3509bc92c06ca9eb251fe0150cf1c18048ad38338d63219d5b8a95e61791",
+  "core_total_params": 873438784,
+  "trunk_parity": {
+    "cos_logits": 0.999895,
+    "top1_exact_match": true,
+    "pt_top5": [
+      198,
+      25,
+      471,
+      220,
+      641
+    ],
+    "orlm_top5": [
+      198,
+      25,
+      471,
+      220,
+      641
+    ],
+    "max_abs_logits": 0.31201
+  },
+  "cf_and_drift_eval": {
+    "schema_version": "dynareason-phase1-cf-eval-v1",
+    "all_gates_passed": false,
+    "gates": {
+      "core_sha256_immutable": false,
+      "trainable_param_budget_lt_8pct": true,
+      "unseen_cf_flip_ge_92pct": true,
+      "unrelated_shard_drift_le_0_5pct": true,
+      "base_bilingual_degradation_le_0_5pct": true,
+      "base_terminal_degradation_le_0_5pct": true,
+      "base_vision_degradation_le_0_5pct": true,
+      "sft_only_fake_mount_blocked": true,
+      "orlm_cuda_parity_passed": true
+    },
+    "core_sha256": "3fdf3509bc92c06ca9eb251fe0150cf1c18048ad38338d63219d5b8a95e61791",
+    "trainable_params": 3839765,
+    "trainable_param_ratio": 0.004396,
+    "abstain_threshold": 0.42,
+    "eval_seed": 20269901,
+    "unseen_cf_flip_rate": 0.984375,
+    "unseen_cf_passed": 63,
+    "unseen_cf_total": 64,
+    "unmounted_baseline_cf_flips": 0,
+    "by_category": {
+      "attr_numeric_flip": {
+        "passed": 16,
+        "total": 16,
+        "flip_rate": 1.0
+      },
+      "multihop_relation_flip": {
+        "passed": 15,
+        "total": 16,
+        "flip_rate": 0.9375
+      },
+      "rule_prohibition_flip": {
+        "passed": 16,
+        "total": 16,
+        "flip_rate": 1.0
+      },
+      "soft_delete_tombstone": {
+        "passed": 16,
+        "total": 16,
+        "flip_rate": 1.0
+      }
+    },
+    "abstain_general_drift": {
+      "total": 16,
+      "top1_changed": 0,
+      "drift_rate": 0.0,
+      "mean_kl": 0.0,
+      "max_logit_abs": 0.0,
+      "mean_abstain_prob": 1.0
+    },
+    "base_suite_preservation": {
+      "bilingual_logic_v1": {
+        "total": 24,
+        "top1_changed": 0,
+        "drift_rate": 0.0,
+        "mean_kl": 0.00035135,
+        "max_logit_abs": 1.6113281,
+        "mean_abstain_prob": 0.999354
+      },
+      "terminal_agentic_v1": {
+        "total": 24,
+        "top1_changed": 0,
+        "drift_rate": 0.0,
+        "mean_kl": 3.136e-05,
+        "max_logit_abs": 0.15625,
+        "mean_abstain_prob": 0.998219
+      },
+      "multimodal_vision_v1": {
+        "total": 24,
+        "top1_changed": 0,
+        "drift_rate": 0.0,
+        "mean_kl": 8e-08,
+        "max_logit_abs": 0.0,
+        "mean_abstain_prob": 1.0
+      }
+    },
+    "orlm_cuda_parity": {
+      "ran": true,
+      "passed": true,
+      "max_abs": 0.0,
+      "dkw_bytes": 418048,
+      "compiled_shards": 2,
+      "optimizer_steps": 0,
+      "orlm_stdout": ""
+    },
+    "wall_seconds": 15.87
+  },
+  "live_xianmeng_orlm_reload": {
+    "env": "xianmeng-42",
+    "entities": 201,
+    "relations": 1174,
+    "compiled_shards": 27,
+    "full_compile_ms": 1007.86,
+    "incremental_compile_ms": 43.85,
+    "optimizer_steps": 0,
+    "vram_before_mib": 249,
+    "vram_resident_total_mib": 3981,
+    "vram_orlm_delta_mib": 3732,
+    "vram_under_4gb": true,
+    "decode_tps": 396.68,
+    "reload_dirty_shards": 1,
+    "reload_reused_shards": 26,
+    "cow_reuse_ratio": 0.963,
+    "reload_switch_ms": 0.0,
+    "rollback_ms": 0.0,
+    "status_generation": 1,
+    "xianmeng_untouched": true
+  }
+}
