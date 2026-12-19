@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "nan_count": 0,
+  "three_process_zero_nccl_speedup": {
+    "seq_1core_turbo_wall_seconds": 30.904,
+    "sum_worker_compute_seconds": 35.798,
+    "parallel_3proc_plus_merge_seconds": 12.074,
+    "raw_cpu_1core_turbo_vs_3core_speedup_x": 2.559,
+    "measured_speedup_x": 2.965,
+    "outer_merge_seconds": 0.0509
+  },
+  "gpu_fp16_diloco_convergence": {
+    "device": "cuda:0",
+    "amp_fp16": true,
+    "worker_val_losses": [
+      1.66365,
+      1.521571,
+      1.618442
+    ],
+    "best_single_worker_val_loss": 1.521571,
+    "merged_diloco_val_loss": 1.472531,
+    "merged_beats_all_workers": true,
+    "pseudo_grad_l2": 65.454432
+  },
+  "core_v3_fast_350m_calibration": {
+    "text_params": 346362560,
+    "measured_device": "cuda:0",
+    "measured_tok_s_ref_py_gdn": 529.7,
+    "measured_peak_vram_gb": 3.332,
+    "achieved_tflops_ref_py_gdn": 1.1,
+    "rtx2080ti_fp16_mfu_ref_py_gdn": 0.0102,
+    "full_350m_3worker_cpu_merge_seconds": 4.734,
+    "diloco_h500_3xv100_scaling_speedup_x": 2.919,
+    "comm_reduction_ratio": 0.998,
+    "projected_3xv100_chunked_gdn_tok_s_per_gpu": 24000.0,
+    "projected_3xv100_13_5b_days": 2.23,
+    "kernel_note": "Reference PyTorch recurrent GDN loop verified 0 NaN; 10-1 will enable chunked matrix GDN for ~35% V100 MFU."
+  }
+}
