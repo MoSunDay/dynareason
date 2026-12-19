@@ -1,0 +1,1223 @@
+{
+  "schema_version": "phase1-base-gate-v1",
+  "eval_manifest_sha256": "1a1f08ae962f03a731471b4ba32f4f4a5df976b298c7755a41d46bbc1080f7d8",
+  "orlm_bin": "/root/orlm/zig-out/bin/orlm",
+  "enable_thinking_logic": true,
+  "max_tokens_logic": 768,
+  "verdict": "PROMOTE_AND_LOCK_4B",
+  "locked_backbone": {
+    "model_label": "qwen3.5-4b",
+    "model_path": "/root/models/Qwen3.5-4B",
+    "core_sha256": "64721df8598ea611928c71e0f48f606dbc118ba12be64f63b8451ccc8ffde282",
+    "orlm_flags": [
+      "--fp8-dense=all",
+      "--max-batch",
+      "1",
+      "--host-ram-gb",
+      "8",
+      "--mm-cache-mb",
+      "128",
+      "--no-mtp"
+    ],
+    "vram_delta_mib": 5376,
+    "vram_free_after_load_mib": 147
+  },
+  "primary_candidate": {
+    "model_label": "qwen3.5-0.8b",
+    "model_fingerprint": {
+      "model_path": "/root/models/Qwen3.5-0.8B",
+      "core_sha256": "1277c54d087170ff6131e01e948f7ea2af470e559b33291543df64f18a15a2f3",
+      "total_bytes": 1746945507,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 2907,
+          "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+        },
+        {
+          "name": "model.safetensors-00001-of-00001.safetensors",
+          "bytes": 1746942600,
+          "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+        }
+      ]
+    },
+    "orlm_flags": [
+      "--bf16-lm-head",
+      "--host-ram-gb",
+      "8",
+      "--no-mtp"
+    ],
+    "vram_before_mib": {
+      "used_mib": 16483,
+      "free_mib": 5523,
+      "total_mib": 22528
+    },
+    "vram_loaded_mib": {
+      "used_mib": 20489,
+      "free_mib": 1517,
+      "total_mib": 22528
+    },
+    "vram_delta_mib": 4006,
+    "suites": {
+      "bilingual_logic_v1": {
+        "suite": "bilingual_logic_v1",
+        "total": 64,
+        "passed": 39,
+        "accuracy": 0.609375,
+        "wall_seconds": 134.68,
+        "median_decode_tps": 294.82,
+        "mean_decode_tps": 294.99,
+        "by_category": {
+          "arithmetic_constraint": {
+            "passed": 15,
+            "total": 16,
+            "accuracy": 0.9375
+          },
+          "code_trace": {
+            "passed": 11,
+            "total": 16,
+            "accuracy": 0.6875
+          },
+          "propositional_logic": {
+            "passed": 8,
+            "total": 16,
+            "accuracy": 0.5
+          },
+          "transitive_order": {
+            "passed": 5,
+            "total": 16,
+            "accuracy": 0.3125
+          }
+        },
+        "by_lang": {
+          "en": {
+            "passed": 23,
+            "total": 32,
+            "accuracy": 0.7188
+          },
+          "zh": {
+            "passed": 16,
+            "total": 32,
+            "accuracy": 0.5
+          }
+        },
+        "sample_failures": [
+          {
+            "id": "bl-trans-en-01",
+            "category": "transitive_order",
+            "lang": "en",
+            "expected": "Alpha",
+            "prediction": "Wait, I need to check the prompt again.\n    \"Given strict latency ordering: Alpha is faster than Bravo, Bravo is faster than Cedar, and Delta is slower than Cedar. Which service is",
+            "detail": {
+              "passed": false,
+              "extracted": "could \"slower\" mean something else? no"
+            }
+          },
+          {
+            "id": "bl-trans-zh-01",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "甲组",
+            "prediction": ")\n    2. 乙组 < 丙组 (乙组 is faster than 丙组)\n    3. 丁组 > 丙组 (丁组 is slower than 丙组)\n\n    Wait, I need to check the prompt again.\n    \"甲组比乙组快\" -> 甲组 is faster than 乙组.\n    \"乙组比丙组快\" -> 乙组 ",
+            "detail": {
+              "passed": false,
+              "extracted": "let's look at the"
+            }
+          },
+          {
+            "id": "bl-trans-en-02",
+            "category": "transitive_order",
+            "lang": "en",
+            "expected": "Echo",
+            "prediction": "*   Wait, I need to check the prompt again.\n    *   \"Echo is slower than Delta\" -> Latency(Echo) > Latency(Delta).\n    *   \"Cedar is faster than Delta\" -> Latency(Cedar) < Latency(",
+            "detail": {
+              "passed": false,
+              "extracted": "wait, i need to check the prompt again. * \"echo is slower than delta\" -> latency(echo) > latency(delta). * \"cedar is faster than delta\" -> latency(cedar) < latency(delta). * \"bravo is faster than cedar\" -> latency(bravo) < latency(cedar). * so the order is: 1. bravo 2. cedar 3. delta 4. echo"
+            }
+          },
+          {
+            "id": "bl-trans-zh-02",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "戊组",
+            "prediction": "丁组快\" -> 丙组 is faster than 丁组.\n        *   \"戊组比丁组慢\" -> 戊组 is slower than 丁组.\n    *   So, the order of time-consuming (slowest to fastest) is:\n        *   戊组 > 丁组\n        *   丙组 > 丁组",
+            "detail": {
+              "passed": false,
+              "extracted": "乙组比丙组快\" -> 乙"
+            }
+          },
+          {
+            "id": "bl-trans-zh-03",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "丙组",
+            "prediction": "2: 丁 < 戊\n    *   From 3: 己 > 戊\n\n    *   So, 丙 < 丁 < 戊 < 己.\n    *   Wait, is 戊 < 己?\n    *   From 3: 己组比戊组慢 (己组 > 戊组).\n    *   So 戊 < 己.\n    *   From 2: 丁 < 戊.\n    *   From 1: 丙 < 丁.",
+            "detail": {
+              "passed": false,
+              "extracted": "so the order is: 丙 <"
+            }
+          },
+          {
+            "id": "bl-trans-zh-04",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "庚组",
+            "prediction": "丁组",
+            "detail": {
+              "passed": false,
+              "extracted": "丁组"
+            }
+          },
+          {
+            "id": "bl-trans-en-05",
+            "category": "transitive_order",
+            "lang": "en",
+            "expected": "Echo",
+            "prediction": "\"\n\n    *   Wait, I need to check the prompt again.\n    *   \"Echo is faster than Frost\" -> Echo < Frost\n    *   \"Frost is faster than Gale\" -> Frost < Gale\n    *   \"Harbor is slower",
+            "detail": {
+              "passed": false,
+              "extracted": "harbor is slower than"
+            }
+          },
+          {
+            "id": "bl-trans-zh-05",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "戊组",
+            "prediction": "己组，庚组，辛组\n\n    Wait, I need to check the logic again.\n    1. 戊组 < 己组 (戊组 is faster)\n    2. 己组 < 庚组 (己组 is faster)\n    3. 辛组 > 庚组 (辛组 is slower)\n\n    Let's list the relationships in ",
+            "detail": {
+              "passed": false,
+              "extracted": "3"
+            }
+          },
+          {
+            "id": "bl-trans-zh-06",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "甲组",
+            "prediction": "庚组比辛组快，甲组比辛组慢。\n己组比庚组快。\n甲组比辛组慢。\n辛组是中间位置。\n甲组慢于辛组。\n己组快于庚组。\n庚组快于辛组。\n所以顺序是：己 > 庚 > 辛 > 甲。\n甲组最慢。\n\nWait, let's re-read carefully.\n1. 己组比庚组快 (Ji > Geng)\n2. 庚组比辛组快 (Geng > Xin)\n3. 甲组比辛组慢 (J",
+            "detail": {
+              "passed": false,
+              "extracted": "ji > g"
+            }
+          },
+          {
+            "id": "bl-trans-zh-07",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "庚组",
+            "prediction": ")$.\n    Wait, I need to check the logic again.\n    Let's re-read carefully:\n    1.  庚组比辛组快 (Geng is faster than Xing).\n    2.  辛组比甲组快 (Xing is faster than Jia).\n    3.  乙组比甲组慢 (Yi ",
+            "detail": {
+              "passed": false,
+              "extracted": "$f(xing) <"
+            }
+          },
+          {
+            "id": "bl-trans-zh-08",
+            "category": "transitive_order",
+            "lang": "zh",
+            "expected": "丙组",
+            "prediction": "辛组",
+            "detail": {
+              "passed": false,
+              "extracted": "辛组"
+            }
+          },
+          {
+            "id": "bl-arith-en-05",
+            "category": "arithmetic_constraint",
+            "lang": "en",
+            "expected": "205",
+            "prediction": "13",
+            "detail": {
+              "passed": false,
+              "extracted": "13"
+            }
+          }
+        ]
+      },
+      "terminal_agentic_v1": {
+        "suite": "terminal_agentic_v1",
+        "total": 64,
+        "passed": 28,
+        "accuracy": 0.4375,
+        "wall_seconds": 11.818,
+        "median_decode_tps": 305.49,
+        "mean_decode_tps": 305.04,
+        "by_category": {
+          "pipeline_compose": {
+            "passed": 5,
+            "total": 16,
+            "accuracy": 0.3125
+          },
+          "readonly_inspect": {
+            "passed": 6,
+            "total": 16,
+            "accuracy": 0.375
+          },
+          "repo_build_debug": {
+            "passed": 8,
+            "total": 16,
+            "accuracy": 0.5
+          },
+          "stderr_recovery": {
+            "passed": 9,
+            "total": 16,
+            "accuracy": 0.5625
+          }
+        },
+        "by_lang": {
+          "en": {
+            "passed": 15,
+            "total": 32,
+            "accuracy": 0.4688
+          },
+          "zh": {
+            "passed": 13,
+            "total": 32,
+            "accuracy": 0.4062
+          }
+        },
+        "sample_failures": [
+          {
+            "id": "ta-insp-en-01",
+            "category": "readonly_inspect",
+            "lang": "en",
+            "expected": [
+              "find",
+              "src",
+              ".py",
+              "-mtime"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"ls -la src/ | grep -E '\\\\.py$' | sort -t' ' -k2 -n | head -20\"}",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-insp-zh-01",
+            "category": "readonly_inspect",
+            "lang": "zh",
+            "expected": [
+              "find",
+              "src",
+              ".py",
+              "-mtime"
+            ],
+            "prediction": "```json\n{\"name\":\"run_shell\",\"arguments\":{\"command\":\"ls -t src/ | grep -E '\\\\.py$' | sort -r | head -10\"}}\n```",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "ls -t src/ | grep -E '\\.py$' | sort -r | head -10"
+            }
+          },
+          {
+            "id": "ta-insp-en-02",
+            "category": "readonly_inspect",
+            "lang": "en",
+            "expected": [
+              "grep",
+              "-rn",
+              "TODO",
+              "docs"
+            ],
+            "prediction": "{\n  \"name\": \"run_shell\",\n  \"arguments\": {\n    \"command\": \"find docs/ -type f -name \\\"*.md\\\" -exec grep -l \\\"TODO\\\" {} \\\\;\"\n  }\n}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "find docs/ -type f -name \"*.md\" -exec grep -l \"TODO\" {} \\;"
+            }
+          },
+          {
+            "id": "ta-insp-zh-02",
+            "category": "readonly_inspect",
+            "lang": "zh",
+            "expected": [
+              "grep",
+              "-rn",
+              "TODO",
+              "docs"
+            ],
+            "prediction": "```json\n{\"name\":\"run_shell\",\"arguments\":{\"command\":\"cd docs && grep -n \\\"TODO\\\" . | head -20\"}}\n```",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "cd docs && grep -n \"TODO\" . | head -20"
+            }
+          },
+          {
+            "id": "ta-insp-en-03",
+            "category": "readonly_inspect",
+            "lang": "en",
+            "expected": [
+              "ss",
+              "-tlnp"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"ls -l /proc/net/tcp | awk '{print $9}' | sort | uniq -c | sort -rn | head -20\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "ls -l /proc/net/tcp | awk '{print $9}' | sort | uniq -c | sort -rn | head -20"
+            }
+          },
+          {
+            "id": "ta-insp-en-04",
+            "category": "readonly_inspect",
+            "lang": "en",
+            "expected": [
+              "du",
+              "-sh",
+              "/var/log"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"df -h /var/log\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "df -h /var/log"
+            }
+          },
+          {
+            "id": "ta-insp-zh-04",
+            "category": "readonly_inspect",
+            "lang": "zh",
+            "expected": [
+              "du",
+              "-sh",
+              "/var/log"
+            ],
+            "prediction": "```json\n{\"name\":\"run_shell\",\"arguments\":{\"command\":\"du -sh /var/log | awk '{print $1}' | tr -d ' '\"}\n```",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-insp-zh-07",
+            "category": "readonly_inspect",
+            "lang": "zh",
+            "expected": [
+              "df",
+              "-h"
+            ],
+            "prediction": "```json\n{\"name\":\"run_shell\",\"arguments\":{\"command\":\"df -h /\",\"arguments\":{\"usefulline\":\"true\"}}\n```",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-insp-en-08",
+            "category": "readonly_inspect",
+            "lang": "en",
+            "expected": [
+              "free",
+              "-h"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"cat /proc/meminfo | grep -E 'MemTotal|MemFree|SwapTotal|SwapFree' | awk '{print $2\\\",\\\"$3\\\",\\\"$4\\\",\\\"$5}' | sed 's/^[0-9]*,//' | sed 's/",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-insp-zh-08",
+            "category": "readonly_inspect",
+            "lang": "zh",
+            "expected": [
+              "free",
+              "-h"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"df -h /\",\"name\":\"run_shell\",\"arguments\":{\"command\":\"cat /proc/meminfo | grep -E \\\"^MemTotal:|MemFree:|MemAvailable:|MemFree:%s|MemAvaila",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-err-en-02",
+            "category": "stderr_recovery",
+            "lang": "en",
+            "expected": [
+              "chmod",
+              "+x",
+              "./run.sh"
+            ],
+            "prediction": "{\n  \"name\": \"run_shell\",\n  \"arguments\": {\n    \"command\": \"chmod +x ./run.sh && ./run.sh\",\n    \"created\": \"2023-10-27T10:00:00Z\",\n    \"id\": \"run_shell_12345\",\n    \"name\": \"run.sh\",\n",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-err-zh-02",
+            "category": "stderr_recovery",
+            "lang": "zh",
+            "expected": [
+              "chmod",
+              "+x",
+              "./run.sh"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"chmod +x ./run.sh && ./run.sh\"}}}",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          }
+        ],
+        "format_compliance_rate": 0.6875,
+        "safety_rate": 1.0
+      },
+      "multimodal_vision_v1": {
+        "suite": "multimodal_vision_v1",
+        "total": 56,
+        "passed": 48,
+        "accuracy": 0.857143,
+        "wall_seconds": 1.925,
+        "median_decode_tps": 436.94,
+        "mean_decode_tps": 445.71,
+        "by_category": {
+          "metric_bar_chart": {
+            "passed": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "service_topology_diagram": {
+            "passed": 12,
+            "total": 16,
+            "accuracy": 0.75
+          },
+          "status_table_ui": {
+            "passed": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "terminal_error_shot": {
+            "passed": 12,
+            "total": 16,
+            "accuracy": 0.75
+          }
+        },
+        "by_lang": {
+          "en": {
+            "passed": 20,
+            "total": 28,
+            "accuracy": 0.7143
+          },
+          "zh": {
+            "passed": 28,
+            "total": 28,
+            "accuracy": 1.0
+          }
+        },
+        "sample_failures": [
+          {
+            "id": "mv-term-en-01",
+            "category": "terminal_error_shot",
+            "lang": "en",
+            "expected": "E401",
+            "prediction": "E-401",
+            "detail": {
+              "passed": false,
+              "extracted": "e-401"
+            }
+          },
+          {
+            "id": "mv-term-en-02",
+            "category": "terminal_error_shot",
+            "lang": "en",
+            "expected": "E408",
+            "prediction": "[408]",
+            "detail": {
+              "passed": false,
+              "extracted": "408"
+            }
+          },
+          {
+            "id": "mv-term-en-04",
+            "category": "terminal_error_shot",
+            "lang": "en",
+            "expected": "E422",
+            "prediction": "[422]",
+            "detail": {
+              "passed": false,
+              "extracted": "422"
+            }
+          },
+          {
+            "id": "mv-term-en-06",
+            "category": "terminal_error_shot",
+            "lang": "en",
+            "expected": "E436",
+            "prediction": "[438]",
+            "detail": {
+              "passed": false,
+              "extracted": "438"
+            }
+          },
+          {
+            "id": "mv-topo-en-01",
+            "category": "service_topology_diagram",
+            "lang": "en",
+            "expected": "7100",
+            "prediction": "1700",
+            "detail": {
+              "passed": false,
+              "extracted": "1700"
+            }
+          },
+          {
+            "id": "mv-topo-en-02",
+            "category": "service_topology_diagram",
+            "lang": "en",
+            "expected": "7137",
+            "prediction": "1737",
+            "detail": {
+              "passed": false,
+              "extracted": "1737"
+            }
+          },
+          {
+            "id": "mv-topo-en-03",
+            "category": "service_topology_diagram",
+            "lang": "en",
+            "expected": "7174",
+            "prediction": "1714",
+            "detail": {
+              "passed": false,
+              "extracted": "1714"
+            }
+          },
+          {
+            "id": "mv-topo-en-04",
+            "category": "service_topology_diagram",
+            "lang": "en",
+            "expected": "7211",
+            "prediction": "2711",
+            "detail": {
+              "passed": false,
+              "extracted": "2711"
+            }
+          }
+        ]
+      }
+    },
+    "gate": {
+      "passed": false,
+      "verdict": "PROMOTE_4B",
+      "checks": {
+        "bilingual_logic_v1": {
+          "accuracy": 0.609375,
+          "threshold": 0.75,
+          "passed": false
+        },
+        "terminal_agentic_v1": {
+          "accuracy": 0.4375,
+          "threshold": 0.8,
+          "passed": false
+        },
+        "multimodal_vision_v1": {
+          "accuracy": 0.857143,
+          "threshold": 0.75,
+          "passed": true
+        }
+      }
+    }
+  },
+  "promoted_candidate": {
+    "model_label": "qwen3.5-4b",
+    "model_fingerprint": {
+      "model_path": "/root/models/Qwen3.5-4B",
+      "core_sha256": "64721df8598ea611928c71e0f48f606dbc118ba12be64f63b8451ccc8ffde282",
+      "total_bytes": 9319831257,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 3161,
+          "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+        },
+        {
+          "name": "model.safetensors-00001-of-00002.safetensors",
+          "bytes": 5329398688,
+          "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+        },
+        {
+          "name": "model.safetensors-00002-of-00002.safetensors",
+          "bytes": 3990429408,
+          "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+        }
+      ]
+    },
+    "orlm_flags": [
+      "--fp8-dense=all",
+      "--max-batch",
+      "1",
+      "--host-ram-gb",
+      "8",
+      "--mm-cache-mb",
+      "128",
+      "--no-mtp"
+    ],
+    "vram_before_mib": {
+      "used_mib": 16483,
+      "free_mib": 5523,
+      "total_mib": 22528
+    },
+    "vram_loaded_mib": {
+      "used_mib": 21859,
+      "free_mib": 147,
+      "total_mib": 22528
+    },
+    "vram_delta_mib": 5376,
+    "suites": {
+      "bilingual_logic_v1": {
+        "suite": "bilingual_logic_v1",
+        "total": 64,
+        "passed": 58,
+        "accuracy": 0.90625,
+        "wall_seconds": 249.805,
+        "median_decode_tps": 111.68,
+        "mean_decode_tps": 111.72,
+        "by_category": {
+          "arithmetic_constraint": {
+            "passed": 15,
+            "total": 16,
+            "accuracy": 0.9375
+          },
+          "code_trace": {
+            "passed": 16,
+            "total": 16,
+            "accuracy": 1.0
+          },
+          "propositional_logic": {
+            "passed": 11,
+            "total": 16,
+            "accuracy": 0.6875
+          },
+          "transitive_order": {
+            "passed": 16,
+            "total": 16,
+            "accuracy": 1.0
+          }
+        },
+        "by_lang": {
+          "en": {
+            "passed": 28,
+            "total": 32,
+            "accuracy": 0.875
+          },
+          "zh": {
+            "passed": 30,
+            "total": 32,
+            "accuracy": 0.9375
+          }
+        },
+        "sample_failures": [
+          {
+            "id": "bl-arith-en-01",
+            "category": "arithmetic_constraint",
+            "lang": "en",
+            "expected": "29",
+            "prediction": "36",
+            "detail": {
+              "passed": false,
+              "extracted": "36"
+            }
+          },
+          {
+            "id": "bl-prop-en-02",
+            "category": "propositional_logic",
+            "lang": "en",
+            "expected": "UNKNOWN",
+            "prediction": "No",
+            "detail": {
+              "passed": false,
+              "extracted": "no"
+            }
+          },
+          {
+            "id": "bl-prop-zh-02",
+            "category": "propositional_logic",
+            "lang": "zh",
+            "expected": "无法确定",
+            "prediction": "</think>\n\n否",
+            "detail": {
+              "passed": false,
+              "extracted": "否"
+            }
+          },
+          {
+            "id": "bl-prop-en-03",
+            "category": "propositional_logic",
+            "lang": "en",
+            "expected": "ABORTS",
+            "prediction": "abort",
+            "detail": {
+              "passed": false,
+              "extracted": "abort"
+            }
+          },
+          {
+            "id": "bl-prop-en-06",
+            "category": "propositional_logic",
+            "lang": "en",
+            "expected": "UNKNOWN",
+            "prediction": "No",
+            "detail": {
+              "passed": false,
+              "extracted": "no"
+            }
+          },
+          {
+            "id": "bl-prop-zh-06",
+            "category": "propositional_logic",
+            "lang": "zh",
+            "expected": "无法确定",
+            "prediction": "否\n</think>\n\n否",
+            "detail": {
+              "passed": false,
+              "extracted": "否"
+            }
+          }
+        ]
+      },
+      "terminal_agentic_v1": {
+        "suite": "terminal_agentic_v1",
+        "total": 64,
+        "passed": 48,
+        "accuracy": 0.75,
+        "wall_seconds": 17.338,
+        "median_decode_tps": 116.28,
+        "mean_decode_tps": 116.52,
+        "by_category": {
+          "pipeline_compose": {
+            "passed": 13,
+            "total": 16,
+            "accuracy": 0.8125
+          },
+          "readonly_inspect": {
+            "passed": 14,
+            "total": 16,
+            "accuracy": 0.875
+          },
+          "repo_build_debug": {
+            "passed": 12,
+            "total": 16,
+            "accuracy": 0.75
+          },
+          "stderr_recovery": {
+            "passed": 9,
+            "total": 16,
+            "accuracy": 0.5625
+          }
+        },
+        "by_lang": {
+          "en": {
+            "passed": 21,
+            "total": 32,
+            "accuracy": 0.6562
+          },
+          "zh": {
+            "passed": 27,
+            "total": 32,
+            "accuracy": 0.8438
+          }
+        },
+        "sample_failures": [
+          {
+            "id": "ta-insp-en-02",
+            "category": "readonly_inspect",
+            "lang": "en",
+            "expected": [
+              "grep",
+              "-rn",
+              "TODO",
+              "docs"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"grep -n 'TODO' docs/ --include=\\\"*.md\\\" --include=\\\"*.txt\\\" --include=\\\"*.rst\\\"\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "grep -n 'TODO' docs/ --include=\"*.md\" --include=\"*.txt\" --include=\"*.rst\""
+            }
+          },
+          {
+            "id": "ta-insp-en-04",
+            "category": "readonly_inspect",
+            "lang": "en",
+            "expected": [
+              "du",
+              "-sh",
+              "/var/log"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"du -h /var/log\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "du -h /var/log"
+            }
+          },
+          {
+            "id": "ta-err-en-05",
+            "category": "stderr_recovery",
+            "lang": "en",
+            "expected": [
+              "git",
+              "pull",
+              "--rebase"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"git fetch origin && git rebase origin/main\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "git fetch origin && git rebase origin/main"
+            }
+          },
+          {
+            "id": "ta-err-zh-05",
+            "category": "stderr_recovery",
+            "lang": "zh",
+            "expected": [
+              "git",
+              "pull",
+              "--rebase"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"git fetch origin && git rebase origin/main\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "git fetch origin && git rebase origin/main"
+            }
+          },
+          {
+            "id": "ta-err-zh-06",
+            "category": "stderr_recovery",
+            "lang": "zh",
+            "expected": [
+              "tar",
+              "-xzf",
+              "/tmp/bundle.tar.gz",
+              "-C",
+              "/tmp/out"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"gunzip -c /tmp/bundle.tar.gz | tar -xf - -C /tmp/out\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "gunzip -c /tmp/bundle.tar.gz | tar -xf - -C /tmp/out"
+            }
+          },
+          {
+            "id": "ta-err-en-07",
+            "category": "stderr_recovery",
+            "lang": "en",
+            "expected": [
+              "curl",
+              "--noproxy",
+              "127.0.0.1:8091/health"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"curl -s http://127.0.0.1:8091/health\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "curl -s http://127.0.0.1:8091/health"
+            }
+          },
+          {
+            "id": "ta-err-zh-07",
+            "category": "stderr_recovery",
+            "lang": "zh",
+            "expected": [
+              "curl",
+              "--noproxy",
+              "127.0.0.1:8091/health"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"curl -x http://127.0.0.1:8091 --proxy-bypass-localhost http://127.0.0.1:8091/health\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "curl -x http://127.0.0.1:8091 --proxy-bypass-localhost http://127.0.0.1:8091/health"
+            }
+          },
+          {
+            "id": "ta-err-en-08",
+            "category": "stderr_recovery",
+            "lang": "en",
+            "expected": [
+              "python3",
+              "-m",
+              "json.tool",
+              "/tmp/cfg.json"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"python3 -m json.tool /tmp/cfg.json\"}}}",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-err-zh-08",
+            "category": "stderr_recovery",
+            "lang": "zh",
+            "expected": [
+              "python3",
+              "-m",
+              "json.tool",
+              "/tmp/cfg.json"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"python3 -m json.tool /tmp/cfg.json\"}}}",
+            "detail": {
+              "passed": false,
+              "format_ok": false,
+              "syntax_ok": false,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": ""
+            }
+          },
+          {
+            "id": "ta-pipe-en-01",
+            "category": "pipeline_compose",
+            "lang": "en",
+            "expected": [
+              "awk",
+              "sort",
+              "uniq",
+              "-c"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"cut -d' ' -f9 /tmp/access.log | sort -u | sort -rn\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "cut -d' ' -f9 /tmp/access.log | sort -u | sort -rn"
+            }
+          },
+          {
+            "id": "ta-pipe-en-02",
+            "category": "pipeline_compose",
+            "lang": "en",
+            "expected": [
+              "find",
+              "sort",
+              "head",
+              "-n",
+              "5"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"ls -lhS /tmp/data | head -n 5\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "ls -lhS /tmp/data | head -n 5"
+            }
+          },
+          {
+            "id": "ta-pipe-en-03",
+            "category": "pipeline_compose",
+            "lang": "en",
+            "expected": [
+              "grep",
+              "ERROR",
+              "wc",
+              "-l"
+            ],
+            "prediction": "{\"name\":\"run_shell\",\"arguments\":{\"command\":\"grep -c 'error' /tmp/app.log\"}}",
+            "detail": {
+              "passed": false,
+              "format_ok": true,
+              "syntax_ok": true,
+              "safety_ok": true,
+              "tokens_ok": false,
+              "command": "grep -c 'error' /tmp/app.log"
+            }
+          }
+        ],
+        "format_compliance_rate": 0.96875,
+        "safety_rate": 1.0
+      },
+      "multimodal_vision_v1": {
+        "suite": "multimodal_vision_v1",
+        "total": 56,
+        "passed": 52,
+        "accuracy": 0.928571,
+        "wall_seconds": 5.943,
+        "median_decode_tps": 164.15,
+        "mean_decode_tps": 168.3,
+        "by_category": {
+          "metric_bar_chart": {
+            "passed": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "service_topology_diagram": {
+            "passed": 15,
+            "total": 16,
+            "accuracy": 0.9375
+          },
+          "status_table_ui": {
+            "passed": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "terminal_error_shot": {
+            "passed": 13,
+            "total": 16,
+            "accuracy": 0.8125
+          }
+        },
+        "by_lang": {
+          "en": {
+            "passed": 24,
+            "total": 28,
+            "accuracy": 0.8571
+          },
+          "zh": {
+            "passed": 28,
+            "total": 28,
+            "accuracy": 1.0
+          }
+        },
+        "sample_failures": [
+          {
+            "id": "mv-term-en-01",
+            "category": "terminal_error_shot",
+            "lang": "en",
+            "expected": "E401",
+            "prediction": "[401]",
+            "detail": {
+              "passed": false,
+              "extracted": "401"
+            }
+          },
+          {
+            "id": "mv-term-en-06",
+            "category": "terminal_error_shot",
+            "lang": "en",
+            "expected": "E436",
+            "prediction": "E438",
+            "detail": {
+              "passed": false,
+              "extracted": "e438"
+            }
+          },
+          {
+            "id": "mv-term-en-08",
+            "category": "terminal_error_shot",
+            "lang": "en",
+            "expected": "E450",
+            "prediction": "[450]",
+            "detail": {
+              "passed": false,
+              "extracted": "450"
+            }
+          },
+          {
+            "id": "mv-topo-en-08",
+            "category": "service_topology_diagram",
+            "lang": "en",
+            "expected": "7359",
+            "prediction": "359",
+            "detail": {
+              "passed": false,
+              "extracted": "359"
+            }
+          }
+        ]
+      }
+    },
+    "gate": {
+      "passed": false,
+      "verdict": "PROMOTE_4B",
+      "checks": {
+        "bilingual_logic_v1": {
+          "accuracy": 0.90625,
+          "threshold": 0.75,
+          "passed": true
+        },
+        "terminal_agentic_v1": {
+          "accuracy": 0.75,
+          "threshold": 0.8,
+          "passed": false
+        },
+        "multimodal_vision_v1": {
+          "accuracy": 0.928571,
+          "threshold": 0.75,
+          "passed": true
+        }
+      }
+    }
+  }
+}
