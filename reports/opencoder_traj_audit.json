@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "sessions_scanned": 8,
+  "trajectories_kept": 7,
+  "total_tool_rounds": 84,
+  "total_bash_steps": 128,
+  "step_bounds": {
+    "min_steps": 3,
+    "max_steps": 15
+  },
+  "tool_rounds_histogram": {
+    "4": 1,
+    "8": 1,
+    "12": 1,
+    "15": 4
+  },
+  "source_distribution": {
+    "external_teacher": 7
+  },
+  "pruning": {
+    "dup_cmds_pruned": 0,
+    "error_loops_pruned": 0,
+    "non_bash_skipped": 3
+  },
+  "scrubbed_patterns": {
+    "home_path": 45,
+    "private_ipv4": 124,
+    "internal_host": 25,
+    "bearer_token": 1,
+    "opencoder_data": 46
+  },
+  "dropped": {
+    "too_short": 5,
+    "invalid_format": 0,
+    "contaminated": 0
+  },
+  "dedup": {
+    "input_count": 7,
+    "kept_count": 7,
+    "exact_dups_removed": 0,
+    "near_dups_removed": 0
+  },
+  "sensitive_residual_count": 0,
+  "decontamination": {
+    "records_audited": 7,
+    "contaminated_records": 0,
+    "overlap_13gram_hits": 0,
+    "overlap_13gram_rate": 0.0,
+    "zero_leakage": true,
+    "eval_suites": {
+      "bilingual_logic_v1": 64,
+      "multimodal_vision_v1": 56,
+      "ontology_cf_v1": 64,
+      "terminal_agentic_v1": 64
+    }
+  },
+  "seed_jsonl_path": "artifacts/core_v3/opencoder_bash_seeds.jsonl",
+  "seed_jsonl_sha256": "5254b6e62616b39325cef0004f91acccca2d94cc32aa259c14e61f20b08ad268"
+}
