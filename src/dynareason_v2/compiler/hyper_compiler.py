@@ -145,6 +145,35 @@ def _forward_compile_tensors(
     }
 
 
+def compile_shard_from_features(
+    shard_id: str,
+    shard_sha256: str,
+    feats: Mapping[str, torch.Tensor],
+    h_phi: Mapping[str, torch.Tensor],
+    *,
+    num_hook_layers: int,
+    d_model: int,
+    router_dim: int,
+    rank_rule: int,
+    fact_dim: int,
+    weight_dtype: str = "BF16",
+    differentiable: bool = False,
+) -> dict[str, Any]:
+    """Compile pre-encoded shard features via single forward pass (fast path for meta-training)."""
+    if differentiable:
+        tmap = _forward_compile_tensors(
+            feats, h_phi, num_hook_layers=num_hook_layers, d_model=d_model,
+            router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype=weight_dtype,
+        )
+    else:
+        with torch.no_grad():
+            tmap = _forward_compile_tensors(
+                feats, h_phi, num_hook_layers=num_hook_layers, d_model=d_model,
+                router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype=weight_dtype,
+            )
+    return {"shard_id": str(shard_id), "shard_sha256": str(shard_sha256), "tensors": tmap}
+
+
 def compile_single_shard(
     shard: Mapping[str, Any],
     h_phi: Mapping[str, torch.Tensor],
@@ -171,19 +200,16 @@ def compile_single_shard(
         salt_map=salt_map,
         device=dev,
     )
-    if differentiable:
-        tmap = _forward_compile_tensors(
-            feats, h_phi, num_hook_layers=num_hook_layers, d_model=d_model,
-            router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype=weight_dtype,
-        )
-    else:
-        with torch.no_grad():
-            tmap = _forward_compile_tensors(
-                feats, h_phi, num_hook_layers=num_hook_layers, d_model=d_model,
-                router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype=weight_dtype,
-            )
-    return {
-        "shard_id": str(shard["shard_id"]),
-        "shard_sha256": str(shard["shard_sha256"]),
-        "tensors": tmap,
-    }
+    return compile_shard_from_features(
+        str(shard["shard_id"]),
+        str(shard["shard_sha256"]),
+        feats,
+        h_phi,
+        num_hook_layers=num_hook_layers,
+        d_model=d_model,
+        router_dim=router_dim,
+        rank_rule=rank_rule,
+        fact_dim=fact_dim,
+        weight_dtype=weight_dtype,
+        differentiable=differentiable,
+    )

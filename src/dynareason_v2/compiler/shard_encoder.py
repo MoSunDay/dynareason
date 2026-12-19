@@ -113,6 +113,9 @@ def encode_shard_features(
     for ent in shard.get("entities_summary", ())[:16]:
         if ent.get("description"):
             summary_parts.append(str(ent["description"])[:120])
+    triples_preview = list(shard.get("fact_triples", ()))
+    for tr in triples_preview[:24]:
+        summary_parts.append(f"{tr.get('subj', '')} {tr.get('pred', '')} {tr.get('obj', '')}")
     shard_summary_vec = _encode_text_dual_channel(" | ".join(summary_parts), enc_dim=enc_dim, embed_text_fn=embed_text_fn)
 
     rule_parts: list[str] = []
@@ -120,6 +123,9 @@ def encode_shard_features(
         rule_parts.append(str(rc.get("text", ""))[:240])
         if rc.get("constants"):
             rule_parts.append(str(sorted(rc["constants"].items()))[:160])
+    if not rule_parts:
+        for tr in triples_preview[:24]:
+            rule_parts.append(f"{tr.get('pred', '')}={tr.get('obj', '')}")
     rule_text_vec = _encode_text_dual_channel(" ; ".join(rule_parts), enc_dim=enc_dim, embed_text_fn=embed_text_fn)
     num_vec = _encode_numeric_summary(shard, slots=8)
 
