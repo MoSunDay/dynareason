@@ -1,0 +1,139 @@
+{
+  "schema_version": "dynareason_repo_hygiene_audit_v1",
+  "all_gates_passed": true,
+  "checks": {
+    "zero_class_python": true,
+    "line_limits_ok": true,
+    "shell_scripts_ok": true,
+    "zero_hardcoded_secrets": true,
+    "git_and_legacy_v1_intact": true,
+    "json_reports_valid": true
+  },
+  "python": {
+    "python_files_audited": 79,
+    "max_python_lines": 397,
+    "longest_python_file": "src/dynareason_v2/backbone/posttrain_08b_lora.py",
+    "class_violations": [],
+    "line_violations": [],
+    "zero_class_passed": true,
+    "line_limit_passed": true
+  },
+  "shell": {
+    "shell_files_audited": 3,
+    "checked": [
+      {
+        "file": "scripts/reproduce_v2.sh",
+        "lines": 72,
+        "limit": 160
+      },
+      {
+        "file": "scripts/run_core_v2_training.sh",
+        "lines": 145,
+        "limit": 240
+      },
+      {
+        "file": "scripts/setup_node04_env.sh",
+        "lines": 91,
+        "limit": 240
+      }
+    ],
+    "violations": [],
+    "passed": true
+  },
+  "security": {
+    "violations": [],
+    "allowlisted_test_fixtures": [
+      {
+        "file": "tests/test_data_pipeline.py",
+        "kind": "openai_key",
+        "snippet": "sk-abc12345678901234567890123"
+      },
+      {
+        "file": "tests/test_data_pipeline.py",
+        "kind": "priv_key",
+        "snippet": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tests/test_ontology_ingest.py",
+        "kind": "ext_http_url",
+        "snippet": "http://mock.local"
+      }
+    ],
+    "passed": true
+  },
+  "git_and_legacy_v1": {
+    "tracked_files_total": 359,
+    "legacy_v1_files": 224,
+    "legacy_v1_readme_exists": true,
+    "forbidden_binary_weights": [],
+    "oversized_tracked_files": [],
+    "passed": true
+  },
+  "reports_manifest": {
+    "json_reports_count": 12,
+    "parse_errors": [],
+    "reports": [
+      {
+        "file": "reports/core_v2_08b_posttrain_gate.json",
+        "bytes": 4191,
+        "sha256": "a7cb55248fed62722cf04a31ddaa5cd7c14f6a0ef8a165fa35dfc67a9fa63d9b"
+      },
+      {
+        "file": "reports/core_v2_data_pipeline_audit.json",
+        "bytes": 4943,
+        "sha256": "74c1be723782ffdfedc55c2733a0687a52dab30321ab78c9091ce25330258a92"
+      },
+      {
+        "file": "reports/core_v2_onto_moe_parity.json",
+        "bytes": 3918,
+        "sha256": "efdc890fddf5a0110dc6eacacdc57b790794aee5a57324bc0bcc9e52df56c57d"
+      },
+      {
+        "file": "reports/core_v2_tokenizer_bench.json",
+        "bytes": 1625,
+        "sha256": "1c8fb556699d7361b363f37c1037266d926bb38fcf5a301aefb28c7c03636f71"
+      },
+      {
+        "file": "reports/core_v2_training_report.json",
+        "bytes": 2749,
+        "sha256": "822749ee721342dc1d4fbf52ca71b7c6c6daa8e2915bb1d96c5f0b5295277522"
+      },
+      {
+        "file": "reports/e2e_agentic_live_reload.json",
+        "bytes": 8566,
+        "sha256": "d6d4fb52499431c41f2751e11441f7a8540420d1d7377a6518683c5ee2feaee4"
+      },
+      {
+        "file": "reports/nginx_reload_stress.json",
+        "bytes": 1754,
+        "sha256": "c78ae8761fd74925a298dcdb3497501a921e8550b9639263b10e3000d84485f0"
+      },
+      {
+        "file": "reports/phase1_base_gate.json",
+        "bytes": 38058,
+        "sha256": "402ce5fd0dd972c2be94953d3c14f0e0788592759af0174424cd5e339e3ccd79"
+      },
+      {
+        "file": "reports/phase1_cf_eval.json",
+        "bytes": 2226,
+        "sha256": "523ff825585a3142b9edd3318b6e823f1ce0253dba4e037e46b7caebd7b66a98"
+      },
+      {
+        "file": "reports/phase1_compiler_manifest.json",
+        "bytes": 1636,
+        "sha256": "cee48b0ae4646d1dcd64ca77a63bbaba40a4be7f6dc567ce7f45d80e2b87fbdd"
+      },
+      {
+        "file": "reports/phase1_e2e_opencoder.json",
+        "bytes": 1212,
+        "sha256": "adf2cd7266fbbcb76c2196dc22aa593350b3a7a94aac2320cf641c4e1a4a1ecc"
+      },
+      {
+        "file": "reports/phase1_e2e_orlm_live.json",
+        "bytes": 1999,
+        "sha256": "6fb2fca715758706b8057819e6849c8ae6d131971afc7a2c7fba18c57280221f"
+      }
+    ],
+    "passed": true
+  }
+}
