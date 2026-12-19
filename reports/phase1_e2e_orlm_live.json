@@ -1,0 +1,60 @@
+{
+  "live_server_mode": "qwen3.5-0.8b_coexist_with_4b_cuda_parity",
+  "free_vram_before_mib": 3938,
+  "phase1_4b_cuda_dkwp_parity": "[ORLM-OntoParity] layer=31 M=2 experts=27 reused=26 kb_sha=4a9cb919471aaff187cd2ebfa4bfc15c083bb3fac58cb2191a191dd6b4098b4d elapsed_us=250",
+  "xianmeng42_ontology_sha256_immutable": true,
+  "optimizer_steps": 0,
+  "full_reload": {
+    "status": "reloaded",
+    "kind": "full",
+    "old_gen_id": 0,
+    "new_gen_id": 1,
+    "old_kb_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "new_kb_sha256": "5343620e83eff2452d89896aeef9ebb37445c96c0f90aaf3f66ce893ed912e08",
+    "total_shards": 27,
+    "dirty_shards": 27,
+    "reused_shards": 0,
+    "cow_reuse_ratio": 0.0,
+    "dma_ms": 3.855,
+    "switch_ms": 0.001,
+    "old_gen_inflight": 0
+  },
+  "inc_attr_reload": {
+    "status": "reloaded",
+    "kind": "delta_patch",
+    "old_gen_id": 1,
+    "new_gen_id": 2,
+    "old_kb_sha256": "5343620e83eff2452d89896aeef9ebb37445c96c0f90aaf3f66ce893ed912e08",
+    "new_kb_sha256": "b133618f56bd7d2b4f26094a4d2ee96fc3da5fd952af427563f1fbadce917de7",
+    "total_shards": 27,
+    "dirty_shards": 1,
+    "reused_shards": 26,
+    "cow_reuse_ratio": 0.962963,
+    "dma_ms": 0.488,
+    "switch_ms": 0.0,
+    "old_gen_inflight": 0
+  },
+  "inc_tombstone_reload": {
+    "status": "reloaded",
+    "kind": "delta_patch",
+    "old_gen_id": 2,
+    "new_gen_id": 3,
+    "old_kb_sha256": "b133618f56bd7d2b4f26094a4d2ee96fc3da5fd952af427563f1fbadce917de7",
+    "new_kb_sha256": "0fb8f6bbf099fe8bf1de0103e4489c1bc0c8e68dcb4bf412d8fe93e0438ea196",
+    "total_shards": 27,
+    "dirty_shards": 1,
+    "reused_shards": 26,
+    "cow_reuse_ratio": 0.962963,
+    "dma_ms": 0.304,
+    "switch_ms": 0.0,
+    "old_gen_inflight": 0
+  },
+  "rollback": {
+    "status": "rolled_back",
+    "old_gen_id": 3,
+    "new_gen_id": 1,
+    "kb_sha256": "5343620e83eff2452d89896aeef9ebb37445c96c0f90aaf3f66ce893ed912e08",
+    "rollback_ms": 0.001
+  },
+  "zero_drift_chat_answer": "51"
+}

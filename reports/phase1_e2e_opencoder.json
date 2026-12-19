@@ -1,0 +1,44 @@
+{
+  "schema_version": "dynareason-phase1-e2e-opencoder-v1",
+  "core_sha256": "64721df8598ea611928c71e0f48f606dbc118ba12be64f63b8451ccc8ffde282",
+  "core_sha256_immutable": true,
+  "xianmeng42_ontology_sha256": "d3d40a4efd6883fcd4457b241ae146a0604b42e9d4e0fa87b032489bfda468f9",
+  "xianmeng42_untouched": true,
+  "xianmeng42_fm1_max_cos": 0.399978,
+  "optimizer_steps": 0,
+  "cases_30_eval": {
+    "total_cases": 30,
+    "passed_cases": 29,
+    "cf_flip_rate": 0.966667,
+    "by_category": {
+      "real_attr_incremental_flip": {
+        "passed": 10,
+        "total": 10,
+        "flip_rate": 1.0
+      },
+      "real_entity_soft_delete": {
+        "passed": 10,
+        "total": 10,
+        "flip_rate": 1.0
+      },
+      "real_multihop_dep_flip": {
+        "passed": 4,
+        "total": 5,
+        "flip_rate": 0.8
+      },
+      "real_rule_cli_flip": {
+        "passed": 5,
+        "total": 5,
+        "flip_rate": 1.0
+      }
+    },
+    "rollback_exact_count": 30,
+    "rollback_restore_rate": 1.0,
+    "general_drift_total": 10,
+    "general_drift_changed": 0,
+    "general_drift_rate": 0.0,
+    "general_drift_max_logit_abs": 0.0,
+    "median_inc_compile_ms": 7.86,
+    "max_inc_compile_ms": 215.76
+  }
+}

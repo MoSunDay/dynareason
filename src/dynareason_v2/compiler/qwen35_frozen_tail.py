@@ -256,7 +256,7 @@ def make_qwen35_embed_text_fn(tokenizer: Any, embed_w_cpu: torch.Tensor) -> Embe
         if hit is not None:
             return hit
         def _decay_vec(txt: str) -> torch.Tensor:
-            tids = tokenizer.encode(txt, add_special_tokens=False)[:32]
+            tids = tokenizer.encode(txt[:256], add_special_tokens=False)[:32]
             if not tids:
                 return torch.zeros(embed_w_cpu.shape[1], dtype=torch.float32)
             w = torch.tensor([0.5 ** idx for idx in range(len(tids))], dtype=torch.float32)

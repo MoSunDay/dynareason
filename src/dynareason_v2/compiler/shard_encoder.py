@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
 import hashlib
 import math
 from typing import Any, Callable, Mapping
@@ -18,34 +19,58 @@ def signed_log1p(val: float) -> float:
     return math.copysign(math.log1p(abs(float(val))), float(val))
 
 
+_GRAM_HASH_CACHE: dict[str, tuple[int, float]] = {}
+
+
+def _gram_bucket(gram: str) -> tuple[int, float]:
+    hit = _GRAM_HASH_CACHE.get(gram)
+    if hit is not None:
+        return hit
+    digest = hashlib.blake2b(gram.encode("utf-8"), digest_size=8).digest()
+    val = (int.from_bytes(digest[:4], "little"), 1.0 if (digest[4] & 1) == 0 else -1.0)
+    if len(_GRAM_HASH_CACHE) < 65536:
+        _GRAM_HASH_CACHE[gram] = val
+    return val
+
+
+@lru_cache(maxsize=8192)
+def _hash_bilingual_cached(clean: str, dim: int) -> torch.Tensor:
+    vec = [0.0] * dim
+    if not clean:
+        return torch.zeros(dim, dtype=torch.float32)
+    c = clean[:256]
+    padded = f"^{c}$"
+    n = len(padded)
+    count = 0
+    for i in range(n):
+        h, sgn = _gram_bucket(f"c1:{padded[i]}")
+        vec[h % dim] += sgn
+        count += 1
+        if count >= 512:
+            break
+        if i + 3 <= n:
+            h2, sgn2 = _gram_bucket(f"c3:{padded[i : i + 3]}")
+            vec[h2 % dim] += sgn2
+            count += 1
+            if count >= 512:
+                break
+    if count < 512:
+        for tok in c.split(" ")[:64]:
+            if tok:
+                h3, sgn3 = _gram_bucket(f"w:{tok}")
+                vec[h3 % dim] += sgn3
+                count += 1
+                if count >= 512:
+                    break
+    t = torch.tensor(vec, dtype=torch.float32)
+    norm = t.norm()
+    return (t / norm) if norm > 1e-8 else t
+
+
 def hash_bilingual_text(text: str, *, dim: int = 64) -> torch.Tensor:
     """Zero-vocab UTF-8 character/trigram + word feature hashing supporting CN/EN/code."""
-    vec = torch.zeros(dim, dtype=torch.float32)
-    clean = " ".join(str(text).strip().lower().split())
-    if not clean:
-        return vec
-
-    grams: list[str] = []
-    # Character unigrams & trigrams handle Chinese/CJK + ASCII identifiers seamlessly
-    padded = f"^{clean}$"
-    for i in range(len(padded)):
-        grams.append(f"c1:{padded[i]}")
-        if i + 3 <= len(padded):
-            grams.append(f"c3:{padded[i : i + 3]}")
-    for tok in clean.split(" ")[:64]:
-        if tok:
-            grams.append(f"w:{tok}")
-
-    for gram in grams[:512]:
-        digest = hashlib.blake2b(gram.encode("utf-8"), digest_size=8).digest()
-        idx = int.from_bytes(digest[:4], "little") % dim
-        sign = 1.0 if (digest[4] & 1) == 0 else -1.0
-        vec[idx] += sign
-
-    norm = vec.norm()
-    if norm > 1e-8:
-        vec = vec / norm
-    return vec
+    clean = " ".join(str(text)[:512].strip().lower().split())
+    return _hash_bilingual_cached(clean, dim)
 
 
 def _fold_vector(raw: torch.Tensor, dim: int) -> torch.Tensor:
@@ -69,8 +94,11 @@ def _encode_text_dual_channel(
     sym_vec = hash_bilingual_text(text, dim=enc_dim)
     if embed_text_fn is None or not text.strip():
         return sym_vec
-    sem = F.normalize(_fold_vector(embed_text_fn(text), enc_dim), dim=0, eps=1e-8)
-    return F.normalize(0.15 * sym_vec + 0.85 * sem, dim=0, eps=1e-8)
+    raw_sem = embed_text_fn(text)
+    sem = raw_sem if (raw_sem.ndim == 1 and raw_sem.shape[0] == enc_dim) else F.normalize(_fold_vector(raw_sem, enc_dim), dim=0, eps=1e-8)
+    out = 0.15 * sym_vec + 0.85 * sem
+    nrm = out.norm()
+    return (out / nrm) if nrm > 1e-8 else out
 
 
 def _encode_key_dual_channel(
@@ -112,9 +140,14 @@ def _encode_numeric_summary(shard: Mapping[str, Any], *, slots: int = 8) -> torc
     return out
 
 
+@lru_cache(maxsize=8192)
+def _symbol_tensor_cached(label: str, dim: int, salt: int) -> torch.Tensor:
+    return torch.tensor(project_symbol_unit_sphere(label, dim=dim, salt=salt), dtype=torch.float32)
+
+
 def _symbol_tensor(label: str, *, dim: int, salt_map: Mapping[str, int] | None = None) -> torch.Tensor:
     salt = int((salt_map or {}).get(label, 0))
-    return torch.tensor(project_symbol_unit_sphere(label, dim=dim, salt=salt), dtype=torch.float32)
+    return _symbol_tensor_cached(label, dim, salt)
 
 
 def encode_shard_features(
