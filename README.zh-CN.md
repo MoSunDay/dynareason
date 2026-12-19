@@ -2,7 +2,7 @@
 
 > **冻结推理底座 + Ontology 外挂动态权重（`Ontology-MoE`）+ ORLM `nginx reload` 式丝滑热重载**
 
-[English (README.md)](README.md) · [v2 架构设计](docs/v2/ARCHITECTURE_V2.md) · [Core-v2 底座规格](docs/v2/CORE_V2_ARCH.md) · [`.dkw/.dkwp v2` 协议](docs/v2/DKW_V2_SPEC.md) · [全量实测基准与 SHA-256 账本](docs/v2/BENCHMARKS_V2.md) · [ORLM 推理引擎](https://github.com/MoSunDay/orlm) · [v1 历史归档](legacy/v1/README.md)
+[English (README.md)](README.md) · [v2 架构设计](docs/v2/ARCHITECTURE_V2.md) · [Core-v2 底座规格](docs/v2/CORE_V2_ARCH.md) · [`.dkw/.dkwp v2` 协议](docs/v2/DKW_V2_SPEC.md) · [全量实测基准与 SHA-256 账本](docs/v2/BENCHMARKS_V2.md) · [ORLM 推理引擎](https://github.com/MoSunDay/orlm) · [01model 零黑盒教程](https://github.com/MoSunDay/01model) · [v1 历史归档](legacy/v1/README.md)
 
 ---
 
@@ -109,3 +109,11 @@ curl -s -X POST http://127.0.0.1:18097/v1/dynareason/rollback -H 'Content-Type: 
 - **文件行数约束**：新增文件 `<= 400` 行（当前 79 份 Python 文件最长 `397` 行），迭代文件 `<= 800` 行。
 - **零梯度知识更新（`optimizer_steps == 0`）**：每次编译、热更、回滚严禁修改冻结底座 `core_sha256`。
 - **零硬编码凭证与零直写数据库**：所有地址与凭证通过环境变量或 CLI 参数注入；OpenCoder 严格通过只读 HTTP/CLI 访问。
+
+---
+
+## 开源生态进阶闭环（`01model → ORLM → DynaReason v2`）
+
+- **[`MoSunDay/01model`](https://github.com/MoSunDay/01model)**（`L0 → L5` 零黑盒训练底座）：24 课纯函数式（`0 class`）手写大模型实战，涵盖预训练、SFT/LoRA、GRPO/RLVR、反事实防捷径与量化部署（见 [毕业第 24 课](https://github.com/MoSunDay/01model/blob/main/docs/lessons/24_capstone_and_reproduce.md)）。
+- **[`MoSunDay/orlm`](https://github.com/MoSunDay/orlm)**（`L6` 原生高性能推理引擎）：纯 Zig 0.14 + CUDA（`sm_70`/`sm_75`）推理框架，提供 FP8 融合算子、PagedAttention、CUDA Graph、Adaptive MTP、多模态 ViT 及 DynaReason `nginx reload` 动态专家热重载能力。
+- **[`MoSunDay/dynareason`](https://github.com/MoSunDay/dynareason)**（本仓库）：冻结 `< 1B` 通用推理底座 + Hybrid Ontology-MoE `.dkw`/`.dkwp v2` 零梯度动态外挂权重体系（`optimizer_steps == 0`）。

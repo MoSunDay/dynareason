@@ -2,7 +2,7 @@
 
 > **Frozen Reasoning Foundation + Ontology-to-Dynamic-Weights (`Ontology-MoE`) + `nginx reload`-Style Seamless Hot-Reload on ORLM**
 
-[中文说明 (README.zh-CN.md)](README.zh-CN.md) · [v2 Architecture](docs/v2/ARCHITECTURE_V2.md) · [Core-v2 Spec](docs/v2/CORE_V2_ARCH.md) · [`.dkw/.dkwp v2` Protocol](docs/v2/DKW_V2_SPEC.md) · [Verified Benchmarks & SHA-256 Ledger](docs/v2/BENCHMARKS_V2.md) · [ORLM Runtime](https://github.com/MoSunDay/orlm) · [v1 Archive](legacy/v1/README.md)
+[中文说明 (README.zh-CN.md)](README.zh-CN.md) · [v2 Architecture](docs/v2/ARCHITECTURE_V2.md) · [Core-v2 Spec](docs/v2/CORE_V2_ARCH.md) · [`.dkw/.dkwp v2` Protocol](docs/v2/DKW_V2_SPEC.md) · [Verified Benchmarks & SHA-256 Ledger](docs/v2/BENCHMARKS_V2.md) · [ORLM Runtime](https://github.com/MoSunDay/orlm) · [01model Curriculum](https://github.com/MoSunDay/01model) · [v1 Archive](legacy/v1/README.md)
 
 ---
 
@@ -109,3 +109,11 @@ curl -s -X POST http://127.0.0.1:18097/v1/dynareason/rollback -H 'Content-Type: 
 - **Strict File Line Limits**: Every new file `<= 400` lines (current max across 79 Python files: `397`).
 - **Zero-Gradient Knowledge Publish (`optimizer_steps == 0`)**: Tier-0 `core_sha256` stays byte-immutable across every `.dkw`/`.dkwp` compile, reload, and rollback.
 - **Zero Hardcoded Secrets & Zero Direct DB Writes**: All endpoints/tokens via env vars or CLI flags; OpenCoder accessed strictly via read-only HTTP/CLI.
+
+---
+
+## Ecosystem Progression (`01model → ORLM → DynaReason v2`)
+
+- **[`MoSunDay/01model`](https://github.com/MoSunDay/01model)** (`L0 → L5`): Zero-blackbox pure-functional (`0 class`) LLM training curriculum (from autograd & BPE to GRPO/RLVR, counterfactual anti-shortcut alignment, quantization, and KV-Cache; [Capstone Ch. 24](https://github.com/MoSunDay/01model/blob/main/docs/lessons/24_capstone_and_reproduce.md)).
+- **[`MoSunDay/orlm`](https://github.com/MoSunDay/orlm)** (`L6`): Pure Zig 0.14 + CUDA (`sm_70`/`sm_75`) native inference runtime powering FP8 GEMV, PagedAttention, CUDA Graphs, Adaptive MTP, multimodal ViT, and DynaReason `nginx reload` dynamic expert hot-swapping.
+- **[`MoSunDay/dynareason`](https://github.com/MoSunDay/dynareason)** (this repo): Frozen `< 1B` Tier-0 reasoning core + Hybrid Ontology-MoE `.dkw`/`.dkwp v2` zero-gradient dynamic weights (`optimizer_steps == 0`).
