@@ -1,0 +1,151 @@
+{
+  "schema_version": "core_v2_08b_posttrain_v1",
+  "base_model": "/root/models/Qwen3.5-0.8B",
+  "total_params": 873438784,
+  "trainable_lora_params": 4669440,
+  "lora_rank": 8,
+  "decontamination_audit": {
+    "records_audited": 378,
+    "contaminated_records": 0,
+    "overlap_13gram_hits": 0,
+    "overlap_13gram_rate": 0.0,
+    "zero_leakage": true,
+    "eval_suites": {
+      "bilingual_logic_v1": 64,
+      "multimodal_vision_v1": 56,
+      "ontology_cf_v1": 64,
+      "terminal_agentic_v1": 64
+    }
+  },
+  "sft_steps": 52,
+  "sft_initial_loss": 0.72319,
+  "sft_final_loss": 0.0085,
+  "grpo_steps": 6,
+  "grpo_sandbox_executions": 18,
+  "grpo_mean_reward": 0.9667,
+  "nan_events": 0,
+  "peak_vram_mib": 4371.28,
+  "frozen_export": {
+    "frozen_dir": "/root/dynareason/artifacts/core_v2/frozen_08b",
+    "merged_lora_tensors": 132,
+    "total_tensors": 488,
+    "core_sha256": "3fdf3509bc92c06ca9eb251fe0150cf1c18048ad38338d63219d5b8a95e61791",
+    "total_bytes": 1746945507
+  },
+  "orlm_184_eval": {
+    "suites": {
+      "bilingual_logic_v1": {
+        "accuracy": 0.6875,
+        "passed": 44,
+        "total": 64,
+        "format_compliance_rate": null,
+        "by_category": {
+          "arithmetic_constraint": {
+            "passed": 16,
+            "total": 16,
+            "accuracy": 1.0
+          },
+          "code_trace": {
+            "passed": 2,
+            "total": 16,
+            "accuracy": 0.125
+          },
+          "propositional_logic": {
+            "passed": 11,
+            "total": 16,
+            "accuracy": 0.6875
+          },
+          "transitive_order": {
+            "passed": 15,
+            "total": 16,
+            "accuracy": 0.9375
+          }
+        }
+      },
+      "terminal_agentic_v1": {
+        "accuracy": 0.5625,
+        "passed": 36,
+        "total": 64,
+        "format_compliance_rate": 0.96875,
+        "by_category": {
+          "pipeline_compose": {
+            "passed": 8,
+            "total": 16,
+            "accuracy": 0.5
+          },
+          "readonly_inspect": {
+            "passed": 14,
+            "total": 16,
+            "accuracy": 0.875
+          },
+          "repo_build_debug": {
+            "passed": 7,
+            "total": 16,
+            "accuracy": 0.4375
+          },
+          "stderr_recovery": {
+            "passed": 7,
+            "total": 16,
+            "accuracy": 0.4375
+          }
+        }
+      },
+      "multimodal_vision_v1": {
+        "accuracy": 0.946429,
+        "passed": 53,
+        "total": 56,
+        "format_compliance_rate": null,
+        "by_category": {
+          "metric_bar_chart": {
+            "passed": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "service_topology_diagram": {
+            "passed": 16,
+            "total": 16,
+            "accuracy": 1.0
+          },
+          "status_table_ui": {
+            "passed": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "terminal_error_shot": {
+            "passed": 13,
+            "total": 16,
+            "accuracy": 0.8125
+          }
+        }
+      }
+    },
+    "core_v2_08b_3suite_mean": 0.7321,
+    "raw_qwen35_08b_3suite_mean": 0.6347,
+    "delta_vs_raw_08b": 0.0974,
+    "terminal_format_compliance": 0.96875,
+    "beats_raw_08b_and_fmt95": true,
+    "live_10turn_long_horizon": {
+      "held_out_project": "router",
+      "total_tool_calls": 11,
+      "unique_tool_calls": 5,
+      "suite_passed": true,
+      "terminated_cleanly": false,
+      "commands": [
+        "grep -n 'ERROR' logs/ci.log",
+        "python3 tests/test_router.py",
+        "cat -n src/router_math.py",
+        "sed -i 's/return x - y/return x + y/' src/router_math.py && grep -n 'return' src/router_math.py",
+        "python3 tests/test_router.py",
+        "sed -i 's/return max(0, v)/return min(limit, max(0, v))/' src/router_math.py && grep -n 'min(' src/router_math.py",
+        "python3 tests/test_router.py",
+        "grep -n 'ERROR' logs/ci.log",
+        "python3 tests/test_router.py",
+        "grep -n 'ERROR' logs/ci.log",
+        "python3 tests/test_router.py"
+      ],
+      "final_summary": "",
+      "passed": false
+    }
+  },
+  "wall_seconds": 808.08
+}

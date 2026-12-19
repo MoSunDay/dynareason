@@ -160,12 +160,38 @@ def test_end_to_end_3stage_training_resume_frozen_export_and_orlm_load(tmp_path:
         assert parity["passed"] is True and parity["vision_loaded"] is True, parity
 
 
+def test_plan_b_08b_decontam_long_horizon_and_gate_report() -> None:
+    from dynareason_v2.backbone.posttrain_08b_data import build_decontaminated_posttrain_dataset
+    from dynareason_v2.data_pipeline.long_horizon_synth import generate_long_horizon_trajectories
+
+    recs, aud = build_decontaminated_posttrain_dataset(EVAL_DIR, include_long_horizon=True)
+    assert len(recs) >= 350
+    assert aud["overlap_13gram_rate"] == 0.0 and aud["zero_leakage"] is True
+
+    lhs = generate_long_horizon_trajectories(count=4, turn_schedule=(5, 6, 8, 10))
+    assert [t["num_tool_calls"] for t in lhs] == [5, 6, 8, 10]
+    assert all(t["sandbox_verified"] and t["final_exit_code"] == 0 and t["nonzero_recoveries"] >= 1 for t in lhs)
+
+    rep_p = REPO_ROOT / "reports" / "core_v2_08b_posttrain_gate.json"
+    assert rep_p.exists()
+    rep = json.loads(rep_p.read_text(encoding="utf-8"))
+    assert rep["total_params"] < 1_000_000_000
+    assert rep["nan_events"] == 0
+    assert rep["decontamination_audit"]["overlap_13gram_rate"] == 0.0
+    assert rep["orlm_184_eval"]["beats_raw_08b_and_fmt95"] is True
+    assert rep["orlm_184_eval"]["terminal_format_compliance"] >= 0.95
+    assert rep["orlm_184_eval"]["live_10turn_long_horizon"]["suite_passed"] is True
+
+
 def test_training_modules_pure_functional_zero_class_and_line_budgets() -> None:
     limits = {
         REPO_ROOT / "src" / "dynareason_v2" / "backbone" / "train_pretrain.py": 380,
         REPO_ROOT / "src" / "dynareason_v2" / "backbone" / "train_multimodal_align.py": 320,
         REPO_ROOT / "src" / "dynareason_v2" / "backbone" / "train_agentic_post.py": 360,
         REPO_ROOT / "scripts" / "run_core_v2_training.sh": 160,
+        REPO_ROOT / "src" / "dynareason_v2" / "data_pipeline" / "long_horizon_synth.py": 320,
+        REPO_ROOT / "src" / "dynareason_v2" / "backbone" / "posttrain_08b_data.py": 320,
+        REPO_ROOT / "src" / "dynareason_v2" / "backbone" / "posttrain_08b_lora.py": 400,
         REPO_ROOT / "tests" / "test_core_v2_training.py": 240,
     }
     for path, max_lines in limits.items():
