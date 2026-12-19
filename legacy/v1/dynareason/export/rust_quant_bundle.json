@@ -1,0 +1,48 @@
+{
+  "fp32": {
+    "pz_hits": 57,
+    "pz_total": 60,
+    "pz_pct": 95.0,
+    "pz_crit_pct": 91.67,
+    "pz_qloss": 0.111,
+    "pz_ms": 86.38,
+    "h2h_battles": 20,
+    "h2h_wins": 11.0,
+    "h2h_pct": 55.0,
+    "h2h_elo": 34.9,
+    "sha_unchanged": true,
+    "requests": 218
+  },
+  "fp16": {
+    "pz_hits": 57,
+    "pz_total": 60,
+    "pz_pct": 95.0,
+    "pz_crit_pct": 91.67,
+    "pz_qloss": 0.1102,
+    "pz_ms": 82.66,
+    "h2h_battles": 20,
+    "h2h_wins": 11.0,
+    "h2h_pct": 55.0,
+    "h2h_elo": 34.9,
+    "sha_unchanged": true,
+    "requests": 218
+  },
+  "int8": {
+    "pz_hits": 57,
+    "pz_total": 60,
+    "pz_pct": 95.0,
+    "pz_crit_pct": 91.67,
+    "pz_qloss": 0.108,
+    "pz_ms": 83.79,
+    "h2h_battles": 20,
+    "h2h_wins": 13.0,
+    "h2h_pct": 65.0,
+    "h2h_elo": 107.5,
+    "sha_unchanged": true,
+    "requests": 208
+  },
+  "fp16_pz_delta_pct": 0.0,
+  "int8_pz_delta_pct": 0.0,
+  "fp16_h2h_delta_pct": 0.0,
+  "int8_h2h_delta_pct": 10.0
+}

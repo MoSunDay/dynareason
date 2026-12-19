@@ -1,0 +1,373 @@
+# 38 Paired General Pet Skill Families (38 Low + 38 High = 76 skills)
+# Mechanically inspired by classic Shenwu tactics with 100% original xianxia names (zero name overlap).
+
+max_skills_per_pet = 9
+max_special_skills_per_pet = 2
+
+# ==================== A. 物理输出类 (8 对) ====================
+
+[[general_families]]
+family_id = "p_phys_crit"
+category = "phys_offense"
+trigger = "passive"
+legacy_traits = ["phys_crit"]
+semantic_tags = ["phys_offense", "crit_up"]
+vfx_asset_id = "vfx_passive_tianjian"
+low = { id = "p_phys_crit_low", name = "破煞", primary_pct = 10.0, description = "物理攻击暴击率 +10%" }
+high = { id = "p_phys_crit_high", name = "高阶·破煞", primary_pct = 20.0, description = "物理攻击暴击率 +20%" }
+
+[[general_families]]
+family_id = "p_phys_combo"
+category = "phys_offense"
+trigger = "passive"
+legacy_traits = ["double_strike"]
+semantic_tags = ["phys_offense", "multi_hit"]
+vfx_asset_id = "vfx_triple_slash"
+low = { id = "p_phys_combo_low", name = "叠刃", primary_pct = -15.0, chance_pct = 45.0, description = "物理普攻 45% 概率触发 2 次攻击，物伤结果 -15%" }
+high = { id = "p_phys_combo_high", name = "高阶·叠刃", primary_pct = -10.0, chance_pct = 55.0, description = "物理普攻 55% 概率触发 2 次攻击，物伤结果 -10%" }
+
+[[general_families]]
+family_id = "p_ambush"
+category = "phys_offense"
+trigger = "passive"
+semantic_tags = ["phys_offense", "anti_counter", "anti_thorns"]
+vfx_asset_id = "vfx_tianjian_pierce_star"
+low = { id = "p_ambush_low", name = "潜袭", primary_pct = 5.0, description = "物理攻击无视目标反击与反震，物伤 +5%" }
+high = { id = "p_ambush_high", name = "高阶·潜袭", primary_pct = 10.0, description = "物理攻击无视目标反击与反震，物伤 +10%" }
+
+[[general_families]]
+family_id = "p_lifesteal"
+category = "phys_offense"
+trigger = "passive"
+legacy_traits = ["vampiric"]
+semantic_tags = ["phys_offense", "lifesteal", "sustain"]
+vfx_asset_id = "vfx_heal_aura"
+low = { id = "p_lifesteal_low", name = "汲血", primary_pct = 20.0, description = "物理伤害 20% 转化为自身气血（对幽冥魂目标失效）" }
+high = { id = "p_lifesteal_high", name = "高阶·汲血", primary_pct = 30.0, description = "物理伤害 30% 转化为自身气血（对幽冥魂目标失效）" }
+
+[[general_families]]
+family_id = "p_might"
+category = "phys_offense"
+trigger = "passive"
+semantic_tags = ["phys_offense", "patk_up"]
+vfx_asset_id = "vfx_buff_atk_def"
+low = { id = "p_might_low", name = "霸力", primary_pct = 8.0, secondary_pct = -10.0, description = "物攻 +8%（攻击携厚土目标时伤害 -10%）" }
+high = { id = "p_might_high", name = "高阶·霸力", primary_pct = 15.0, secondary_pct = -12.0, description = "物攻 +15%（攻击携高阶·厚土目标时伤害 -12%）" }
+
+[[general_families]]
+family_id = "p_pursuit"
+category = "phys_offense"
+trigger = "passive"
+semantic_tags = ["phys_offense", "finisher", "chase"]
+vfx_asset_id = "vfx_triple_slash"
+low = { id = "p_pursuit_low", name = "衔尾", primary_pct = 70.0, chance_pct = 60.0, description = "物理普攻击倒目标时 60% 概率以 70% 伤害随机追击另 1 敌（每回合限 1 次）" }
+high = { id = "p_pursuit_high", name = "高阶·衔尾", primary_pct = 85.0, chance_pct = 100.0, description = "物理普攻击倒目标时 100% 以 85% 伤害随机追击另 1 敌（每回合限 1 次）" }
+
+[[general_families]]
+family_id = "p_momentum"
+category = "phys_offense"
+trigger = "passive"
+semantic_tags = ["phys_offense", "opening_burst"]
+vfx_asset_id = "vfx_buff_atk_def"
+low = { id = "p_momentum_low", name = "凌锋", primary_pct = 12.0, turns = 2, description = "出场前 2 回合物理伤害 +12%" }
+high = { id = "p_momentum_high", name = "高阶·凌锋", primary_pct = 20.0, turns = 3, description = "出场前 3 回合物理伤害 +20%" }
+
+[[general_families]]
+family_id = "p_vengeance"
+category = "phys_offense"
+trigger = "passive"
+semantic_tags = ["phys_offense", "low_hp_scaling"]
+vfx_asset_id = "vfx_buff_burn"
+low = { id = "p_vengeance_low", name = "燃怨", primary_pct = 15.0, description = "自身气血越低物理伤害越高，最高 +15%" }
+high = { id = "p_vengeance_high", name = "高阶·燃怨", primary_pct = 28.0, description = "自身气血越低物理伤害越高，最高 +28%" }
+
+# ==================== B. 法术输出类 (8 对：4 被动 + 4 主动法术) ====================
+
+[[general_families]]
+family_id = "p_magic_amp"
+category = "magic_offense"
+trigger = "passive"
+legacy_traits = ["magic_burst"]
+semantic_tags = ["magic_offense", "magic_amp"]
+vfx_asset_id = "vfx_passive_xuanlei"
+low = { id = "p_magic_amp_low", name = "蕴灵", primary_pct = 10.0, description = "法术伤害 +10%，普攻转为法攻结算" }
+high = { id = "p_magic_amp_high", name = "高阶·蕴灵", primary_pct = 20.0, description = "法术伤害 +20%，普攻转为法攻结算" }
+
+[[general_families]]
+family_id = "p_magic_combo"
+category = "magic_offense"
+trigger = "passive"
+semantic_tags = ["magic_offense", "magic_combo"]
+vfx_asset_id = "vfx_lightning_strike"
+low = { id = "p_magic_combo_low", name = "迭法", primary_pct = 50.0, chance_pct = 20.0, description = "主动法攻时 20% 概率追加 1 次 50% 伤害法术连击" }
+high = { id = "p_magic_combo_high", name = "高阶·迭法", primary_pct = 55.0, chance_pct = 30.0, description = "主动法攻时 30% 概率追加 1 次 55% 伤害法术连击" }
+
+[[general_families]]
+family_id = "p_magic_crit"
+category = "magic_offense"
+trigger = "passive"
+legacy_traits = ["magic_crit"]
+semantic_tags = ["magic_offense", "crit_up"]
+vfx_asset_id = "vfx_passive_xuanlei"
+low = { id = "p_magic_crit_low", name = "灵曜", primary_pct = 10.0, description = "法术攻击暴击率 +10%" }
+high = { id = "p_magic_crit_high", name = "高阶·灵曜", primary_pct = 20.0, description = "法术攻击暴击率 +20%" }
+
+[[general_families]]
+family_id = "p_magic_flux"
+category = "magic_offense"
+trigger = "passive"
+semantic_tags = ["magic_offense", "variance_up"]
+vfx_asset_id = "vfx_xuanlei_spirit_focus"
+low = { id = "p_magic_flux_low", name = "潮涌", primary_pct = 85.0, secondary_pct = 120.0, description = "法术伤害在 85%~120% 区间波动" }
+high = { id = "p_magic_flux_high", name = "高阶·潮涌", primary_pct = 85.0, secondary_pct = 135.0, description = "法术伤害在 85%~135% 区间波动（期望 +10%）" }
+
+[[general_families]]
+family_id = "p_aoe_thunder"
+category = "magic_offense"
+trigger = "active"
+semantic_tags = ["magic_aoe", "thunder", "rage_drain"]
+vfx_asset_id = "vfx_lightning_strike"
+low = { id = "p_aoe_thunder_low", name = "落电术", primary_pct = 72.0, active = { kind = "magic_attack", target = "enemy_multi", max_targets = 2, mp_cost = 70, power_pct = 72.0 }, description = "雷系群法攻击敌方 2 目标（72% 倍率）" }
+high = { id = "p_aoe_thunder_high", name = "高阶·落电术", primary_pct = 78.0, secondary_pct = 8.0, chance_pct = 10.0, active = { kind = "magic_attack", target = "enemy_multi", max_targets = 3, mp_cost = 85, power_pct = 78.0 }, description = "雷系群法攻击敌方 3 目标（78% 倍率），10% 概率削减 8 点战意" }
+
+[[general_families]]
+family_id = "p_aoe_flame"
+category = "magic_offense"
+trigger = "active"
+semantic_tags = ["magic_aoe", "fire", "burn_dot"]
+vfx_asset_id = "vfx_fire_lotus"
+low = { id = "p_aoe_flame_low", name = "焚焰术", primary_pct = 70.0, chance_pct = 12.0, turns = 2, active = { kind = "magic_attack", target = "enemy_multi", max_targets = 2, mp_cost = 70, power_pct = 70.0, status_effect = "burn", status_turns = 2 }, description = "火系群法攻击敌方 2 目标（70% 倍率），12% 概率灼烧 2 回合" }
+high = { id = "p_aoe_flame_high", name = "高阶·焚焰术", primary_pct = 76.0, chance_pct = 20.0, turns = 2, active = { kind = "magic_attack", target = "enemy_multi", max_targets = 3, mp_cost = 85, power_pct = 76.0, status_effect = "burn", status_turns = 2 }, description = "火系群法攻击敌方 3 目标（76% 倍率），20% 概率灼烧 2 回合" }
+
+[[general_families]]
+family_id = "p_single_frost"
+category = "magic_offense"
+trigger = "active"
+semantic_tags = ["magic_single", "ice", "spd_down"]
+vfx_asset_id = "vfx_ice_freeze"
+low = { id = "p_single_frost_low", name = "凝霜诀", primary_pct = 118.0, secondary_pct = 8.0, chance_pct = 15.0, turns = 2, active = { kind = "magic_attack", target = "enemy_single", max_targets = 1, mp_cost = 55, power_pct = 118.0, status_effect = "enemy_spd_down", status_turns = 2 }, description = "冰系单法（118% 倍率），15% 降低目标 8% 速度 2 回合" }
+high = { id = "p_single_frost_high", name = "高阶·凝霜诀", primary_pct = 132.0, secondary_pct = 12.0, chance_pct = 25.0, turns = 2, active = { kind = "magic_attack", target = "enemy_single", max_targets = 1, mp_cost = 70, power_pct = 132.0, status_effect = "enemy_spd_down", status_turns = 2 }, description = "冰系单法（132% 倍率），25% 降低目标 12% 速度 2 回合" }
+
+[[general_families]]
+family_id = "p_single_rock"
+category = "magic_offense"
+trigger = "active"
+semantic_tags = ["magic_single", "earth", "mdef_down"]
+vfx_asset_id = "vfx_xuanlei_karma_flame"
+low = { id = "p_single_rock_low", name = "陨石诀", primary_pct = 120.0, secondary_pct = 10.0, chance_pct = 10.0, turns = 2, active = { kind = "magic_attack", target = "enemy_single", max_targets = 1, mp_cost = 55, power_pct = 120.0, status_effect = "mdef_down", status_turns = 2 }, description = "岩系单法（120% 倍率），10% 降低目标 10% 法防 2 回合" }
+high = { id = "p_single_rock_high", name = "高阶·陨石诀", primary_pct = 135.0, secondary_pct = 15.0, chance_pct = 20.0, turns = 2, active = { kind = "magic_attack", target = "enemy_single", max_targets = 1, mp_cost = 70, power_pct = 135.0, status_effect = "mdef_down", status_turns = 2 }, description = "岩系单法（135% 倍率），20% 降低目标 15% 法防 2 回合" }
+
+# ==================== C. 生存保命类 (5 对) ====================
+
+[[general_families]]
+family_id = "p_revive_lotus"
+category = "survival"
+trigger = "passive"
+legacy_traits = ["blessed_revive_low", "blessed_revive_med"]
+semantic_tags = ["survival", "blessed_revive"]
+vfx_asset_id = "vfx_revive_lotus"
+low = { id = "p_revive_lotus_low", name = "金莲续命", primary_pct = 50.0, chance_pct = 15.0, description = "致命伤 15% 概率复生并恢复 50% 气血（单次出场限 1 次，受断生克制）" }
+high = { id = "p_revive_lotus_high", name = "高阶·金莲续命", primary_pct = 75.0, chance_pct = 25.0, description = "致命伤 25% 概率复生并恢复 75% 气血（单次出场限 1 次，受高阶·断生克制）" }
+
+[[general_families]]
+family_id = "p_last_stand"
+category = "survival"
+trigger = "passive"
+semantic_tags = ["survival", "survive_one_hp"]
+vfx_asset_id = "vfx_passive_jishi"
+low = { id = "p_last_stand_low", name = "留魂", chance_pct = 25.0, description = "致命伤 25% 概率保留 1 点气血存活（受断生克制）" }
+high = { id = "p_last_stand_high", name = "高阶·留魂", chance_pct = 38.0, description = "致命伤 38% 概率保留 1 点气血存活（受高阶·断生克制）" }
+
+[[general_families]]
+family_id = "p_undying_wraith"
+category = "survival"
+trigger = "passive"
+semantic_tags = ["survival", "undying_ghost", "seal_immune"]
+vfx_asset_id = "vfx_soul_maze"
+low = { id = "p_undying_wraith_low", name = "幽冥魂", turns = 5, description = "免疫封印与异常，倒地不离场 5 回合后满血复活（不可受疗，受镇邪克制击飞）" }
+high = { id = "p_undying_wraith_high", name = "高阶·幽冥魂", turns = 3, description = "免疫封印与异常，倒地不离场 3 回合后满血复活（不可受疗，受高阶·镇邪克制击飞）" }
+
+[[general_families]]
+family_id = "p_vitality"
+category = "survival"
+trigger = "passive"
+semantic_tags = ["survival", "hp_up"]
+vfx_asset_id = "vfx_heal_aura"
+low = { id = "p_vitality_low", name = "磐体", primary_pct = 12.0, description = "最大气血上限 +12%" }
+high = { id = "p_vitality_high", name = "高阶·磐体", primary_pct = 22.0, description = "最大气血上限 +22%" }
+
+[[general_families]]
+family_id = "p_regen"
+category = "survival"
+trigger = "passive"
+semantic_tags = ["survival", "hp_regen", "mp_regen"]
+vfx_asset_id = "vfx_heal_aura"
+low = { id = "p_regen_low", name = "吐纳", primary_pct = 4.0, secondary_pct = 6.0, description = "每回合末回复 4% 最大气血与 6% 最大法力" }
+high = { id = "p_regen_high", name = "高阶·吐纳", primary_pct = 8.0, secondary_pct = 12.0, description = "每回合末回复 8% 最大气血与 12% 最大法力" }
+
+# ==================== D. 防御减伤与反制类 (6 对) ====================
+
+[[general_families]]
+family_id = "p_iron_guard"
+category = "defense_counter"
+trigger = "passive"
+legacy_traits = ["iron_shell"]
+semantic_tags = ["defense", "pdef_up", "anti_might"]
+vfx_asset_id = "vfx_jishi_panshi"
+low = { id = "p_iron_guard_low", name = "厚土", primary_pct = 10.0, secondary_pct = 8.0, description = "物防 +10%，受「霸力」物理伤害额外 -8%" }
+high = { id = "p_iron_guard_high", name = "高阶·厚土", primary_pct = 18.0, secondary_pct = 12.0, description = "物防 +18%，受「霸力」物理伤害额外 -12%" }
+
+[[general_families]]
+family_id = "p_fortitude"
+category = "defense_counter"
+trigger = "passive"
+legacy_traits = ["anti_crit"]
+semantic_tags = ["defense", "anti_crit", "magic_evade"]
+vfx_asset_id = "vfx_buff_shield"
+low = { id = "p_fortitude_low", name = "守正", primary_pct = 50.0, chance_pct = 8.0, description = "免疫物法暴击，受法伤 8% 概率减半" }
+high = { id = "p_fortitude_high", name = "高阶·守正", primary_pct = 60.0, chance_pct = 15.0, description = "免疫物法暴击，受法伤 15% 概率减免 60%" }
+
+[[general_families]]
+family_id = "p_magic_ward"
+category = "defense_counter"
+trigger = "passive"
+semantic_tags = ["defense", "magic_dmg_reduce"]
+vfx_asset_id = "vfx_jishi_qiming"
+low = { id = "p_magic_ward_low", name = "避灵", primary_pct = 12.0, description = "受到的法术伤害常驻降低 12%" }
+high = { id = "p_magic_ward_high", name = "高阶·避灵", primary_pct = 22.0, description = "受到的法术伤害常驻降低 22%" }
+
+[[general_families]]
+family_id = "p_opening_barrier"
+category = "defense_counter"
+trigger = "passive"
+legacy_traits = ["guardian_shield"]
+semantic_tags = ["defense", "opening_shield"]
+vfx_asset_id = "vfx_buff_shield"
+low = { id = "p_opening_barrier_low", name = "灵甲", primary_pct = 12.0, secondary_pct = 8.0, turns = 2, description = "出场获得 12% 血量吸收护盾，前 2 回合物防 +8%" }
+high = { id = "p_opening_barrier_high", name = "高阶·灵甲", primary_pct = 20.0, secondary_pct = 12.0, turns = 3, description = "出场获得 20% 血量吸收护盾，前 3 回合双防 +12%" }
+
+[[general_families]]
+family_id = "p_thorns"
+category = "defense_counter"
+trigger = "passive"
+legacy_traits = ["thorns_counter"]
+semantic_tags = ["counter", "thorns", "break_combo"]
+vfx_asset_id = "vfx_tianjian_counter"
+low = { id = "p_thorns_low", name = "棘返", primary_pct = 25.0, chance_pct = 25.0, description = "受近战物伤 25% 概率反震 25% 伤害并打断连击（被潜袭无视）" }
+high = { id = "p_thorns_high", name = "高阶·棘返", primary_pct = 40.0, chance_pct = 35.0, description = "受近战物伤 35% 概率反震 40% 伤害并打断连击（被潜袭无视）" }
+
+[[general_families]]
+family_id = "p_riposte"
+category = "defense_counter"
+trigger = "passive"
+semantic_tags = ["counter", "riposte"]
+vfx_asset_id = "vfx_tianjian_counter"
+low = { id = "p_riposte_low", name = "回锋", primary_pct = 75.0, chance_pct = 20.0, description = "受近战物理攻击 20% 概率以 75% 物攻立即反击（被潜袭无视）" }
+high = { id = "p_riposte_high", name = "高阶·回锋", primary_pct = 100.0, chance_pct = 30.0, description = "受近战物理攻击 30% 概率以 100% 物攻立即反击（被潜袭无视）" }
+
+# ==================== E. 速度、隐身与功能辅助类 (6 对) ====================
+
+[[general_families]]
+family_id = "p_swift"
+category = "speed_support"
+trigger = "passive"
+semantic_tags = ["speed", "spd_up"]
+vfx_asset_id = "vfx_passive_lingxu"
+low = { id = "p_swift_low", name = "疾风步", primary_pct = 10.0, description = "速度 +10%" }
+high = { id = "p_swift_high", name = "高阶·疾风步", primary_pct = 20.0, description = "速度 +20%" }
+
+[[general_families]]
+family_id = "p_agile_evade"
+category = "speed_support"
+trigger = "passive"
+semantic_tags = ["speed", "evade", "accuracy"]
+vfx_asset_id = "vfx_passive_lingxu"
+low = { id = "p_agile_evade_low", name = "轻身", primary_pct = 8.0, description = "物理命中 +8%，物理闪避 +8%" }
+high = { id = "p_agile_evade_high", name = "高阶·轻身", primary_pct = 15.0, secondary_pct = 8.0, description = "物理命中 +15%，物理闪避 +15%，受群攻伤害 -8%" }
+
+[[general_families]]
+family_id = "p_stealth"
+category = "speed_support"
+trigger = "passive"
+legacy_traits = ["stealth_opening"]
+semantic_tags = ["stealth", "preserves_stealth"]
+vfx_asset_id = "vfx_soul_maze"
+low = { id = "p_stealth_low", name = "遁形", primary_pct = -15.0, turns = 2, description = "出场隐身 2 回合（物伤 -15%，喂药/防御/辅助不破隐）" }
+high = { id = "p_stealth_high", name = "高阶·遁形", primary_pct = -10.0, secondary_pct = 5.0, turns = 3, description = "出场隐身 3 回合（物伤 -10%，速度 +5%，喂药/防御/辅助不破隐）" }
+
+[[general_families]]
+family_id = "p_perception"
+category = "speed_support"
+trigger = "passive"
+legacy_traits = ["perception"]
+semantic_tags = ["anti_stealth", "perception_hit"]
+vfx_asset_id = "vfx_lingxu_taiyi"
+low = { id = "p_perception_low", name = "洞虚", primary_pct = 8.0, description = "无视目标隐身，对隐身单位伤害 +8%" }
+high = { id = "p_perception_high", name = "高阶·洞虚", primary_pct = 18.0, secondary_pct = 10.0, description = "无视目标隐身，对隐身单位伤害 +18%、命中 +10%" }
+
+[[general_families]]
+family_id = "p_swift_feed"
+category = "speed_support"
+trigger = "on_medicine"
+legacy_traits = ["swift_feed"]
+semantic_tags = ["speed_support", "swift_medicine"]
+vfx_asset_id = "vfx_heal_aura"
+low = { id = "p_swift_feed_low", name = "灵递", primary_pct = 15.0, description = "使用药品速度倍率提升至 1.15x" }
+high = { id = "p_swift_feed_high", name = "高阶·灵递", primary_pct = 25.0, secondary_pct = 10.0, description = "使用药品速度倍率提升至 1.25x，且喂药基础疗效 +10%" }
+
+[[general_families]]
+family_id = "p_clear_mind"
+category = "speed_support"
+trigger = "passive"
+legacy_traits = ["seal_resist"]
+semantic_tags = ["control_resist", "auto_cleanse"]
+vfx_asset_id = "vfx_lingxu_chengxin"
+low = { id = "p_clear_mind_low", name = "澄明", primary_pct = 10.0, description = "抗封率 +10%，免疫混乱与逃跑" }
+high = { id = "p_clear_mind_high", name = "高阶·澄明", primary_pct = 20.0, description = "抗封率 +20%，每回合末自动清除自身 1 个非封印异常状态" }
+
+# ==================== F. 战术克制与干扰类 (5 对) ====================
+
+[[general_families]]
+family_id = "p_judgment"
+category = "tactical_control"
+trigger = "passive"
+semantic_tags = ["anti_revive", "pet_hunter"]
+vfx_asset_id = "vfx_tianjian_antiheal"
+low = { id = "p_judgment_low", name = "断生", primary_pct = 15.0, description = "攻击携金莲续命/留魂目标时伤害 +15%，并使其低级保命/续命失效" }
+high = { id = "p_judgment_high", name = "高阶·断生", primary_pct = 25.0, description = "攻击携金莲续命/留魂目标时伤害 +25%，并彻底破除低/高阶保命与续命" }
+
+[[general_families]]
+family_id = "p_exorcism"
+category = "tactical_control"
+trigger = "passive"
+semantic_tags = ["anti_ghost", "pet_hunter"]
+vfx_asset_id = "vfx_lingxu_taiyi"
+low = { id = "p_exorcism_low", name = "镇邪", primary_pct = 50.0, description = "对携幽冥魂目标伤害 +50%，击杀直接击飞离场" }
+high = { id = "p_exorcism_high", name = "高阶·镇邪", primary_pct = 100.0, description = "对携幽冥魂目标伤害 +100%，击杀直接击飞离场" }
+
+[[general_families]]
+family_id = "p_mana_drain"
+category = "tactical_control"
+trigger = "passive"
+semantic_tags = ["mp_drain", "rage_drain"]
+vfx_asset_id = "vfx_xuanlei_mana_drain"
+low = { id = "p_mana_drain_low", name = "蚀灵", primary_pct = 15.0, description = "攻击命中时额外削减目标相当于伤害 15% 的法力 MP" }
+high = { id = "p_mana_drain_high", name = "高阶·蚀灵", primary_pct = 30.0, secondary_pct = 5.0, description = "攻击命中时额外削减目标相当于伤害 30% 的法力 MP 与 5 点战意" }
+
+[[general_families]]
+family_id = "p_venom"
+category = "tactical_control"
+trigger = "passive"
+semantic_tags = ["poison_dot", "anti_heal"]
+vfx_asset_id = "vfx_buff_antiheal"
+low = { id = "p_venom_low", name = "瘴毒", primary_pct = 5.0, secondary_pct = 10.0, chance_pct = 25.0, turns = 2, description = "攻击 25% 概率使目标中毒 2 回合（每回合损 5% 血、降 10% 受疗）" }
+high = { id = "p_venom_high", name = "高阶·瘴毒", primary_pct = 8.0, secondary_pct = 15.0, chance_pct = 35.0, turns = 3, description = "攻击 35% 概率使目标中毒 3 回合（每回合损 8% 血、降 15% 受疗）" }
+
+[[general_families]]
+family_id = "p_daze"
+category = "tactical_control"
+trigger = "passive"
+semantic_tags = ["interrupt", "control"]
+vfx_asset_id = "vfx_seal_talisman"
+low = { id = "p_daze_low", name = "震荡", primary_pct = 25.0, chance_pct = 20.0, description = "单次伤害超目标最大血量 25% 时，20% 概率打断其本回合未出手行动" }
+high = { id = "p_daze_high", name = "高阶·震荡", primary_pct = 20.0, chance_pct = 30.0, description = "单次伤害超目标最大血量 20% 时，30% 概率打断其本回合未出手行动" }

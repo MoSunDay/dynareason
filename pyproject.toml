@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynareason"
+version = "2.0.0-alpha.1"
+description = "DynaReason v2: Frozen Reasoning Backbone + Ontology-MoE External Dynamic Weights for ORLM"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.5",
+    "safetensors>=0.4",
+    "transformers>=4.50",
+    "tokenizers>=0.20",
+    "pillow>=10.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

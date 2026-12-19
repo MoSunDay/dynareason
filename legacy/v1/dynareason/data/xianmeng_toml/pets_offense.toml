@@ -1,0 +1,210 @@
+# 27 Expanded Original Chinese Xianxia Pet Archetypes (merged with 5 core archetypes in pets.toml = 32 total)
+# Covers all 5 roles, 10 world maps (5 Safe + 5 PVP), 7 daily activities, and all 10 Special Skills.
+
+# ==================== A. 物理输出与血耐攻系 (+7, 共 8) ====================
+
+[[archetypes]]
+id = "pet_jianzhong_spirit"
+name = "古冢剑灵"
+role = "physical_burst"
+asset_id = "pet_jianzhong_spirit"
+planned_asset_id = "pet_jianzhong_spirit"
+skeleton_family = "sword_spirit"
+source_maps = ["M06"]
+source_activities = ["star_mansions"]
+traits = ["phys_crit", "double_strike"]
+innate_special_skill = "sp_blade_tempest"
+innate_general_pool = ["p_phys_crit", "p_might", "p_momentum", "p_ambush"]
+lore = "苍莽剑冢残剑凝魂所化，擅长剑雨扫苍穹群攻压阵"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.90, mp = 0.72, patk = 1.18, pdef = 0.84, matk = 0.40, mdef = 0.74, spd = 0.92 }
+
+[[archetypes]]
+id = "pet_mozhu_bear"
+name = "墨竹拳熊"
+role = "physical_burst"
+asset_id = "pet_mozhu_bear"
+planned_asset_id = "pet_mozhu_bear"
+skeleton_family = "beast_quad"
+source_maps = ["M04"]
+source_activities = ["nine_heavens_tower"]
+traits = ["iron_shell", "vampiric"]
+innate_special_skill = "sp_dragon_rend"
+innate_general_pool = ["p_iron_guard", "p_riposte", "p_vengeance", "p_lifesteal"]
+lore = "栖居墨竹山庄的刚猛拳熊，血厚甲坚擅后手反打"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 1.06, mp = 0.62, patk = 1.10, pdef = 0.98, matk = 0.38, mdef = 0.82, spd = 0.78 }
+
+[[archetypes]]
+id = "pet_shuangya_wolf"
+name = "霜牙玄狼"
+role = "physical_burst"
+asset_id = "pet_shuangya_wolf"
+planned_asset_id = "pet_shuangya_wolf"
+skeleton_family = "beast_quad"
+source_maps = ["M08"]
+source_activities = ["spirit_convoy"]
+traits = ["stealth_opening", "phys_crit"]
+innate_special_skill = "sp_soul_siphon_strike"
+innate_general_pool = ["p_stealth", "p_ambush", "p_judgment", "p_swift"]
+lore = "昆仑雪原极速隐攻玄狼，专擅抢先手控怒清宠"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.80, mp = 0.68, patk = 1.16, pdef = 0.74, matk = 0.40, mdef = 0.74, spd = 1.12 }
+
+[[archetypes]]
+id = "pet_chizong_lion"
+name = "赤鬃炎狮"
+role = "physical_burst"
+asset_id = "pet_chizong_lion"
+planned_asset_id = "pet_chizong_lion"
+skeleton_family = "beast_quad"
+source_maps = ["M09"]
+source_activities = ["star_mansions"]
+traits = ["phys_crit", "double_strike"]
+innate_special_skill = "sp_karma_duality"
+innate_general_pool = ["p_phys_crit", "p_momentum", "p_pursuit", "p_might"]
+lore = "赤焰火山霸主炎狮，一招阴阳判生足以一击定乾坤"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.88, mp = 0.66, patk = 1.20, pdef = 0.80, matk = 0.42, mdef = 0.72, spd = 0.90 }
+
+[[archetypes]]
+id = "pet_tongbi_ape"
+name = "通臂石猿"
+role = "physical_burst"
+asset_id = "pet_tongbi_ape"
+planned_asset_id = "pet_tongbi_ape"
+skeleton_family = "monkey_warrior"
+source_maps = ["M04"]
+source_activities = ["five_peaks_purge"]
+traits = ["iron_shell", "vampiric"]
+innate_special_skill = "sp_blade_tempest"
+innate_general_pool = ["p_vitality", "p_iron_guard", "p_lifesteal", "p_vengeance"]
+lore = "五岳灵石孕育的通臂战猿，血耐剑雨持续压制力极强"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 1.04, mp = 0.68, patk = 1.14, pdef = 0.96, matk = 0.38, mdef = 0.80, spd = 0.76 }
+
+[[archetypes]]
+id = "pet_zhuying_boy"
+name = "竹影剑童"
+role = "physical_burst"
+asset_id = "pet_zhuying_boy"
+planned_asset_id = "pet_zhuying_boy"
+skeleton_family = "humanoid_spirit"
+source_maps = ["M04"]
+source_activities = ["nine_heavens_tower", "dao_sparring"]
+traits = ["phys_crit", "double_strike"]
+innate_general_pool = ["p_phys_crit", "p_ambush", "p_pursuit", "p_agile_evade"]
+lore = "身法迅捷的竹林灵童，极佳的高暴追击合宠胚子"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.84, mp = 0.66, patk = 1.14, pdef = 0.76, matk = 0.42, mdef = 0.76, spd = 1.04 }
+
+[[archetypes]]
+id = "pet_youming_envoy"
+name = "幽谷冥使"
+role = "physical_burst"
+asset_id = "pet_youming_envoy"
+planned_asset_id = "pet_youming_envoy"
+skeleton_family = "humanoid_spirit"
+source_maps = ["M10"]
+source_activities = ["hexagram_trials"]
+traits = ["phys_crit", "seal_resist"]
+innate_special_skill = "sp_karma_duality"
+innate_general_pool = ["p_undying_wraith", "p_ambush", "p_exorcism", "p_judgment"]
+lore = "幽冥裂谷巡游冥使，兼具幽冥不灭与判生点杀之能"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.94, mp = 0.76, patk = 1.16, pdef = 0.84, matk = 0.45, mdef = 0.90, spd = 0.86 }
+
+# ==================== B. 法术群秒与守尸收割系 (+6, 共 7) ====================
+
+[[archetypes]]
+id = "pet_zidian_jiao"
+name = "紫电幼蛟"
+role = "magic_finisher"
+asset_id = "pet_zidian_jiao"
+planned_asset_id = "pet_zidian_jiao"
+skeleton_family = "dragon_baby"
+source_maps = ["M07"]
+source_activities = ["star_mansions"]
+traits = ["magic_burst", "magic_crit"]
+innate_special_skill = "sp_soul_siphon_strike"
+innate_general_pool = ["p_aoe_thunder", "p_mana_drain", "p_magic_combo", "p_magic_amp"]
+lore = "雷泽古墟紫电灵蛟，群雷压血同时削减敌方灵力战意"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.86, mp = 1.18, patk = 0.42, pdef = 0.76, matk = 1.16, mdef = 0.94, spd = 0.92 }
+
+[[archetypes]]
+id = "pet_chiyu_phoenix"
+name = "赤羽丹凰"
+role = "magic_finisher"
+asset_id = "pet_chiyu_phoenix"
+planned_asset_id = "pet_chiyu_phoenix"
+skeleton_family = "avian"
+source_maps = ["M09"]
+source_activities = ["hexagram_trials"]
+traits = ["magic_burst", "magic_crit", "blessed_revive_low"]
+innate_special_skill = "sp_ninefold_flare"
+innate_general_pool = ["p_magic_crit", "p_magic_flux", "p_revive_lotus", "p_aoe_flame"]
+lore = "浴火而生的丹凰仙禽，法术爆发全服顶尖且具金莲复生之姿"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.80, mp = 1.16, patk = 0.40, pdef = 0.70, matk = 1.20, mdef = 0.96, spd = 0.94 }
+
+[[archetypes]]
+id = "pet_jiuxiao_roc"
+name = "九霄雷鹏"
+role = "magic_finisher"
+asset_id = "pet_jiuxiao_roc"
+planned_asset_id = "pet_jiuxiao_roc"
+skeleton_family = "avian"
+source_maps = ["M07"]
+source_activities = ["star_mansions"]
+traits = ["magic_burst", "magic_crit"]
+innate_general_pool = ["p_aoe_thunder", "p_magic_combo", "p_magic_crit", "p_swift"]
+lore = "御风掣电的敏法神鹏，先手雷法压制敌方脆皮血线"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.82, mp = 1.12, patk = 0.44, pdef = 0.72, matk = 1.14, mdef = 0.90, spd = 1.06 }
+
+[[archetypes]]
+id = "pet_canglan_mermaid"
+name = "沧澜鲛女"
+role = "magic_finisher"
+asset_id = "pet_canglan_mermaid"
+planned_asset_id = "pet_canglan_mermaid"
+skeleton_family = "humanoid_spirit"
+source_maps = ["M05"]
+source_activities = ["nine_heavens_tower"]
+traits = ["magic_burst", "seal_resist"]
+innate_general_pool = ["p_single_frost", "p_magic_amp", "p_magic_ward", "p_regen"]
+lore = "沧澜水府冰灵鲛女，耐法控速且灵力续航绵长"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.94, mp = 1.18, patk = 0.38, pdef = 0.82, matk = 1.10, mdef = 1.06, spd = 0.84 }
+
+[[archetypes]]
+id = "pet_taixu_bagua"
+name = "太虚八卦灵"
+role = "magic_finisher"
+asset_id = "pet_taixu_bagua"
+planned_asset_id = "pet_taixu_bagua"
+skeleton_family = "sword_spirit"
+source_maps = ["M10"]
+source_activities = ["taixu_labyrinth", "hexagram_trials"]
+traits = ["magic_burst", "perception"]
+innate_special_skill = "sp_soul_siphon_strike"
+innate_general_pool = ["p_single_rock", "p_magic_flux", "p_magic_combo", "p_perception"]
+lore = "太虚秘境八卦灵阵所化器灵，擅长波动法连与破法控怒"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 0.92, mp = 1.14, patk = 0.42, pdef = 0.88, matk = 1.14, mdef = 1.02, spd = 0.86 }
+
+[[archetypes]]
+id = "pet_xuanbing_koi"
+name = "玄冰龙鲤"
+role = "magic_finisher"
+asset_id = "pet_xuanbing_koi"
+planned_asset_id = "pet_xuanbing_koi"
+skeleton_family = "dragon_baby"
+source_maps = ["M08"]
+source_activities = ["spirit_convoy"]
+traits = ["magic_burst", "anti_crit"]
+innate_general_pool = ["p_single_frost", "p_vitality", "p_fortitude", "p_magic_flux"]
+lore = "冰原灵池跃龙门所化血法龙鲤，抗暴站场稳健输出"
+aptitude_ranges = { wu = { min = 58, max = 68 }, ding = { min = 70, max = 82 }, bing = { min = 86, max = 98 }, yi = { min = 102, max = 114 }, jia = { min = 118, max = 130 } }
+role_multipliers = { hp = 1.02, mp = 1.10, patk = 0.40, pdef = 0.86, matk = 1.08, mdef = 1.00, spd = 0.78 }

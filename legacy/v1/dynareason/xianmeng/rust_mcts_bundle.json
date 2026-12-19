@@ -1,0 +1,319 @@
+{
+  "rust_60_puzzles_mcts48": {
+    "policy": "DynaReason-MCTS48",
+    "total_puzzles": 60,
+    "top1_hits": 57,
+    "top1_hit_rate_pct": 95.0,
+    "criterion_hit_rate_pct": 90.0,
+    "mean_q_loss": 0.1072,
+    "max_q_loss": 0.4203,
+    "avg_latency_ms": 79.4,
+    "p95_latency_ms": 87.31,
+    "categories": [
+      {
+        "category": "pre_cleanse_and_burst",
+        "label": "配速预解封+同回合爆发",
+        "count": 8,
+        "top1_hits": 8,
+        "top1_hit_rate_pct": 100.0,
+        "criterion_hit_rate_pct": 100.0,
+        "mean_q_loss": 0.1521
+      },
+      {
+        "category": "turtle_revive_anti_camp",
+        "label": "龟速拉人+稳血防守尸",
+        "count": 8,
+        "top1_hits": 8,
+        "top1_hit_rate_pct": 100.0,
+        "criterion_hit_rate_pct": 100.0,
+        "mean_q_loss": 0.0538
+      },
+      {
+        "category": "medicine_resistance_control",
+        "label": "同回合控药防药抗衰减",
+        "count": 7,
+        "top1_hits": 4,
+        "top1_hit_rate_pct": 57.14,
+        "criterion_hit_rate_pct": 14.29,
+        "mean_q_loss": 0.0827
+      },
+      {
+        "category": "rage_snipe_interrupt",
+        "label": "锁魂铃控怒断大法器",
+        "count": 8,
+        "top1_hits": 8,
+        "top1_hit_rate_pct": 100.0,
+        "criterion_hit_rate_pct": 100.0,
+        "mean_q_loss": 0.1055
+      },
+      {
+        "category": "focus_vs_control_vs_pet_clear",
+        "label": "点杀/控场/清宠抉择",
+        "count": 8,
+        "top1_hits": 8,
+        "top1_hit_rate_pct": 100.0,
+        "criterion_hit_rate_pct": 100.0,
+        "mean_q_loss": 0.2006
+      },
+      {
+        "category": "guardian_protect_carry",
+        "label": "肉盾保护/御兵保核",
+        "count": 7,
+        "top1_hits": 7,
+        "top1_hit_rate_pct": 100.0,
+        "criterion_hit_rate_pct": 100.0,
+        "mean_q_loss": 0.0524
+      },
+      {
+        "category": "stealth_perception_counter",
+        "label": "隐身宠与感知反隐博弈",
+        "count": 7,
+        "top1_hits": 7,
+        "top1_hit_rate_pct": 100.0,
+        "criterion_hit_rate_pct": 100.0,
+        "mean_q_loss": 0.1057
+      },
+      {
+        "category": "endgame_resummon_and_charge",
+        "label": "残局补宠与绝境大特技",
+        "count": 7,
+        "top1_hits": 7,
+        "top1_hit_rate_pct": 100.0,
+        "criterion_hit_rate_pct": 100.0,
+        "mean_q_loss": 0.0931
+      }
+    ]
+  },
+  "h2h_scaling_tracks": [
+    {
+      "track": "Base v2.2 vs Calibrated (20 CRN)",
+      "compile_ms": 0.0,
+      "tiers": {
+        "0": {
+          "battles": 20,
+          "model_a_wins": 3.0,
+          "model_a_winrate_pct": 15.0,
+          "elo_delta": -301.3,
+          "avg_turns": 6.5,
+          "avg_turn_us_a": 248602
+        },
+        "48": {
+          "battles": 20,
+          "model_a_wins": 5.0,
+          "model_a_winrate_pct": 25.0,
+          "elo_delta": -190.8,
+          "avg_turns": 7.7,
+          "avg_turn_us_a": 55466
+        },
+        "256": {
+          "battles": 20,
+          "model_a_wins": 13.0,
+          "model_a_winrate_pct": 65.0,
+          "elo_delta": 107.5,
+          "avg_turns": 8.6,
+          "avg_turn_us_a": 118927
+        }
+      }
+    },
+    {
+      "track": "Patch mdef_and_hp_buff vs Calibrated (20 CRN)",
+      "compile_ms": 0.939,
+      "tiers": {
+        "0": {
+          "battles": 20,
+          "model_a_wins": 0.0,
+          "model_a_winrate_pct": 0.0,
+          "elo_delta": -798.3,
+          "avg_turns": 6.55,
+          "avg_turn_us_a": 233901
+        },
+        "48": {
+          "battles": 20,
+          "model_a_wins": 7.0,
+          "model_a_winrate_pct": 35.0,
+          "elo_delta": -107.5,
+          "avg_turns": 7.2,
+          "avg_turn_us_a": 54283
+        },
+        "256": {
+          "battles": 20,
+          "model_a_wins": 11.0,
+          "model_a_winrate_pct": 55.0,
+          "elo_delta": 34.9,
+          "avg_turns": 8.35,
+          "avg_turn_us_a": 116940
+        }
+      }
+    },
+    {
+      "track": "Patch pot8_nerf_to_15pct vs Calibrated (20 CRN)",
+      "compile_ms": 1.12,
+      "tiers": {
+        "0": {
+          "battles": 20,
+          "model_a_wins": 2.0,
+          "model_a_winrate_pct": 10.0,
+          "elo_delta": -381.7,
+          "avg_turns": 6.95,
+          "avg_turn_us_a": 219854
+        },
+        "48": {
+          "battles": 20,
+          "model_a_wins": 4.0,
+          "model_a_winrate_pct": 20.0,
+          "elo_delta": -240.8,
+          "avg_turns": 6.65,
+          "avg_turn_us_a": 94339
+        },
+        "256": {
+          "battles": 20,
+          "model_a_wins": 10.0,
+          "model_a_winrate_pct": 50.0,
+          "elo_delta": -0.0,
+          "avg_turns": 8.1,
+          "avg_turn_us_a": 133557
+        }
+      }
+    },
+    {
+      "track": "Patch liufeng_speed_nerf vs Calibrated (20 CRN)",
+      "compile_ms": 1.022,
+      "tiers": {
+        "0": {
+          "battles": 20,
+          "model_a_wins": 7.0,
+          "model_a_winrate_pct": 35.0,
+          "elo_delta": -107.5,
+          "avg_turns": 7.45,
+          "avg_turn_us_a": 252379
+        },
+        "48": {
+          "battles": 20,
+          "model_a_wins": 5.0,
+          "model_a_winrate_pct": 25.0,
+          "elo_delta": -190.8,
+          "avg_turns": 7.5,
+          "avg_turn_us_a": 57585
+        },
+        "256": {
+          "battles": 20,
+          "model_a_wins": 14.0,
+          "model_a_winrate_pct": 70.0,
+          "elo_delta": 147.2,
+          "avg_turns": 8.45,
+          "avg_turn_us_a": 118794
+        }
+      }
+    },
+    {
+      "track": "All 3 Official TOML Patches Pooled vs Calibrated (60 CRN)",
+      "pooled": true,
+      "tiers": {
+        "0": {
+          "battles": 60,
+          "model_a_wins": 9.0,
+          "model_a_winrate_pct": 15.0,
+          "elo_delta": -301.3,
+          "avg_turns": 6.98,
+          "avg_turn_us_a": 235378
+        },
+        "48": {
+          "battles": 60,
+          "model_a_wins": 16.0,
+          "model_a_winrate_pct": 26.67,
+          "elo_delta": -175.7,
+          "avg_turns": 7.12,
+          "avg_turn_us_a": 68736
+        },
+        "256": {
+          "battles": 60,
+          "model_a_wins": 35.0,
+          "model_a_winrate_pct": 58.33,
+          "elo_delta": 58.5,
+          "avg_turns": 8.3,
+          "avg_turn_us_a": 123097
+        }
+      }
+    },
+    {
+      "track": "All 4 Tracks Pooled vs Calibrated (80 CRN)",
+      "pooled": true,
+      "tiers": {
+        "0": {
+          "battles": 80,
+          "model_a_wins": 12.0,
+          "model_a_winrate_pct": 15.0,
+          "elo_delta": -301.3,
+          "avg_turns": 6.86,
+          "avg_turn_us_a": 238684
+        },
+        "48": {
+          "battles": 80,
+          "model_a_wins": 21.0,
+          "model_a_winrate_pct": 26.25,
+          "elo_delta": -179.5,
+          "avg_turns": 7.26,
+          "avg_turn_us_a": 65418
+        },
+        "256": {
+          "battles": 80,
+          "model_a_wins": 48.0,
+          "model_a_winrate_pct": 60.0,
+          "elo_delta": 70.4,
+          "avg_turns": 8.38,
+          "avg_turn_us_a": 122054
+        }
+      }
+    },
+    {
+      "track": "Base v2.2 vs Legacy (20 CRN)",
+      "compile_ms": 0.0,
+      "tiers": {
+        "0": {
+          "battles": 20,
+          "model_a_wins": 16.0,
+          "model_a_winrate_pct": 80.0,
+          "elo_delta": 240.8,
+          "avg_turns": 7.5,
+          "avg_turn_us_a": 279154
+        },
+        "48": {
+          "battles": 20,
+          "model_a_wins": 14.0,
+          "model_a_winrate_pct": 70.0,
+          "elo_delta": 147.2,
+          "avg_turns": 6.2,
+          "avg_turn_us_a": 53876
+        },
+        "256": {
+          "battles": 20,
+          "model_a_wins": 17.0,
+          "model_a_winrate_pct": 85.0,
+          "elo_delta": 301.3,
+          "avg_turns": 7.45,
+          "avg_turn_us_a": 115368
+        }
+      }
+    }
+  ],
+  "server_shutdown": {
+    "ok": true,
+    "core_sha256_before": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+    "core_sha256_after": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+    "frozen_sha_unchanged": true,
+    "optimizer_steps": 0,
+    "requests": 2284,
+    "compile_ms": 1.12,
+    "compiled_weight_kb": 117.16,
+    "latency": {
+      "count": 2284,
+      "p50_ms": 54.8864,
+      "p95_ms": 253.1584,
+      "p99_ms": 285.8561,
+      "min_ms": 25.4437,
+      "max_ms": 401.8108,
+      "mean_ms": 93.8037
+    }
+  },
+  "server_sha_unchanged": true
+}

@@ -1,0 +1,68 @@
+{
+  "domain": "snake_arena",
+  "toml_path": "/root/llm-research-lab/dynareason/cross_domain/snake_arena_kb.toml",
+  "checkpoint": "dynareason/meta_combat/dynareason_v2_metarl.pt",
+  "device": "cuda:0",
+  "num_steps": 8,
+  "optimizer_steps": 0,
+  "core_sha256_before": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+  "core_sha256_after": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+  "frozen_sha_unchanged": true,
+  "source_tree_sha256": "c388a8f61a5b42b20c4ba942692a59e19a9233c9f6093c82c6d4ff7f11495cbc",
+  "compile_ms": {
+    "base": 2.28,
+    "counter_flip": 2.047,
+    "numeric_patch": 1.95,
+    "unseen_card_add": 2.181,
+    "immunity_flip": 2.063,
+    "disjoint_patch": 2.084
+  },
+  "suites": {
+    "counter_inversion": {
+      "base_ok": 6,
+      "flip_ok": 6,
+      "total": 6,
+      "acc_pct": 100.0
+    },
+    "numeric_balance_patch": {
+      "base_ok": 6,
+      "flip_ok": 6,
+      "total": 6,
+      "acc_pct": 100.0
+    },
+    "unseen_card_hot_add": {
+      "hit_ok": 4,
+      "total": 4,
+      "acc_pct": 100.0
+    },
+    "immunity_flip": {
+      "base_ok": 4,
+      "flip_ok": 4,
+      "total": 4,
+      "acc_pct": 100.0
+    },
+    "disjoint_zero_drift": {
+      "flips": 0,
+      "total": 6,
+      "drift_pct": 0.0,
+      "max_abs_logit_diff": 0.0
+    }
+  },
+  "overall": {
+    "decisive_hits": 20,
+    "decisive_total": 20,
+    "decisive_acc_pct": 100.0,
+    "disjoint_drift_pct": 0.0,
+    "disjoint_max_logit_diff": 0.0
+  },
+  "dkw_roundtrip": {
+    "v1_bytes": 155938,
+    "v1_kb_sha256": "8e224f294345bc221eaedef113d8fc4bb86d9924aa8fa54eb2c30fc84ac53ea9",
+    "v2_bytes": 155945,
+    "v2_kb_sha256": "b83bbe0137f595688e47aa8db52f67599e0fadb4688d282fcf2590d11d3f7ec6",
+    "distinct_kb_digests": true,
+    "export_v1_sha_match": true,
+    "export_v2_sha_match": true
+  },
+  "all_gates_passed": true
+}

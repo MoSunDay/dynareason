@@ -1,0 +1,167 @@
+{
+  "audit": {
+    "all_gates_passed": true,
+    "arena_vs_heuristic": {
+      "T=2": {
+        "draws": 0,
+        "games": 16,
+        "win_rate": 1.0,
+        "wins": 16
+      },
+      "T=4": {
+        "draws": 0,
+        "games": 16,
+        "win_rate": 0.9375,
+        "wins": 15
+      },
+      "T=8": {
+        "draws": 0,
+        "games": 40,
+        "win_rate": 0.95,
+        "wins": 38
+      }
+    },
+    "gates": {
+      "arena_10v10_winrate_ge_75pct": true,
+      "frozen_sha_unchanged": true,
+      "params_le_8M": true,
+      "strict_monotonic_T2_T4_T8": true,
+      "unseen_10v10_cf_ge_92pct": true,
+      "unseen_10v10_disjoint_lt_1pct": true,
+      "unseen_10v10_top1_ge_90pct": true
+    },
+    "optimizer_steps_eval": 0,
+    "parameter_sha256": "ed02a5150ea3599766486d7a3e035852b27bd4148ad2f4b688cf8a82fed14873",
+    "scaling": {
+      "T=2": {
+        "cf_flip_cond": 0.8449,
+        "cf_flip_uncond": 0.8225,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "latency": {
+          "count": 25,
+          "max_ms": 18.0155,
+          "mean_ms": 17.2513,
+          "min_ms": 16.9714,
+          "p50_ms": 17.2228,
+          "p95_ms": 17.4994,
+          "p99_ms": 17.8957
+        },
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.7527,
+          "lethal_burst": 0.9545,
+          "shield_break": 0.3333
+        },
+        "top1_acc": 0.7575
+      },
+      "T=4": {
+        "cf_flip_cond": 0.8803,
+        "cf_flip_uncond": 0.8775,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "latency": {
+          "count": 25,
+          "max_ms": 25.105,
+          "mean_ms": 24.1274,
+          "min_ms": 23.7606,
+          "p50_ms": 23.9701,
+          "p95_ms": 24.9306,
+          "p99_ms": 25.071
+        },
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.8736,
+          "lethal_burst": 0.9545,
+          "shield_break": 0.7778
+        },
+        "top1_acc": 0.8775
+      },
+      "T=6": {
+        "cf_flip_cond": 0.9183,
+        "cf_flip_uncond": 0.9175,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "latency": {
+          "count": 25,
+          "max_ms": 31.6205,
+          "mean_ms": 30.796,
+          "min_ms": 30.422,
+          "p50_ms": 30.6937,
+          "p95_ms": 31.5172,
+          "p99_ms": 31.6034
+        },
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.9176,
+          "lethal_burst": 0.9545,
+          "shield_break": 0.7778
+        },
+        "top1_acc": 0.9175
+      },
+      "T=8": {
+        "cf_flip_cond": 0.941,
+        "cf_flip_uncond": 0.9375,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "latency": {
+          "count": 25,
+          "max_ms": 38.5464,
+          "mean_ms": 37.5032,
+          "min_ms": 37.0709,
+          "p50_ms": 37.4298,
+          "p95_ms": 38.2167,
+          "p99_ms": 38.4781
+        },
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.9313,
+          "lethal_burst": 1.0,
+          "shield_break": 0.7778
+        },
+        "top1_acc": 0.9325
+      }
+    },
+    "total_params": 5157132
+  },
+  "device": "cuda:1",
+  "hardware": {
+    "cpu_count": 36,
+    "cuda_available": true,
+    "gpus": [
+      "Tesla V100-SXM2-32GB",
+      "Tesla V100-SXM2-32GB",
+      "Tesla PG503-216"
+    ],
+    "hostname": "m-96",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.13.13",
+    "torch": "2.7.1+cu126"
+  },
+  "param_summary": {
+    "by_group": {
+      "bb": 1500482,
+      "enc": 641030,
+      "hd": 1610965,
+      "t1": 1404655
+    },
+    "fp16_mb": 9.836,
+    "fp32_mb": 19.673,
+    "int8_mb": 4.918,
+    "millions": 5.1571,
+    "total_params": 5157132
+  },
+  "phase_seconds": {
+    "PhaseA_sec": 250.62,
+    "PhaseB_sec": 220.75,
+    "PhaseC_sec": 426.72
+  },
+  "preset": "small",
+  "seed": 101,
+  "source_tree_sha256": "d13c87dfab661abb16a5a3acf47b54523156276c7ad1f4b6728de532c1daa8c4",
+  "train_seconds": 898.1
+}

@@ -1,0 +1,70 @@
+{
+  "cf_gain_cond": 0.3101,
+  "cf_gain_uncond": 0.2525,
+  "paired_cf_mech": {
+    "base_top1": 0.6725,
+    "by_mutation": {
+      "card_balance_patch": {
+        "cf_cond": 0.6667,
+        "cf_uncond": 0.6094,
+        "n": 192
+      },
+      "counter_redirect": {
+        "cf_cond": 0.64,
+        "cf_uncond": 0.6408,
+        "n": 103
+      },
+      "med_decay_flip": {
+        "cf_cond": 0.5556,
+        "cf_uncond": 0.5278,
+        "n": 36
+      },
+      "shield_rule_flip": {
+        "cf_cond": 0.7073,
+        "cf_uncond": 0.6522,
+        "n": 69
+      }
+    },
+    "cf_flip_cond": 0.6543,
+    "cf_flip_uncond": 0.6175,
+    "disjoint_flip_rate": 0.0,
+    "disjoint_kl_mean": 0.0,
+    "mode": "paired_cf_mech",
+    "parameter_sha256": "43139d8552f364f0a6f5b8c5577f0ab271fe9358da548ba3da8e5656503c852a",
+    "steps": 900,
+    "train_seconds": 160.86
+  },
+  "sft_only": {
+    "base_top1": 0.5375,
+    "by_mutation": {
+      "card_balance_patch": {
+        "cf_cond": 0.396,
+        "cf_uncond": 0.3854,
+        "n": 192
+      },
+      "counter_redirect": {
+        "cf_cond": 0.193,
+        "cf_uncond": 0.3495,
+        "n": 103
+      },
+      "med_decay_flip": {
+        "cf_cond": 0.1176,
+        "cf_uncond": 0.1667,
+        "n": 36
+      },
+      "shield_rule_flip": {
+        "cf_cond": 0.525,
+        "cf_uncond": 0.4348,
+        "n": 69
+      }
+    },
+    "cf_flip_cond": 0.3442,
+    "cf_flip_uncond": 0.365,
+    "disjoint_flip_rate": 0.0075,
+    "disjoint_kl_mean": 0.000756,
+    "mode": "sft_only",
+    "parameter_sha256": "a3048a20e036a75b5c2009e7dcbf88d0da4eac4b858b7c58de845ebb414fc774",
+    "steps": 900,
+    "train_seconds": 64.73
+  }
+}

@@ -1,0 +1,45 @@
+# Python & virtualenvs
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Rust / Zig / CUDA build artifacts
+target/
+**/target/
+.zig-cache/
+zig-out/
+*.o
+*.a
+*.so
+
+# Large model weights & regenerable binary packages (never commit)
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.ckpt
+*.dkw
+*.dkwp
+models/
+checkpoints/
+artifacts/
+
+# Local secrets & environment configs (never commit)
+.env
+.env.*
+*.token
+*.key
+*.pem
+
+# Misc
+.DS_Store
+*.bak
+*.orig
+*.log

@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-12-12T08:59:17Z",
+  "core_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+  "arch_version": "dynareason-v2-metarl-small-v1",
+  "artifacts": {
+    "core_fp16": {
+      "file_size_bytes": 10359638,
+      "file_size_mb": 10.3596,
+      "artifact_sha256": "5fd3782eea882ed911cc66cdfcd1c2ad505750b586f6ef197d9748ebe7c1f8be"
+    },
+    "core_int8": {
+      "file_size_bytes": 5301516,
+      "file_size_mb": 5.3015,
+      "artifact_sha256": "deeba20ca15cacdd0bcfafec84ac9342de1f57326a271d6b1b88dfa2636361d0"
+    },
+    "core_int8_lean": {
+      "file_size_bytes": 3853064,
+      "file_size_mb": 3.8531,
+      "artifact_sha256": "56fede44e875287cf08899b452077db09ebf27ff487d36cb5df85c18cf40f944"
+    },
+    "dkw_v22": {
+      "bytes": 312575,
+      "kb": 305.25,
+      "kb_sha256": "0200136becf06c9f9bcc70b6b09e7ff1b0e8502fa35aea9901daf1806d9b7727"
+    },
+    "dkw_v30": {
+      "bytes": 443794,
+      "kb": 433.39,
+      "kb_sha256": "be22bf755ece075656e1478d5a5b52934921f89eb529aad7ec1b18c7d0f6b976"
+    },
+    "patches": {
+      "CF-SM-01": {
+        "bytes": 4288,
+        "kb": 4.19,
+        "target_kb_sha256": "e3f4319bd72a7492db439be45ce845841e223e9d40b9857620eec7573c490d28",
+        "rollback_ok": true
+      },
+      "CF-RC-01": {
+        "bytes": 9425,
+        "kb": 9.2,
+        "target_kb_sha256": "7bd5bb6199bbf1dc93088670ce9842565eb5684dace9d24aeabcab9b29bd5ca7",
+        "rollback_ok": true
+      },
+      "CF-GR-01": {
+        "bytes": 412431,
+        "kb": 402.76,
+        "target_kb_sha256": "b3fee516d51d8f69609b6a701bc4b8f241e2cb2d5a0d94840afa66f591dfb806",
+        "rollback_ok": true
+      }
+    }
+  },
+  "quant_72_puzzles": {
+    "fp16": {
+      "total_puzzles": 72,
+      "v30_ref_hits": 48,
+      "v30_quant_hits": 48,
+      "cf_ref_hits": 22,
+      "cf_quant_hits": 22,
+      "ref_top1_pct": 97.22,
+      "quant_top1_pct": 97.22,
+      "top1_delta_pct": 0.0,
+      "mean_kl": 0.0,
+      "max_kl": 2e-06,
+      "max_logit_err": 0.0046
+    },
+    "int8": {
+      "total_puzzles": 72,
+      "v30_ref_hits": 48,
+      "v30_quant_hits": 48,
+      "cf_ref_hits": 22,
+      "cf_quant_hits": 22,
+      "ref_top1_pct": 97.22,
+      "quant_top1_pct": 97.22,
+      "top1_delta_pct": 0.0,
+      "mean_kl": 0.000101,
+      "max_kl": 0.00593,
+      "max_logit_err": 0.2451
+    }
+  },
+  "rust_quant_bundle": {
+    "fp32": {
+      "pz_hits": 57,
+      "pz_total": 60,
+      "pz_pct": 95.0,
+      "pz_crit_pct": 91.67,
+      "pz_qloss": 0.111,
+      "pz_ms": 86.38,
+      "h2h_battles": 20,
+      "h2h_wins": 11.0,
+      "h2h_pct": 55.0,
+      "h2h_elo": 34.9,
+      "sha_unchanged": true,
+      "requests": 218
+    },
+    "fp16": {
+      "pz_hits": 57,
+      "pz_total": 60,
+      "pz_pct": 95.0,
+      "pz_crit_pct": 91.67,
+      "pz_qloss": 0.1102,
+      "pz_ms": 82.66,
+      "h2h_battles": 20,
+      "h2h_wins": 11.0,
+      "h2h_pct": 55.0,
+      "h2h_elo": 34.9,
+      "sha_unchanged": true,
+      "requests": 218
+    },
+    "int8": {
+      "pz_hits": 57,
+      "pz_total": 60,
+      "pz_pct": 95.0,
+      "pz_crit_pct": 91.67,
+      "pz_qloss": 0.108,
+      "pz_ms": 83.79,
+      "h2h_battles": 20,
+      "h2h_wins": 13.0,
+      "h2h_pct": 65.0,
+      "h2h_elo": 107.5,
+      "sha_unchanged": true,
+      "requests": 208
+    },
+    "fp16_pz_delta_pct": 0.0,
+    "int8_pz_delta_pct": 0.0,
+    "fp16_h2h_delta_pct": 0.0,
+    "int8_h2h_delta_pct": 10.0
+  },
+  "gates": {
+    "gate1_core_size_le_12mb": true,
+    "gate2_kl_lt_0_01": true,
+    "gate3_degradation_lt_0_5pct": true,
+    "gate4_integrity_and_delta_equiv": true,
+    "all_passed": true
+  }
+}

@@ -1,0 +1,324 @@
+# Level-Free Five-Tier Guofeng Equipment Table (戊 < 丁 < 丙 < 乙 < 甲)
+# - Zero equipment level: tier directly locks deterministic primary & secondary stats (min == max).
+# - Identical (slot, grade) pieces ALWAYS have 100% identical base stats; the ONLY difference is appearance_id!
+# - Economic redline: Wu(戊) & Ding(丁) bound; Bing(丙), Yi(乙), Jia(甲) freely tradable.
+# - All equipment is acquired strictly via: Regional/Challenge Materials -> Craft (Unidentified) -> Identify.
+# - Burn grants +10% equipment stats, withers after every World Guild War, and requires renewal elixir to extend.
+
+no_equip_level = true
+
+[grade_affix_counts]
+wu = 0
+ding = 0
+bing = 0
+yi = 0
+jia = 0
+
+[burn_rules]
+burn_stat_bonus_pct = 10.0
+withers_after_world_guild_war = true
+renewal_elixir_id = "elixir_burn_renewal"
+renewal_elixir_name = "九转续燃灵药"
+renewal_elixir_source_maps = ["M08", "M09", "M10"]
+renewal_elixir_source_activities = ["hexagram_trials", "five_peaks_purge", "spirit_convoy"]
+
+[craft_rules]
+craft_and_identify_only = true
+craft_cost_silver = 12000
+identify_cost_silver = 3000
+
+[[slots]]
+slot = "weapon"
+name = "武器"
+asset_id = "item_qingfeng_sword"
+primary_stat = "patk"
+secondary_stat = "matk"
+[slots.primary_ranges]
+wu = { min = 215, max = 215 }
+ding = { min = 275, max = 275 }
+bing = { min = 328, max = 328 }
+yi = { min = 388, max = 388 }
+jia = { min = 462, max = 462 }
+[slots.secondary_ranges]
+wu = { min = 180, max = 180 }
+ding = { min = 235, max = 235 }
+bing = { min = 288, max = 288 }
+yi = { min = 345, max = 345 }
+jia = { min = 415, max = 415 }
+
+[[slots]]
+slot = "helmet"
+name = "头盔"
+asset_id = "equip_xuanjia_helmet"
+primary_stat = "pdef"
+secondary_stat = "hp"
+[slots.primary_ranges]
+wu = { min = 92, max = 92 }
+ding = { min = 119, max = 119 }
+bing = { min = 148, max = 148 }
+yi = { min = 182, max = 182 }
+jia = { min = 225, max = 225 }
+[slots.secondary_ranges]
+wu = { min = 220, max = 220 }
+ding = { min = 280, max = 280 }
+bing = { min = 352, max = 352 }
+yi = { min = 432, max = 432 }
+jia = { min = 528, max = 528 }
+
+[[slots]]
+slot = "armor"
+name = "铠甲"
+asset_id = "equip_tianxuan_armor"
+primary_stat = "pdef"
+secondary_stat = "hp"
+[slots.primary_ranges]
+wu = { min = 135, max = 135 }
+ding = { min = 172, max = 172 }
+bing = { min = 215, max = 215 }
+yi = { min = 266, max = 266 }
+jia = { min = 328, max = 328 }
+[slots.secondary_ranges]
+wu = { min = 350, max = 350 }
+ding = { min = 450, max = 450 }
+bing = { min = 555, max = 555 }
+yi = { min = 675, max = 675 }
+jia = { min = 825, max = 825 }
+
+[[slots]]
+slot = "necklace"
+name = "项链"
+asset_id = "equip_lingzhu_necklace"
+primary_stat = "matk"
+secondary_stat = "mdef"
+[slots.primary_ranges]
+wu = { min = 126, max = 126 }
+ding = { min = 161, max = 161 }
+bing = { min = 199, max = 199 }
+yi = { min = 244, max = 244 }
+jia = { min = 300, max = 300 }
+[slots.secondary_ranges]
+wu = { min = 108, max = 108 }
+ding = { min = 140, max = 140 }
+bing = { min = 174, max = 174 }
+yi = { min = 215, max = 215 }
+jia = { min = 266, max = 266 }
+
+[[slots]]
+slot = "belt"
+name = "腰带"
+asset_id = "equip_liujin_belt"
+primary_stat = "hp"
+secondary_stat = "spd"
+[slots.primary_ranges]
+wu = { min = 420, max = 420 }
+ding = { min = 535, max = 535 }
+bing = { min = 660, max = 660 }
+yi = { min = 810, max = 810 }
+jia = { min = 985, max = 985 }
+[slots.secondary_ranges]
+wu = { min = 28, max = 28 }
+ding = { min = 38, max = 38 }
+bing = { min = 50, max = 50 }
+yi = { min = 63, max = 63 }
+jia = { min = 80, max = 80 }
+
+[[slots]]
+slot = "boots"
+name = "靴子"
+asset_id = "equip_liuyun_boots"
+primary_stat = "spd"
+secondary_stat = "mdef"
+[slots.primary_ranges]
+wu = { min = 56, max = 56 }
+ding = { min = 73, max = 73 }
+bing = { min = 92, max = 92 }
+yi = { min = 114, max = 114 }
+jia = { min = 142, max = 142 }
+[slots.secondary_ranges]
+wu = { min = 84, max = 84 }
+ding = { min = 108, max = 108 }
+bing = { min = 135, max = 135 }
+yi = { min = 168, max = 168 }
+jia = { min = 210, max = 210 }
+
+# Regional & Challenge Crafting Materials (sole upstream source for forging all equipment!)
+[[crafting_materials]]
+id = "mat_qingqiu_spirit_wood"
+name = "青丘灵木"
+source_maps = ["M02"]
+source_activities = ["taixu_labyrinth"]
+description = "产自青丘灵林与太虚秘境的温润仙木，用于雕琢道袍骨架、法杖与轻履。"
+
+[[crafting_materials]]
+id = "mat_baicao_cloud_silk"
+name = "百草云丝"
+source_maps = ["M03"]
+source_activities = ["dao_sparring"]
+description = "产自百草灵谷与论道演武的灵蚕云丝，用于织造各流派道袍、仙裳与披帛。"
+
+[[crafting_materials]]
+id = "mat_mozhu_ink_jade"
+name = "墨竹玄玉"
+source_maps = ["M04"]
+source_activities = ["nine_heavens_tower"]
+description = "产自墨竹山庄与九重问道塔的青翠玄玉，用于锻造侠客劲装、折扇与玉冠。"
+
+[[crafting_materials]]
+id = "mat_canglan_coral_iron"
+name = "沧澜海晶铁"
+source_maps = ["M05"]
+source_activities = ["star_mansions"]
+description = "产自沧澜水府与二十八宿试炼的深海灵晶铁，用于打造冰晶仙衣与星辉冠饰。"
+
+[[crafting_materials]]
+id = "mat_jianzhong_star_steel"
+name = "剑冢星纹钢"
+source_maps = ["M06"]
+source_activities = ["five_peaks_purge"]
+description = "产自苍莽剑冢与五岳诛邪的百炼星钢，用于铸造重剑、长枪与霸王重甲。"
+
+[[crafting_materials]]
+id = "mat_leize_thunder_amber"
+name = "雷泽紫电珀"
+source_maps = ["M07"]
+source_activities = ["star_mansions"]
+description = "产自雷泽古墟与二十八宿试炼的雷劫琥珀，用于淬炼紫霄法袍与引雷法杖。"
+
+[[crafting_materials]]
+id = "mat_kunlun_frost_marrow"
+name = "昆仑玄冰髓"
+source_maps = ["M08"]
+source_activities = ["five_peaks_purge"]
+description = "产自昆仑冰原与五岳诛邪的千年寒髓，用于雕琢素雪仙裳、步摇与冰晶披帛。"
+
+[[crafting_materials]]
+id = "mat_huoshan_crimson_gold"
+name = "赤焰熔金"
+source_maps = ["M09"]
+source_activities = ["spirit_convoy"]
+description = "产自赤焰火山与灵舟护航的烈焰精金，用于锻造朱雀战袍、龙胆枪与金鳞腰封。"
+
+[[crafting_materials]]
+id = "mat_youming_abyss_iron"
+name = "幽冥玄煞铁"
+source_maps = ["M10"]
+source_activities = ["hexagram_trials"]
+description = "产自幽冥裂谷与六十四卦终极试炼的玄煞寒铁，用于铸造霸王重铠与护心宝镜。"
+
+[[crafting_materials]]
+id = "mat_taixu_prime_essence"
+name = "太虚先天灵魄"
+source_maps = ["M06", "M08", "M10"]
+source_activities = ["hexagram_trials", "five_peaks_purge", "taixu_labyrinth"]
+description = "蕴含先天灵韵的高阶锻造主材，决定外观成型时的灵韵气场与鉴宝成色。"
+
+# Reference affix stat scale kept strictly deterministic (min == max) for balance analytics compatibility
+[[affix_pool]]
+id = "affix_hp"
+name = "气血加成"
+stat = "hp"
+[affix_pool.ranges]
+wu = { min = 65, max = 65 }
+ding = { min = 95, max = 95 }
+bing = { min = 145, max = 145 }
+yi = { min = 212, max = 212 }
+jia = { min = 302, max = 302 }
+
+[[affix_pool]]
+id = "affix_mp"
+name = "灵力上限"
+stat = "mp"
+[affix_pool.ranges]
+wu = { min = 48, max = 48 }
+ding = { min = 72, max = 72 }
+bing = { min = 112, max = 112 }
+yi = { min = 168, max = 168 }
+jia = { min = 240, max = 240 }
+
+[[affix_pool]]
+id = "affix_patk"
+name = "锋锐物攻"
+stat = "patk"
+[affix_pool.ranges]
+wu = { min = 14, max = 14 }
+ding = { min = 22, max = 22 }
+bing = { min = 36, max = 36 }
+yi = { min = 56, max = 56 }
+jia = { min = 83, max = 83 }
+
+[[affix_pool]]
+id = "affix_matk"
+name = "玄灵法攻"
+stat = "matk"
+[affix_pool.ranges]
+wu = { min = 14, max = 14 }
+ding = { min = 22, max = 22 }
+bing = { min = 36, max = 36 }
+yi = { min = 56, max = 56 }
+jia = { min = 83, max = 83 }
+
+[[affix_pool]]
+id = "affix_pdef"
+name = "铁壁物防"
+stat = "pdef"
+[affix_pool.ranges]
+wu = { min = 11, max = 11 }
+ding = { min = 17, max = 17 }
+bing = { min = 28, max = 28 }
+yi = { min = 44, max = 44 }
+jia = { min = 64, max = 64 }
+
+[[affix_pool]]
+id = "affix_mdef"
+name = "御法灵抗"
+stat = "mdef"
+[affix_pool.ranges]
+wu = { min = 11, max = 11 }
+ding = { min = 17, max = 17 }
+bing = { min = 28, max = 28 }
+yi = { min = 44, max = 44 }
+jia = { min = 64, max = 64 }
+
+[[affix_pool]]
+id = "affix_spd"
+name = "迅捷身法"
+stat = "spd"
+[affix_pool.ranges]
+wu = { min = 5, max = 5 }
+ding = { min = 8, max = 8 }
+bing = { min = 14, max = 14 }
+yi = { min = 24, max = 24 }
+jia = { min = 36, max = 36 }
+
+[[affix_pool]]
+id = "affix_crit"
+name = "会心暴击"
+stat = "crit_pct"
+[affix_pool.ranges]
+wu = { min = 1, max = 1 }
+ding = { min = 2, max = 2 }
+bing = { min = 4, max = 4 }
+yi = { min = 6, max = 6 }
+jia = { min = 10, max = 10 }
+
+[[affix_pool]]
+id = "affix_seal_hit"
+name = "封印命中"
+stat = "seal_hit_pct"
+[affix_pool.ranges]
+wu = { min = 1, max = 1 }
+ding = { min = 2, max = 2 }
+bing = { min = 4, max = 4 }
+yi = { min = 6, max = 6 }
+jia = { min = 9, max = 9 }
+
+[[affix_pool]]
+id = "affix_seal_resist"
+name = "抗封定心"
+stat = "seal_resist_pct"
+[affix_pool.ranges]
+wu = { min = 1, max = 1 }
+ding = { min = 2, max = 2 }
+bing = { min = 4, max = 4 }
+yi = { min = 6, max = 6 }
+jia = { min = 10, max = 10 }

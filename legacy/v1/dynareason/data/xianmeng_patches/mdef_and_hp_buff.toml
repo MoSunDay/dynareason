@@ -1,0 +1,15 @@
+id = "mdef_and_hp_buff"
+name = "生存向增强（长生琥珀 85->110 + 碧玉髓 22->28 + 铠甲气血 +12%）"
+description = "测试提升防御与气血宝石后对首杀回合、总回合数与持久战博弈深度的拉升效果"
+
+[[gems]]
+kind = "changsheng"
+value_per_level = 110
+
+[[gems]]
+kind = "biyu"
+value_per_level = 28
+
+[[equipment_slots]]
+slot = "armor"
+secondary_mult = 1.12

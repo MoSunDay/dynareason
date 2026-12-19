@@ -1,0 +1,7 @@
+id = "pot8_nerf_to_15pct"
+name = "潜能 Lv8 温和回调 (+22% -> +15%)"
+description = "测试将 8 级潜能主属性加成从 22% 下调至 15%，评估对 Safe Lv6 跨档位压制与回合节奏的影响"
+
+[[potential_levels]]
+gem_level = 8
+extra_main_stat_pct = 15.0

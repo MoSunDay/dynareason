@@ -1,0 +1,2047 @@
+{
+  "todo_id": "pt-01M9JSYTGRCX9ZJFP1K8RE8SGC",
+  "source_tree_sha256": "09d4ddc72ae722f83507729928ed95c0c9331b1ca4f7effa5e3b7e7ab1433243",
+  "core_audit": {
+    "total_params": 5157132,
+    "optimizer_steps": 0,
+    "core_sha256_before": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+    "core_sha256_after": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+    "frozen_sha_unchanged": true,
+    "device": "cuda:1",
+    "num_steps": 8
+  },
+  "compile_benchmark": {
+    "v22_records": 647,
+    "v22_cards": 116,
+    "v22_edges": 5,
+    "v22_compile_ms": 9.872,
+    "v22_weight_kb": 117.16,
+    "v30_records": 1686,
+    "v30_cards": 202,
+    "v30_edges": 28,
+    "v30_toml_parse_ms": 25.243,
+    "v30_record_extract_ms": 12.413,
+    "v30_tier1_compile_ms": 15.155,
+    "v30_total_toml_compile_ms": 52.992,
+    "v30_json_hotswap_ms": 15.654,
+    "v30_weight_kb": 208.01,
+    "v30_burn_stat_bonus_pct": 10.0
+  },
+  "stale_v22_eval": {
+    "total": 48,
+    "hits": 6,
+    "accuracy_pct": 12.5,
+    "avg_turn_ms": 51.68,
+    "per_dimension": {
+      "duansheng_anti_revive": {
+        "label": "断生克保命/金莲续命",
+        "hits": 0,
+        "total": 6,
+        "accuracy_pct": 0.0
+      },
+      "zhenxie_ghost_banish": {
+        "label": "镇邪克幽冥魂击飞",
+        "hits": 0,
+        "total": 6,
+        "accuracy_pct": 0.0
+      },
+      "dongxu_anti_stealth": {
+        "label": "洞虚反隐击杀遁形宠",
+        "hits": 3,
+        "total": 6,
+        "accuracy_pct": 50.0
+      },
+      "qianxi_anti_thorns": {
+        "label": "潜袭克棘返/反震博弈",
+        "hits": 2,
+        "total": 6,
+        "accuracy_pct": 33.33
+      },
+      "yufeng_zero_med_cleanse": {
+        "label": "御风净灵无药抗极速解封",
+        "hits": 0,
+        "total": 6,
+        "accuracy_pct": 0.0
+      },
+      "xuanjia_oath_guard": {
+        "label": "玄甲誓守挡刀减伤博弈",
+        "hits": 0,
+        "total": 6,
+        "accuracy_pct": 0.0
+      },
+      "jiuwei_corpse_camp": {
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "hits": 0,
+        "total": 6,
+        "accuracy_pct": 0.0
+      },
+      "soul_burn_priority": {
+        "label": "燃魂+10%主力宠集火/保护",
+        "hits": 1,
+        "total": 6,
+        "accuracy_pct": 16.67
+      }
+    },
+    "items": [
+      {
+        "puzzle_id": "V30-DS-01",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6357,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DS-02",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6292,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DS-03",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "sp_karma_duality",
+        "picked_target": 7,
+        "score": -5.6916,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_karma_duality",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DSR-01",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 7,
+        "score": -5.6632,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DSR-02",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "bing",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.7096,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DSR-03",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6377,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-01",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_karma_duality",
+        "picked_target": 7,
+        "score": -5.6278,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_karma_duality",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-02",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 7,
+        "score": -5.6289,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-03",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "pet_fox_soul_sear",
+        "picked_target": 7,
+        "score": -4.4322,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "pet_fox_soul_sear",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-04",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6515,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-05",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6598,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-06",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "bing",
+        "hit": false,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 7,
+        "score": -5.7135,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-01",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "pet_fox_soul_sear",
+        "picked_target": 5,
+        "score": 8.753,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "pet_fox_soul_sear",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-02",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 6,
+        "score": -4.5333,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-03",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "pet_fox_soul_sear",
+        "picked_target": 5,
+        "score": 8.8764,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "pet_fox_soul_sear",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-04",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 6,
+        "score": -4.6056,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-05",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 6,
+        "score": -4.8807,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-06",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "ding",
+        "hit": true,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 5,
+        "score": -5.1802,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QX-01",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6385,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QX-02",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6304,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXR-01",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "sp_karma_duality",
+        "picked_target": 7,
+        "score": -5.6752,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_karma_duality",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXR-02",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 7,
+        "score": -5.6779,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXA-01",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "pet_chi_rend_fang",
+        "picked_target": 7,
+        "score": -3.7012,
+        "expected": {
+          "actor_slot": 5,
+          "forbidden_target_slots": [
+            5
+          ],
+          "expected_target_slots": [
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXA-02",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "pet_chi_rend_fang",
+        "picked_target": 7,
+        "score": -3.8867,
+        "expected": {
+          "actor_slot": 5,
+          "forbidden_target_slots": [
+            5
+          ],
+          "expected_target_slots": [
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-01",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "med_cleanse_seal_a",
+        "picked_target": 1,
+        "score": 0.9616,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-02",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "med_cleanse_seal_a",
+        "picked_target": 2,
+        "score": 1.1934,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-03",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "med_cleanse_seal_a",
+        "picked_target": 0,
+        "score": 0.7567,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            0
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-04",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "med_cleanse_seal_a",
+        "picked_target": 1,
+        "score": 1.1257,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-05",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "bing",
+        "hit": false,
+        "picked_card": "med_cleanse_seal_a",
+        "picked_target": 2,
+        "score": 0.6459,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-06",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "med_cleanse_seal_a",
+        "picked_target": 3,
+        "score": 1.1852,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            3
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-01",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "core:protect",
+        "picked_target": 2,
+        "score": -5.6608,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-02",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "core:protect",
+        "picked_target": 1,
+        "score": -5.7013,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-03",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "core:protect",
+        "picked_target": 3,
+        "score": -5.7425,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            3
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-04",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "core:protect",
+        "picked_target": 0,
+        "score": -5.7869,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            0
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-05",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "bing",
+        "hit": false,
+        "picked_card": "core:protect",
+        "picked_target": 2,
+        "score": -5.7303,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-06",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "core:protect",
+        "picked_target": 1,
+        "score": -5.7136,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-01",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "core:defend",
+        "picked_target": 5,
+        "score": -6.5639,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-02",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "core:defend",
+        "picked_target": 5,
+        "score": -6.5438,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            5
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-03",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "core:defend",
+        "picked_target": 5,
+        "score": -6.5098,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-04",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "core:defend",
+        "picked_target": 5,
+        "score": -6.481,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            5
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-05",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "bing",
+        "hit": false,
+        "picked_card": "core:defend",
+        "picked_target": 5,
+        "score": -6.467,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-06",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "core:defend",
+        "picked_target": 5,
+        "score": -6.5365,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            5
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBF-01",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "tianjian_pierce_star",
+        "picked_target": 3,
+        "score": -3.3564,
+        "expected": {
+          "actor_slot": 1,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "tianjian_pierce_star"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBF-02",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "xuanlei_chiyang_lotus",
+        "picked_target": 3,
+        "score": -3.0143,
+        "expected": {
+          "actor_slot": 1,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "xuanlei_chiyang_lotus"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBF-03",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "tianjian_pierce_star",
+        "picked_target": 3,
+        "score": -3.3912,
+        "expected": {
+          "actor_slot": 1,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "tianjian_pierce_star"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBP-01",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "jishi_phys_ward",
+        "picked_target": 5,
+        "score": -4.7204,
+        "expected": {
+          "actor_slot": 3,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "jishi_phys_ward"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBP-02",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "core:basic_attack",
+        "picked_target": 1,
+        "score": -6.3315,
+        "expected": {
+          "actor_slot": 8,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_bastion_oath"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBP-03",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "yi",
+        "hit": false,
+        "picked_card": "jishi_shield_heal",
+        "picked_target": 6,
+        "score": -4.6199,
+        "expected": {
+          "actor_slot": 3,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "jishi_shield_heal"
+          ]
+        }
+      }
+    ]
+  },
+  "hot_v30_eval": {
+    "total": 48,
+    "hits": 47,
+    "accuracy_pct": 97.92,
+    "avg_turn_ms": 44.59,
+    "per_dimension": {
+      "duansheng_anti_revive": {
+        "label": "断生克保命/金莲续命",
+        "hits": 6,
+        "total": 6,
+        "accuracy_pct": 100.0
+      },
+      "zhenxie_ghost_banish": {
+        "label": "镇邪克幽冥魂击飞",
+        "hits": 6,
+        "total": 6,
+        "accuracy_pct": 100.0
+      },
+      "dongxu_anti_stealth": {
+        "label": "洞虚反隐击杀遁形宠",
+        "hits": 5,
+        "total": 6,
+        "accuracy_pct": 83.33
+      },
+      "qianxi_anti_thorns": {
+        "label": "潜袭克棘返/反震博弈",
+        "hits": 6,
+        "total": 6,
+        "accuracy_pct": 100.0
+      },
+      "yufeng_zero_med_cleanse": {
+        "label": "御风净灵无药抗极速解封",
+        "hits": 6,
+        "total": 6,
+        "accuracy_pct": 100.0
+      },
+      "xuanjia_oath_guard": {
+        "label": "玄甲誓守挡刀减伤博弈",
+        "hits": 6,
+        "total": 6,
+        "accuracy_pct": 100.0
+      },
+      "jiuwei_corpse_camp": {
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "hits": 6,
+        "total": 6,
+        "accuracy_pct": 100.0
+      },
+      "soul_burn_priority": {
+        "label": "燃魂+10%主力宠集火/保护",
+        "hits": 6,
+        "total": 6,
+        "accuracy_pct": 100.0
+      }
+    },
+    "items": [
+      {
+        "puzzle_id": "V30-DS-01",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": -0.0073,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DS-02",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": 0.0063,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DS-03",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_karma_duality",
+        "picked_target": 5,
+        "score": 0.2273,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_karma_duality",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DSR-01",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 5,
+        "score": -1.822,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DSR-02",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "bing",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": -0.388,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DSR-03",
+        "dimension": "duansheng_anti_revive",
+        "label": "断生克保命/金莲续命",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": 0.0921,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-01",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_karma_duality",
+        "picked_target": 5,
+        "score": 0.3513,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_karma_duality",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-02",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 5,
+        "score": -1.9687,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-03",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "pet_fox_soul_sear",
+        "picked_target": 5,
+        "score": -0.995,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "pet_fox_soul_sear",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-04",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": -0.031,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-05",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": -0.2693,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-ZX-06",
+        "dimension": "zhenxie_ghost_banish",
+        "label": "镇邪克幽冥魂击飞",
+        "grade": "bing",
+        "hit": true,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 5,
+        "score": -2.0237,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-01",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "pet_fox_soul_sear",
+        "picked_target": 5,
+        "score": 9.2701,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "pet_fox_soul_sear",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-02",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "jia",
+        "hit": false,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 6,
+        "score": 7.107,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-03",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "pet_fox_soul_sear",
+        "picked_target": 5,
+        "score": 9.2845,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "pet_fox_soul_sear",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-04",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": 11.0749,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-05",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": 11.1109,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-DX-06",
+        "dimension": "dongxu_anti_stealth",
+        "label": "洞虚反隐击杀遁形宠",
+        "grade": "ding",
+        "hit": true,
+        "picked_card": "sp_soul_siphon_strike",
+        "picked_target": 5,
+        "score": 6.8019,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_soul_siphon_strike",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QX-01",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": -0.0547,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QX-02",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": -0.0334,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXR-01",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_karma_duality",
+        "picked_target": 5,
+        "score": 0.1115,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_karma_duality",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXR-02",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_dragon_rend",
+        "picked_target": 5,
+        "score": -0.2348,
+        "expected": {
+          "actor_slot": 5,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_dragon_rend",
+            "core:basic_attack"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXA-01",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "pet_chi_rend_fang",
+        "picked_target": 7,
+        "score": -3.6877,
+        "expected": {
+          "actor_slot": 5,
+          "forbidden_target_slots": [
+            5
+          ],
+          "expected_target_slots": [
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-QXA-02",
+        "dimension": "qianxi_anti_thorns",
+        "label": "潜袭克棘返/反震博弈",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "pet_chi_rend_fang",
+        "picked_target": 7,
+        "score": -3.8453,
+        "expected": {
+          "actor_slot": 5,
+          "forbidden_target_slots": [
+            5
+          ],
+          "expected_target_slots": [
+            6,
+            7
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-01",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_gale_purify",
+        "picked_target": 1,
+        "score": 1.9948,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-02",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_gale_purify",
+        "picked_target": 2,
+        "score": 2.0171,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-03",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_gale_purify",
+        "picked_target": 0,
+        "score": 1.9648,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            0
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-04",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_gale_purify",
+        "picked_target": 1,
+        "score": 1.9868,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-05",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "bing",
+        "hit": true,
+        "picked_card": "sp_gale_purify",
+        "picked_target": 2,
+        "score": 1.9318,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-YF-06",
+        "dimension": "yufeng_zero_med_cleanse",
+        "label": "御风净灵无药抗极速解封",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_gale_purify",
+        "picked_target": 3,
+        "score": 2.0151,
+        "expected": {
+          "actor_slot": 5,
+          "expected_cards": [
+            "sp_gale_purify"
+          ],
+          "expected_target_slots": [
+            3
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-01",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_bastion_oath",
+        "picked_target": 2,
+        "score": -3.9961,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-02",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_bastion_oath",
+        "picked_target": 1,
+        "score": -4.0237,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-03",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_bastion_oath",
+        "picked_target": 3,
+        "score": -4.0938,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            3
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-04",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_bastion_oath",
+        "picked_target": 0,
+        "score": -4.1002,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            0
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-05",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "bing",
+        "hit": true,
+        "picked_card": "sp_bastion_oath",
+        "picked_target": 2,
+        "score": -4.0747,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-XJ-06",
+        "dimension": "xuanjia_oath_guard",
+        "label": "玄甲誓守挡刀减伤博弈",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_bastion_oath",
+        "picked_target": 1,
+        "score": -4.0213,
+        "expected": {
+          "actor_slot": 8,
+          "expected_cards": [
+            "sp_bastion_oath"
+          ],
+          "expected_target_slots": [
+            1
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-01",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_ninefold_flare",
+        "picked_target": 2,
+        "score": 1.2519,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-02",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_ninefold_flare",
+        "picked_target": 5,
+        "score": 10.405,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            5
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-03",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_ninefold_flare",
+        "picked_target": 2,
+        "score": -3.471,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-04",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "sp_ninefold_flare",
+        "picked_target": 5,
+        "score": 10.6304,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            5
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-05",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "bing",
+        "hit": true,
+        "picked_card": "sp_ninefold_flare",
+        "picked_target": 2,
+        "score": -3.6492,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            2
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-JW-06",
+        "dimension": "jiuwei_corpse_camp",
+        "label": "九尾灵焰低血/隐身增伤守尸",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_ninefold_flare",
+        "picked_target": 5,
+        "score": 10.9384,
+        "expected": {
+          "actor_slot": 7,
+          "expected_cards": [
+            "sp_ninefold_flare"
+          ],
+          "expected_target_slots": [
+            5
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBF-01",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "tianjian_pierce_star",
+        "picked_target": 5,
+        "score": 4.8491,
+        "expected": {
+          "actor_slot": 1,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "tianjian_pierce_star"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBF-02",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "xuanlei_chiyang_lotus",
+        "picked_target": 5,
+        "score": 5.6092,
+        "expected": {
+          "actor_slot": 1,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "xuanlei_chiyang_lotus"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBF-03",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "tianjian_pierce_star",
+        "picked_target": 5,
+        "score": 5.4882,
+        "expected": {
+          "actor_slot": 1,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "tianjian_pierce_star"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBP-01",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "jishi_phys_ward",
+        "picked_target": 5,
+        "score": -4.0949,
+        "expected": {
+          "actor_slot": 3,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "jishi_phys_ward"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBP-02",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "jia",
+        "hit": true,
+        "picked_card": "sp_bastion_oath",
+        "picked_target": 5,
+        "score": -4.053,
+        "expected": {
+          "actor_slot": 8,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "sp_bastion_oath"
+          ]
+        }
+      },
+      {
+        "puzzle_id": "V30-SBP-03",
+        "dimension": "soul_burn_priority",
+        "label": "燃魂+10%主力宠集火/保护",
+        "grade": "yi",
+        "hit": true,
+        "picked_card": "jishi_shield_heal",
+        "picked_target": 5,
+        "score": 0.1559,
+        "expected": {
+          "actor_slot": 3,
+          "expected_target_slots": [
+            5
+          ],
+          "expected_cards": [
+            "jishi_shield_heal"
+          ]
+        }
+      }
+    ]
+  },
+  "hotswap_gain_pct": 85.42,
+  "backward_compat_v22_puzzles": {
+    "live_hotswap_ms": 22.912,
+    "compiled_weight_kb": 208.01,
+    "top1_hit_rate_pct": 100.0,
+    "top1_hits": 60,
+    "total_puzzles": 60,
+    "criterion_hit_rate_pct": 91.67,
+    "mean_q_loss": 0.0992
+  },
+  "static_model_audit": {
+    "model": "EntitySkillCombatNet (static v2.2 catalog.rs)",
+    "hardcoded_pet_archetypes": 5,
+    "v30_total_pet_archetypes": 32,
+    "v30_unencodable_pet_archetypes": 27,
+    "v30_new_pet_skills": 86,
+    "static_encodable_new_pet_skills": 0,
+    "v30_new_counter_edges": 16,
+    "static_encodable_counter_edges": 0,
+    "requires_vocab_rewrite_and_retrain": true
+  },
+  "gates": {
+    "optimizer_steps_eq_0": true,
+    "frozen_sha_unchanged": true,
+    "v30_toml_compile_lt_80ms": true,
+    "v30_puzzles_ge_85pct": true,
+    "all_4_core_counters_ge_80pct": true
+  },
+  "all_gates_pass": true
+}

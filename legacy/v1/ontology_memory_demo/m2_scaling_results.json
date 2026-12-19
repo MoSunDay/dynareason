@@ -1,0 +1,375 @@
+{
+  "checkpoint": "artifacts/m1-iso-seed-1234/checkpoint.pt",
+  "demo_evidence_parameter_unchanged": true,
+  "demo_evidence_rollback_match": true,
+  "device": "cuda:1",
+  "optimizer_steps": 0,
+  "parameter_sha256": "23ca37228cc388d7449662f33c616df416126028db6c898499b7525e372ae841",
+  "scales": [
+    {
+      "entities": 64,
+      "facts": 512,
+      "invariants": {
+        "optimizer_steps": 0,
+        "parameter_hash_unchanged": true,
+        "rollback_restored_v1_facts": true,
+        "snapshot_rebuild_tensors_exact": true,
+        "unaffected_edge_cache_preserved": true
+      },
+      "relations": 8,
+      "timings": {
+        "bulk_build": {
+          "max_ms": 102.50076300008004,
+          "median_ms": 30.8421299996553,
+          "min_ms": 27.57400400014376,
+          "raw_ms": [
+            102.5008,
+            30.8421,
+            27.574
+          ],
+          "repeats": 3
+        },
+        "delete": {
+          "max_ms": 19.971911999618897,
+          "median_ms": 19.829123999898002,
+          "min_ms": 19.642976999875827,
+          "raw_ms": [
+            19.9719,
+            19.8291,
+            19.643
+          ],
+          "repeats": 3
+        },
+        "insert": {
+          "max_ms": 20.096389000173076,
+          "median_ms": 20.04120799983866,
+          "min_ms": 19.93798200010133,
+          "raw_ms": [
+            20.0964,
+            20.0412,
+            19.938
+          ],
+          "repeats": 3
+        },
+        "rebuild_snapshot": {
+          "max_ms": 41.42174699973111,
+          "median_ms": 41.24824499967872,
+          "min_ms": 41.01886300031765,
+          "raw_ms": [
+            41.4217,
+            41.0189,
+            41.2482
+          ],
+          "repeats": 3
+        },
+        "rollback": {
+          "max_ms": 63.256805000037275,
+          "median_ms": 23.197268999865628,
+          "min_ms": 22.415847000047506,
+          "raw_ms": [
+            23.1973,
+            63.2568,
+            22.4158
+          ],
+          "repeats": 3
+        },
+        "snapshot": {
+          "max_ms": 26.4656939998531,
+          "median_ms": 23.424898000030225,
+          "min_ms": 22.849768000014592,
+          "raw_ms": [
+            26.4657,
+            23.4249,
+            22.8498
+          ],
+          "repeats": 3
+        },
+        "update": {
+          "max_ms": 19.949186000303598,
+          "median_ms": 19.72147100013899,
+          "min_ms": 19.69836500029487,
+          "raw_ms": [
+            19.9492,
+            19.6984,
+            19.7215
+          ],
+          "repeats": 3
+        }
+      }
+    },
+    {
+      "entities": 256,
+      "facts": 2048,
+      "invariants": {
+        "optimizer_steps": 0,
+        "parameter_hash_unchanged": true,
+        "rollback_restored_v1_facts": true,
+        "snapshot_rebuild_tensors_exact": true,
+        "unaffected_edge_cache_preserved": true
+      },
+      "relations": 8,
+      "timings": {
+        "bulk_build": {
+          "max_ms": 81.37907699983771,
+          "median_ms": 69.81081699996139,
+          "min_ms": 68.37696899992807,
+          "raw_ms": [
+            81.3791,
+            69.8108,
+            68.377
+          ],
+          "repeats": 3
+        },
+        "delete": {
+          "max_ms": 41.364974999851256,
+          "median_ms": 39.99617699992086,
+          "min_ms": 39.768016999914835,
+          "raw_ms": [
+            41.365,
+            39.768,
+            39.9962
+          ],
+          "repeats": 3
+        },
+        "insert": {
+          "max_ms": 42.26838299973679,
+          "median_ms": 40.28068799971152,
+          "min_ms": 39.94355300028474,
+          "raw_ms": [
+            42.2684,
+            40.2807,
+            39.9436
+          ],
+          "repeats": 3
+        },
+        "rebuild_snapshot": {
+          "max_ms": 161.72230200027116,
+          "median_ms": 123.3467050001309,
+          "min_ms": 118.92494999983683,
+          "raw_ms": [
+            118.9249,
+            161.7223,
+            123.3467
+          ],
+          "repeats": 3
+        },
+        "rollback": {
+          "max_ms": 49.788110999998025,
+          "median_ms": 49.4928869998148,
+          "min_ms": 48.82768800007398,
+          "raw_ms": [
+            49.4929,
+            48.8277,
+            49.7881
+          ],
+          "repeats": 3
+        },
+        "snapshot": {
+          "max_ms": 54.82506399994236,
+          "median_ms": 52.00311299995519,
+          "min_ms": 50.95386700031668,
+          "raw_ms": [
+            54.8251,
+            52.0031,
+            50.9539
+          ],
+          "repeats": 3
+        },
+        "update": {
+          "max_ms": 41.901347000020905,
+          "median_ms": 41.60939699977462,
+          "min_ms": 40.20958299997801,
+          "raw_ms": [
+            41.6094,
+            40.2096,
+            41.9013
+          ],
+          "repeats": 3
+        }
+      }
+    },
+    {
+      "entities": 1024,
+      "facts": 8192,
+      "invariants": {
+        "optimizer_steps": 0,
+        "parameter_hash_unchanged": true,
+        "rollback_restored_v1_facts": true,
+        "snapshot_rebuild_tensors_exact": true,
+        "unaffected_edge_cache_preserved": true
+      },
+      "relations": 8,
+      "timings": {
+        "bulk_build": {
+          "max_ms": 306.317012999898,
+          "median_ms": 246.17809399978796,
+          "min_ms": 230.86426500003654,
+          "raw_ms": [
+            246.1781,
+            306.317,
+            230.8643
+          ],
+          "repeats": 3
+        },
+        "delete": {
+          "max_ms": 166.43818700003976,
+          "median_ms": 121.58507399999507,
+          "min_ms": 119.52250100011952,
+          "raw_ms": [
+            166.4382,
+            119.5225,
+            121.5851
+          ],
+          "repeats": 3
+        },
+        "insert": {
+          "max_ms": 127.09995900013382,
+          "median_ms": 120.6900229999519,
+          "min_ms": 120.65105100009532,
+          "raw_ms": [
+            127.1,
+            120.69,
+            120.6511
+          ],
+          "repeats": 3
+        },
+        "rebuild_snapshot": {
+          "max_ms": 506.7725280000559,
+          "median_ms": 492.43045799994434,
+          "min_ms": 452.7323749998686,
+          "raw_ms": [
+            452.7324,
+            492.4305,
+            506.7725
+          ],
+          "repeats": 3
+        },
+        "rollback": {
+          "max_ms": 160.5006559998401,
+          "median_ms": 159.0621390000706,
+          "min_ms": 155.67117799992047,
+          "raw_ms": [
+            159.0621,
+            155.6712,
+            160.5007
+          ],
+          "repeats": 3
+        },
+        "snapshot": {
+          "max_ms": 231.5452389998427,
+          "median_ms": 228.03879999992205,
+          "min_ms": 169.38754000011613,
+          "raw_ms": [
+            231.5452,
+            169.3875,
+            228.0388
+          ],
+          "repeats": 3
+        },
+        "update": {
+          "max_ms": 178.48981799988906,
+          "median_ms": 120.99837800042224,
+          "min_ms": 119.6482370000922,
+          "raw_ms": [
+            120.9984,
+            178.4898,
+            119.6482
+          ],
+          "repeats": 3
+        }
+      }
+    },
+    {
+      "entities": 4096,
+      "facts": 32768,
+      "invariants": {
+        "optimizer_steps": 0,
+        "parameter_hash_unchanged": true,
+        "rollback_restored_v1_facts": true,
+        "snapshot_rebuild_tensors_exact": true,
+        "unaffected_edge_cache_preserved": true
+      },
+      "relations": 8,
+      "timings": {
+        "bulk_build": {
+          "max_ms": 1099.5151870001791,
+          "median_ms": 1020.9680140001183,
+          "min_ms": 923.9600269997936,
+          "raw_ms": [
+            923.96,
+            1020.968,
+            1099.5152
+          ],
+          "repeats": 3
+        },
+        "delete": {
+          "max_ms": 572.9992310002672,
+          "median_ms": 468.22321800027566,
+          "min_ms": 462.18026600035955,
+          "raw_ms": [
+            572.9992,
+            462.1803,
+            468.2232
+          ],
+          "repeats": 3
+        },
+        "insert": {
+          "max_ms": 595.6924389997766,
+          "median_ms": 497.7556740000182,
+          "min_ms": 462.08549199991467,
+          "raw_ms": [
+            595.6924,
+            462.0855,
+            497.7557
+          ],
+          "repeats": 3
+        },
+        "rebuild_snapshot": {
+          "max_ms": 2012.5001860001248,
+          "median_ms": 1987.9481049997594,
+          "min_ms": 1976.262750999922,
+          "raw_ms": [
+            2012.5002,
+            1987.9481,
+            1976.2628
+          ],
+          "repeats": 3
+        },
+        "rollback": {
+          "max_ms": 778.4318160001931,
+          "median_ms": 767.314546000307,
+          "min_ms": 741.6635219997261,
+          "raw_ms": [
+            778.4318,
+            741.6635,
+            767.3145
+          ],
+          "repeats": 3
+        },
+        "snapshot": {
+          "max_ms": 943.137642000238,
+          "median_ms": 846.4801009999974,
+          "min_ms": 836.0894879997431,
+          "raw_ms": [
+            846.4801,
+            943.1376,
+            836.0895
+          ],
+          "repeats": 3
+        },
+        "update": {
+          "max_ms": 618.0171139999402,
+          "median_ms": 595.7208990002982,
+          "min_ms": 581.4683150001656,
+          "raw_ms": [
+            595.7209,
+            581.4683,
+            618.0171
+          ],
+          "repeats": 3
+        }
+      }
+    }
+  ],
+  "source_sha256": "25860b4eca027584de1d123259776edb1a978e821ff05d24e1cdcef018ca0c13"
+}

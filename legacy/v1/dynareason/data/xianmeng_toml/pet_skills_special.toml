@@ -1,0 +1,214 @@
+# 10 Original Special Pet Skills (5 Archetype-Innate + 5 Rare Cross-Build)
+# Immune to 化灵丹 (upgrade pills), unavailable from low skill books; inherited across species via Pet Fusion (max 2/pet).
+
+[[special_skills]]
+id = "sp_gale_purify"
+name = "御风净灵"
+category = "special_innate"
+trigger = "active"
+native_archetypes = ["pet_yunling", "pet_qingluan_finch"]
+primary_pct = 10.0
+turns = 2
+semantic_tags = ["special_skill", "speed_support", "cleanse_seal", "preserves_stealth"]
+vfx_asset_id = "vfx_jishi_lotus_cleanse"
+description = "极速解除己方单体所有封印与异常并赋予 2 回合 10% 提速（不耗药次且不破隐身）"
+[special_skills.active]
+kind = "cleanse"
+target = "ally_single"
+max_targets = 1
+mp_cost = 65
+cooldown_turns = 2
+power_pct = 10.0
+hits = 1
+speed_factor = 1.25
+status_effect = "cleanse_and_spd_up"
+status_turns = 2
+
+[[special_skills]]
+id = "sp_bastion_oath"
+name = "玄甲誓守"
+category = "special_innate"
+trigger = "active"
+native_archetypes = ["pet_xuanjia_turtle", "pet_baize_deer"]
+primary_pct = 22.0
+secondary_pct = 25.0
+turns = 2
+semantic_tags = ["special_skill", "turtle_tank", "ally_shield", "auto_protect"]
+vfx_asset_id = "vfx_jishi_shield_heal"
+description = "先手为己方单体施加 22% 灵兽最大气血护盾，本回合目标受首次单体点杀时自动前插挡刀并减伤 25%"
+[special_skills.active]
+kind = "buff"
+target = "ally_single"
+max_targets = 1
+mp_cost = 70
+cooldown_turns = 2
+power_pct = 22.0
+hits = 1
+speed_factor = 1.35
+status_effect = "bastion_oath_guard"
+status_turns = 2
+
+[[special_skills]]
+id = "sp_ninefold_flare"
+name = "九尾灵焰"
+category = "special_innate"
+trigger = "active"
+native_archetypes = ["pet_jiuwei_fox", "pet_chiyu_phoenix"]
+primary_pct = 84.0
+secondary_pct = 18.0
+chance_pct = 35.0
+turns = 2
+semantic_tags = ["special_skill", "magic_aoe", "corpse_camp", "perception_hit", "burn_dot"]
+vfx_asset_id = "vfx_fire_lotus"
+description = "群攻敌方 3 目标（84% 倍率、无视 10% 法防），对低血(<45%)或隐身目标增伤 +18%，35% 附加 2 回合灼烧"
+[special_skills.active]
+kind = "magic_attack"
+target = "enemy_multi"
+max_targets = 3
+mp_cost = 90
+cooldown_turns = 0
+power_pct = 84.0
+hits = 1
+speed_factor = 1.00
+ignore_def_pct = 10.0
+status_effect = "burn"
+status_turns = 2
+
+[[special_skills]]
+id = "sp_dragon_rend"
+name = "裂空龙噬"
+category = "special_innate"
+trigger = "active"
+native_archetypes = ["pet_cangyuan_chi", "pet_mozhu_bear"]
+primary_pct = 145.0
+secondary_pct = 20.0
+semantic_tags = ["special_skill", "phys_single", "armor_shred", "finisher"]
+vfx_asset_id = "vfx_pet_dragon_rend"
+description = "单体物理点杀（145% 倍率、无视 25% 物防），若目标物防高于自身物攻 70% 则附加破甲真实伤害，击倒回复自身 20% 血量"
+[special_skills.active]
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 75
+cooldown_turns = 1
+power_pct = 145.0
+hits = 1
+speed_factor = 1.04
+ignore_def_pct = 25.0
+
+[[special_skills]]
+id = "sp_jade_aegis"
+name = "墨玉共振"
+category = "special_innate"
+trigger = "active"
+native_archetypes = ["pet_moyu_golem", "pet_leiwen_bronze"]
+primary_pct = 14.0
+secondary_pct = 30.0
+turns = 2
+semantic_tags = ["special_skill", "shield_guard", "team_shield", "thorns_reflect"]
+vfx_asset_id = "vfx_buff_shield"
+description = "为己方 2 名最低血单位施加 2 回合 14% 血量墨玉护盾，护盾受击反弹 30% 吸收伤并降攻击者 10% 输出"
+[special_skills.active]
+kind = "buff"
+target = "ally_multi"
+max_targets = 2
+mp_cost = 80
+cooldown_turns = 3
+power_pct = 14.0
+hits = 1
+speed_factor = 1.15
+status_effect = "jade_aegis_reflect"
+status_turns = 2
+
+[[special_skills]]
+id = "sp_blade_tempest"
+name = "剑雨扫苍穹"
+category = "special_rare"
+trigger = "active"
+native_archetypes = ["pet_jianzhong_spirit", "pet_tongbi_ape", "pet_yujiao_qilin"]
+primary_pct = 78.0
+secondary_pct = 10.0
+turns = 2
+semantic_tags = ["special_skill", "phys_aoe", "armor_shred", "no_combo_no_counter"]
+vfx_asset_id = "vfx_sword_rain"
+description = "物理群攻敌方 3 目标（78% 倍率，不触发叠刃与反击），暴击时降低受击目标 10% 物防 2 回合"
+[special_skills.active]
+kind = "physical_attack"
+target = "enemy_multi"
+max_targets = 3
+mp_cost = 80
+cooldown_turns = 0
+power_pct = 78.0
+hits = 1
+speed_factor = 1.00
+status_effect = "pdef_down"
+status_turns = 2
+
+[[special_skills]]
+id = "sp_karma_duality"
+name = "阴阳判生"
+category = "special_rare"
+trigger = "active"
+native_archetypes = ["pet_chizong_lion", "pet_youming_envoy"]
+primary_pct = 185.0
+secondary_pct = 45.0
+chance_pct = 72.0
+semantic_tags = ["special_skill", "phys_single", "high_risk_burst"]
+vfx_asset_id = "vfx_pet_karma_duality"
+description = "72% 触发「阳判」造成 185% 爆发物伤；28% 触发「阴判」为目标回复相当于普攻 45% 的气血"
+[special_skills.active]
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 85
+cooldown_turns = 0
+power_pct = 185.0
+hits = 1
+speed_factor = 1.02
+
+[[special_skills]]
+id = "sp_soul_siphon_strike"
+name = "噬意破法"
+category = "special_rare"
+trigger = "active"
+native_archetypes = ["pet_shuangya_wolf", "pet_zidian_jiao", "pet_taixu_bagua"]
+primary_pct = 25.0
+secondary_pct = 18.0
+semantic_tags = ["special_skill", "rage_drain", "mp_drain", "adaptive_attack"]
+vfx_asset_id = "vfx_xuanlei_mana_drain"
+description = "物/法高值自适应单点攻击（125% 倍率），命中直接削减目标 25 点战意与 18% 当前 MP"
+[special_skills.active]
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 75
+cooldown_turns = 2
+power_pct = 125.0
+hits = 1
+speed_factor = 1.05
+status_effect = "drain_mp_and_rage"
+status_turns = 0
+
+[[special_skills]]
+id = "sp_elixir_echo"
+name = "青囊济灵"
+category = "special_rare"
+trigger = "on_medicine"
+native_archetypes = ["pet_baicao_spirit", "pet_xueyu_mink", "pet_taoling_dew"]
+primary_pct = 1.0
+semantic_tags = ["special_skill", "medicine_resistance_bypass", "speed_support"]
+vfx_asset_id = "vfx_heal_aura"
+description = "自身向友方喂药时跳过 1 档同回合药物抗性惩罚（第 3 次仍 100% 生效，每回合全队限触发 1 次）"
+
+[[special_skills]]
+id = "sp_nirvana_ember"
+name = "烬火同归"
+category = "special_rare"
+trigger = "on_death"
+native_archetypes = ["pet_chirong_ao", "pet_rongyan_idol"]
+primary_pct = 16.0
+secondary_pct = 12.0
+chance_pct = 15.0
+semantic_tags = ["special_skill", "on_death_burst", "ally_heal_rage"]
+vfx_asset_id = "vfx_pet_nirvana_ember"
+description = "战死离场瞬间触发（触发金莲续命/留魂时不生效）：对击杀者造成自身最大气血 16% 破防烬火伤，并为残血人物回 12% 血与 15 战意"

@@ -1,0 +1,11 @@
+id = "liufeng_speed_nerf"
+name = "速度项温和收敛（流风石 15->12 + 靴子主速 -10%）"
+description = "验证下调流风石与靴子速度增益后对一速博弈、回合数与整体战力的真实影响"
+
+[[gems]]
+kind = "liufeng"
+value_per_level = 12
+
+[[equipment_slots]]
+slot = "boots"
+primary_mult = 0.90

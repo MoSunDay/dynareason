@@ -1,0 +1,425 @@
+# 24 Original Tactical Artifacts (max 10 equipped, PVP -1 charge, PVE 0, same-artifact recharge)
+
+max_equipped = 10
+max_charges = 30
+pvp_charge_cost_per_cast = 1
+pve_charge_cost_per_cast = 0
+
+[recharge_by_grade]
+wu = 1
+ding = 2
+bing = 3
+yi = 5
+jia = 8
+
+# ==================== 高阶群体/逆转法器 (8) ====================
+[[artifacts]]
+id = "art_taiqing_vase"
+name = "太清净露瓶"
+tactic_role = "全体净化与恢复"
+category = "major_tactic"
+min_grade = "Yi"
+max_grade = "Jia"
+rage_cost = 150
+target = "ally_all"
+speed_factor = 1.05
+effect_key = "cleanse_all_and_heal_pct"
+power_pct = 15.0
+duration_turns = 0
+source_maps = ["M08"]
+source_activities = ["hexagram_trials", "star_mansions"]
+asset_id = "item_qingxu_vase"
+
+[[artifacts]]
+id = "art_suxue_cup"
+name = "素雪澄心盏"
+tactic_role = "低耗全体净化"
+category = "major_tactic"
+min_grade = "Yi"
+max_grade = "Jia"
+rage_cost = 125
+target = "ally_all"
+speed_factor = 1.05
+effect_key = "cleanse_all"
+power_pct = 0.0
+duration_turns = 0
+source_maps = ["M08"]
+source_activities = ["star_mansions", "hexagram_trials"]
+asset_id = "item_suxue_cup"
+
+[[artifacts]]
+id = "art_liangyi_mirror"
+name = "两仪玄光镜"
+tactic_role = "全体法术减伤"
+category = "major_tactic"
+min_grade = "Yi"
+max_grade = "Jia"
+rage_cost = 150
+target = "ally_all"
+speed_factor = 1.05
+effect_key = "magic_dmg_reduce"
+power_pct = 40.0
+duration_turns = 3
+source_maps = ["M07"]
+source_activities = ["hexagram_trials", "star_mansions"]
+asset_id = "item_taiji_mirror"
+
+[[artifacts]]
+id = "art_xuanhuang_bell"
+name = "混沌玄黄钟"
+tactic_role = "全体物理减伤护盾"
+category = "major_tactic"
+min_grade = "Yi"
+max_grade = "Jia"
+rage_cost = 140
+target = "ally_all"
+speed_factor = 1.05
+effect_key = "phys_dmg_reduce_and_shield"
+power_pct = 30.0
+duration_turns = 3
+source_maps = ["M09"]
+source_activities = ["hexagram_trials", "star_mansions"]
+asset_id = "item_donghuang_bell"
+
+[[artifacts]]
+id = "art_guixu_gourd"
+name = "归墟造化葫"
+tactic_role = "绝境全体复活"
+category = "major_tactic"
+min_grade = "Jia"
+max_grade = "Jia"
+rage_cost = 150
+target = "ally_dead_all"
+speed_factor = 0.90
+effect_key = "mass_revive_sacrifice"
+power_pct = 80.0
+duration_turns = 0
+source_maps = ["M10"]
+source_activities = ["hexagram_trials"]
+asset_id = "item_huanhun_gourd"
+
+[[artifacts]]
+id = "art_ganlin_chalice"
+name = "甘霖润世樽"
+tactic_role = "全体按比例大回血"
+category = "major_tactic"
+min_grade = "Bing"
+max_grade = "Jia"
+rage_cost = 135
+target = "ally_all"
+speed_factor = 1.00
+effect_key = "group_heal_pct"
+power_pct = 25.0
+duration_turns = 0
+source_maps = ["M05"]
+source_activities = ["star_mansions", "five_peaks_purge"]
+asset_id = "item_sihai_chalice"
+
+[[artifacts]]
+id = "art_qingdi_lotus"
+name = "青帝回春莲"
+tactic_role = "单体高比例急救"
+category = "major_tactic"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 110
+target = "ally_single"
+speed_factor = 1.02
+effect_key = "single_heal_pct"
+power_pct = 50.0
+duration_turns = 0
+source_maps = ["M03"]
+source_activities = ["five_peaks_purge"]
+asset_id = "item_qingdi_lotus"
+
+[[artifacts]]
+id = "art_fanhun_talisman"
+name = "返魂招灵篆"
+tactic_role = "单体强力复活"
+category = "major_tactic"
+min_grade = "Bing"
+max_grade = "Jia"
+rage_cost = 120
+target = "ally_dead_single"
+speed_factor = 0.98
+effect_key = "single_revive_pct"
+power_pct = 50.0
+duration_turns = 0
+source_maps = ["M03"]
+source_activities = ["five_peaks_purge", "star_mansions"]
+asset_id = "item_fanhun_talisman"
+
+# ==================== 进攻点杀法器 (4) ====================
+[[artifacts]]
+id = "art_pojun_sword"
+name = "破军双锋剑"
+tactic_role = "单体物理二连击"
+category = "offensive"
+min_grade = "Bing"
+max_grade = "Jia"
+rage_cost = 80
+target = "enemy_single"
+speed_factor = 1.00
+effect_key = "double_phys_strike"
+power_pct = 180.0
+duration_turns = 0
+source_maps = ["M06"]
+source_activities = ["star_mansions", "five_peaks_purge"]
+asset_id = "item_pojun_sword"
+
+[[artifacts]]
+id = "art_guanri_cone"
+name = "贯日裂甲锥"
+tactic_role = "高破防单体物理"
+category = "offensive"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 50
+target = "enemy_single"
+speed_factor = 1.02
+effect_key = "armor_pierce_phys"
+power_pct = 135.0
+duration_turns = 0
+source_maps = ["M06"]
+source_activities = ["taixu_labyrinth", "nine_heavens_tower"]
+asset_id = "item_guanri_cone"
+
+[[artifacts]]
+id = "art_lihuo_lamp"
+name = "离火双曜灯"
+tactic_role = "单体法术二连爆发"
+category = "offensive"
+min_grade = "Bing"
+max_grade = "Jia"
+rage_cost = 80
+target = "enemy_single"
+speed_factor = 1.00
+effect_key = "double_magic_strike"
+power_pct = 180.0
+duration_turns = 0
+source_maps = ["M07"]
+source_activities = ["star_mansions", "five_peaks_purge"]
+asset_id = "item_lihuo_lamp"
+
+[[artifacts]]
+id = "art_chixiao_banner"
+name = "赤霄饮灵幡"
+tactic_role = "持续追击增益"
+category = "offensive"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 60
+target = "self_only"
+speed_factor = 1.05
+effect_key = "lifesteal_chase_buff"
+power_pct = 25.0
+duration_turns = 3
+source_maps = ["M09"]
+source_activities = ["five_peaks_purge"]
+asset_id = "item_chixiao_banner"
+
+# ==================== 控怒解控法器 (4) ====================
+[[artifacts]]
+id = "art_suohun_bell"
+name = "锁魂镇岳铃"
+tactic_role = "极速削减敌方战意"
+category = "control_cleanse"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 40
+target = "enemy_single"
+speed_factor = 1.45
+effect_key = "drain_rage"
+power_pct = 70.0
+duration_turns = 0
+source_maps = ["M10"]
+source_activities = ["star_mansions", "taixu_labyrinth"]
+asset_id = "item_shehun_bell"
+
+[[artifacts]]
+id = "art_hanyu_pendant"
+name = "寒玉醒神佩"
+tactic_role = "单体低耗解封抗封"
+category = "control_cleanse"
+min_grade = "Ding"
+max_grade = "Yi"
+rage_cost = 50
+target = "ally_single"
+speed_factor = 1.15
+effect_key = "single_cleanse_seal_immune"
+power_pct = 0.0
+duration_turns = 1
+source_maps = ["M02"]
+source_activities = ["taixu_labyrinth", "nine_heavens_tower"]
+asset_id = "item_yuqing_pendant"
+
+[[artifacts]]
+id = "art_songfeng_fan"
+name = "松风净尘扇"
+tactic_role = "单体解封并回血"
+category = "control_cleanse"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 75
+target = "ally_single"
+speed_factor = 1.10
+effect_key = "single_cleanse_and_heal_pct"
+power_pct = 20.0
+duration_turns = 0
+source_maps = ["M03"]
+source_activities = ["taixu_labyrinth"]
+asset_id = "item_songfeng_fan"
+
+[[artifacts]]
+id = "art_jinglei_drum"
+name = "惊雷慑敌鼓"
+tactic_role = "全体降低敌方物攻"
+category = "control_cleanse"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 70
+target = "enemy_all"
+speed_factor = 1.02
+effect_key = "enemy_all_patk_down"
+power_pct = 8.0
+duration_turns = 99
+source_maps = ["M04"]
+source_activities = ["nine_heavens_tower", "five_peaks_purge"]
+asset_id = "item_jinglei_drum"
+
+# ==================== 速度与属性小法器 (8) ====================
+[[artifacts]]
+id = "art_chengfeng_seal"
+name = "乘风御虚印"
+tactic_role = "己方单体常驻提速"
+category = "speed_mod"
+min_grade = "Ding"
+max_grade = "Yi"
+rage_cost = 40
+target = "ally_single"
+speed_factor = 1.15
+effect_key = "ally_spd_up"
+power_pct = 10.0
+duration_turns = 99
+source_maps = ["M02"]
+source_activities = ["nine_heavens_tower", "taixu_labyrinth"]
+asset_id = "item_liuyun_boots_seal"
+
+[[artifacts]]
+id = "art_xuanshuang_seal"
+name = "玄霜迟滞印"
+tactic_role = "敌方单体常驻减速"
+category = "speed_mod"
+min_grade = "Ding"
+max_grade = "Yi"
+rage_cost = 40
+target = "enemy_single"
+speed_factor = 1.15
+effect_key = "enemy_spd_down"
+power_pct = 10.0
+duration_turns = 99
+source_maps = ["M08"]
+source_activities = ["nine_heavens_tower", "taixu_labyrinth"]
+asset_id = "item_ningzhi_ice_seal"
+
+[[artifacts]]
+id = "art_fuyao_flag"
+name = "扶摇天风旗"
+tactic_role = "己方全体常驻提速"
+category = "speed_mod"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 80
+target = "ally_all"
+speed_factor = 1.10
+effect_key = "ally_all_spd_up"
+power_pct = 5.0
+duration_turns = 99
+source_maps = ["M08"]
+source_activities = ["five_peaks_purge"]
+asset_id = "item_fuyao_flag"
+
+[[artifacts]]
+id = "art_cangqiong_drum"
+name = "苍穹砺锋鼓"
+tactic_role = "己方单体常驻增物伤"
+category = "stat_mod"
+min_grade = "Ding"
+max_grade = "Yi"
+rage_cost = 40
+target = "ally_single"
+speed_factor = 1.05
+effect_key = "ally_patk_up"
+power_pct = 12.0
+duration_turns = 99
+source_maps = ["M04"]
+source_activities = ["nine_heavens_tower", "dao_sparring"]
+asset_id = "item_manhuang_drum"
+
+[[artifacts]]
+id = "art_zhenyue_seal"
+name = "镇岳敛锋印"
+tactic_role = "敌方单体常驻降输出"
+category = "stat_mod"
+min_grade = "Ding"
+max_grade = "Yi"
+rage_cost = 40
+target = "enemy_single"
+speed_factor = 1.05
+effect_key = "enemy_dmg_down"
+power_pct = 12.0
+duration_turns = 99
+source_maps = ["M03"]
+source_activities = ["nine_heavens_tower", "dao_sparring"]
+asset_id = "item_zhenyue_seal"
+
+[[artifacts]]
+id = "art_xuanjia_shield"
+name = "玄甲固元盾"
+tactic_role = "己方单体常驻增物防"
+category = "stat_mod"
+min_grade = "Ding"
+max_grade = "Yi"
+rage_cost = 40
+target = "ally_single"
+speed_factor = 1.05
+effect_key = "ally_pdef_up"
+power_pct = 12.0
+duration_turns = 99
+source_maps = ["M04"]
+source_activities = ["taixu_labyrinth", "dao_sparring"]
+asset_id = "item_xuanjia_shield"
+
+[[artifacts]]
+id = "art_suiyue_hammer"
+name = "碎岳裂防锤"
+tactic_role = "敌方单体常驻降物防"
+category = "stat_mod"
+min_grade = "Ding"
+max_grade = "Yi"
+rage_cost = 40
+target = "enemy_single"
+speed_factor = 1.05
+effect_key = "enemy_pdef_down"
+power_pct = 12.0
+duration_turns = 99
+source_maps = ["M06"]
+source_activities = ["taixu_labyrinth", "dao_sparring"]
+asset_id = "item_suiyue_hammer"
+
+[[artifacts]]
+id = "art_zhoutian_banner"
+name = "周天玄盾幡"
+tactic_role = "己方全体常驻增物防"
+category = "stat_mod"
+min_grade = "Bing"
+max_grade = "Yi"
+rage_cost = 80
+target = "ally_all"
+speed_factor = 1.05
+effect_key = "ally_all_pdef_up"
+power_pct = 6.0
+duration_turns = 99
+source_maps = ["M05"]
+source_activities = ["five_peaks_purge"]
+asset_id = "item_zhoutian_banner"

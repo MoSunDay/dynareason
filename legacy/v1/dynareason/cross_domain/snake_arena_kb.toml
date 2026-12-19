@@ -1,0 +1,141 @@
+# Dynamic-Rule Snake-Arena Declarative Knowledge Base (Non-Xianmeng Cross-Domain Proof)
+# Zero entity/card/tag overlap with 《仙盟斩道》; compiled purely into Tier-1 dynamic weights
+# and executed on the immutable frozen DynaReason-v2-MetaRL core (optimizer_steps == 0).
+
+[meta]
+domain = "snake_arena"
+kb_version = "snake-arena-v1.0"
+description = "Tactical grid-arena snake duel with hot-swappable obstacle, shield, immunity, and food rules"
+
+[global_rules]
+dmg_scale = 1.0
+def_coeff = 0.45
+crit_mult = 1.45
+burn_bonus = 0.0
+shield_cap_ratio = 0.80
+anti_revive_penalty = 0.0
+stamina_cap = 10.0
+stamina_decay = [1.0, 1.0, 0.50, 0.25]
+anti_revive_tag = "venom_seal"
+thorns_tag = "cactus_spines"
+
+[[maneuver_cards]]
+id = "coil_bite"
+archetype = "single_strike"
+tag = "blunt_strike"
+power_pct = 1.70
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 25.0
+cooldown = 0
+def_ignore = 0.15
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "venom_spit"
+archetype = "single_strike"
+tag = "acid_burn"
+power_pct = 0.85
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 40.0
+cooldown = 0
+def_ignore = 0.05
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "sonar_dash"
+archetype = "single_strike"
+tag = "sonar_pulse"
+power_pct = 1.15
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 30.0
+cooldown = 0
+def_ignore = 0.10
+shield_pierce = 0.0
+speed_mod = 0.15
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "ember_dash"
+archetype = "single_strike"
+tag = "ember_burst"
+power_pct = 1.15
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 30.0
+cooldown = 0
+def_ignore = 0.10
+shield_pierce = 0.0
+speed_mod = 0.15
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "amber_feast"
+archetype = "heal_single"
+tag = "nectar_heal"
+power_pct = 0.0
+heal_pct = 0.40
+shield_pct = 0.0
+target_count = 1
+mp_cost = 20.0
+cooldown = 0
+def_ignore = 0.0
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "ally"
+is_med = true
+
+[[maneuver_cards]]
+id = "frost_guard"
+archetype = "shield_ally"
+tag = "glacial_mist"
+power_pct = 0.0
+heal_pct = 0.0
+shield_pct = 0.35
+target_count = 1
+mp_cost = 25.0
+cooldown = 1
+def_ignore = 0.0
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "ally"
+
+[[rule_edges]]
+subject = "sonar_pulse"
+predicate = "counters"
+object = "cloaked_scale"
+amp = 1.0
+
+[[rule_edges]]
+subject = "iron_shell"
+predicate = "immune_to"
+object = "blunt_strike"
+amp = 1.0
+
+[[rule_edges]]
+subject = "glacial_mist"
+predicate = "counters"
+object = "magma_slime"
+amp = 0.75
+
+[[rule_edges]]
+subject = "venom_seal"
+predicate = "anti_revive"
+object = "venom_seal"
+amp = 1.0
+
+[[rule_edges]]
+subject = "cactus_spines"
+predicate = "thorns"
+object = "cactus_spines"
+amp = 0.35

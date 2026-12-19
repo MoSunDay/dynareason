@@ -1,0 +1,691 @@
+character_base_aptitude = 100
+default_skill_rank = 1
+bonus_skill_points = 6
+
+[base_stat_constants]
+hp_per_aptitude = 20.0
+mp_per_aptitude = 11.0
+patk_per_aptitude = 5.0
+pdef_per_aptitude = 3.6
+matk_per_aptitude = 5.0
+mdef_per_aptitude = 3.6
+spd_per_aptitude = 3.0
+
+# ==================== 1. 封系 · 灵虚宫 ====================
+[[classes]]
+id = "lingxu"
+name = "灵虚宫"
+role_label = "封系"
+hero_asset_id = "hero_lingxugong"
+
+[classes.stat_weights]
+hp = 1.05
+mp = 1.10
+patk = 0.85
+pdef = 1.00
+matk = 1.00
+mdef = 1.05
+spd = 1.22
+
+[classes.passive]
+id = "passive_lingxu_foresight"
+name = "灵虚先觉"
+description = "基础速度 +10%，首回合封印命中 +5%"
+speed_bonus_pct = 10.0
+seal_hit_first_turn_pct = 5.0
+crit_bonus_pct = 0.0
+magic_combo_pct = 0.0
+heal_bonus_pct = 0.0
+survive_fatal_once = false
+
+[[classes.skills]]
+id = "lingxu_fengshen_seal"
+name = "封神玄篆"
+kind = "seal"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 95
+power_pct = 0.0
+hits = 1
+speed_factor = 1.05
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "seal_magic_and_shred"
+status_turns = 3
+vfx_asset_id = "vfx_seal_talisman"
+description = "封印目标法术释放并降低双防，持续 3 回合（专精路线可追加封法器或封药品）"
+
+[[classes.skills]]
+id = "lingxu_suomai_seal"
+name = "锁脉天符"
+kind = "seal"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 110
+power_pct = 0.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "seal_both"
+status_turns = 2
+vfx_asset_id = "vfx_ice_freeze"
+description = "双封目标物理与法术行动，持续 2 回合"
+
+[[classes.skills]]
+id = "lingxu_mishen_chaos"
+name = "迷神幻阵"
+kind = "seal"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 115
+power_pct = 0.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "chaos"
+status_turns = 2
+vfx_asset_id = "vfx_soul_maze"
+description = "令目标陷入混乱随机普攻，持续 2 回合"
+
+[[classes.skills]]
+id = "lingxu_shigu_mark"
+name = "蚀骨玄印"
+kind = "debuff"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 80
+power_pct = 0.0
+hits = 1
+speed_factor = 1.05
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "def_down_major"
+status_turns = 3
+vfx_asset_id = "vfx_lingxu_shigu"
+description = "大幅降低目标物防与法防，持续 3 回合"
+
+[[classes.skills]]
+id = "lingxu_chengxin_cleanse"
+name = "澄心道诀"
+kind = "cleanse"
+target = "ally_single"
+max_targets = 1
+mp_cost = 85
+power_pct = 0.0
+hits = 1
+speed_factor = 1.10
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "seal_immune"
+status_turns = 1
+vfx_asset_id = "vfx_lingxu_chengxin"
+description = "解除己方单体所有封印并附加 1 回合抗封"
+
+[[classes.skills]]
+id = "lingxu_taiyi_thunder"
+name = "太乙惊雷"
+kind = "magic_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 75
+power_pct = 115.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 15.0
+status_effect = "bonus_vs_sealed"
+status_turns = 0
+vfx_asset_id = "vfx_lingxu_taiyi"
+description = "固定与灵力混合单体补刀，对被封目标伤害提升"
+
+[[classes.talents]]
+id = "lx_seal_artifact"
+name = "禁器玄篆"
+branch = "seal_artifact"
+max_rank = 2
+exclusive_with = ["lx_seal_medicine"]
+description = "1点：封神玄篆额外封禁敌方法器；2点：全系封印均封法器且封印命中 +5%"
+
+[[classes.talents]]
+id = "lx_seal_medicine"
+name = "断药玄篆"
+branch = "seal_medicine"
+max_rank = 2
+exclusive_with = ["lx_seal_artifact"]
+description = "1点：封神玄篆额外封禁目标吃药/受药；2点：全系封印均封药品且封印命中 +5%"
+
+[[classes.talents]]
+id = "lx_speed_mastery"
+name = "御风先机"
+branch = "speed"
+max_rank = 3
+description = "每点提升自身基础速度 +3% 与封印命中 +2%，专注抢占全场一速"
+
+[[classes.talents]]
+id = "lx_thunder_focus"
+name = "太乙诛邪"
+branch = "burst"
+max_rank = 3
+description = "每点提升太乙惊雷伤害 +12%，并使蚀骨玄印破防幅度额外 +5%"
+
+# ==================== 2. 物理 · 天剑阁 ====================
+[[classes]]
+id = "tianjian"
+name = "天剑阁"
+role_label = "物理"
+hero_asset_id = "hero_jianxiake"
+
+[classes.stat_weights]
+hp = 1.10
+mp = 0.85
+patk = 1.28
+pdef = 1.05
+matk = 0.75
+mdef = 0.90
+spd = 1.08
+
+[classes.passive]
+id = "passive_tianjian_edge"
+name = "剑意凌霄"
+description = "物理暴击率 +8%，击倒目标回复战意"
+speed_bonus_pct = 0.0
+seal_hit_first_turn_pct = 0.0
+crit_bonus_pct = 8.0
+magic_combo_pct = 0.0
+heal_bonus_pct = 0.0
+survive_fatal_once = false
+
+[[classes.skills]]
+id = "tianjian_triple_slash"
+name = "剑气三叠"
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 120
+power_pct = 262.0
+hits = 3
+speed_factor = 1.00
+rest_after_use = true
+ignore_def_pct = 0.0
+status_effect = "rest"
+status_turns = 1
+vfx_asset_id = "vfx_triple_slash"
+description = "连续斩击单体 3 次且伤害递升，用后休息 1 回合"
+
+[[classes.skills]]
+id = "tianjian_frost_blades"
+name = "千刃飞霜"
+kind = "physical_attack"
+target = "enemy_multi"
+max_targets = 4
+mp_cost = 130
+power_pct = 95.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = true
+ignore_def_pct = 0.0
+status_effect = "rest"
+status_turns = 1
+vfx_asset_id = "vfx_sword_rain"
+description = "物理群攻敌方 4 名目标，用后休息 1 回合"
+
+[[classes.skills]]
+id = "tianjian_pierce_star"
+name = "破空孤星"
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 85
+power_pct = 142.0
+hits = 1
+speed_factor = 1.02
+rest_after_use = false
+ignore_def_pct = 30.0
+status_turns = 0
+vfx_asset_id = "vfx_tianjian_pierce_star"
+description = "无视目标 30% 物防的单体点杀，无休息惩罚"
+
+[[classes.skills]]
+id = "tianjian_cangfeng_strike"
+name = "藏锋蓄势"
+kind = "charge_up"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 95
+power_pct = 185.0
+hits = 1
+speed_factor = 1.60
+rest_after_use = false
+ignore_def_pct = 10.0
+status_effect = "delayed_strike"
+status_turns = 1
+vfx_asset_id = "vfx_tianjian_cangfeng"
+description = "本回合大幅增防，下回合极速先手重创单体"
+
+[[classes.skills]]
+id = "tianjian_antiheal_blade"
+name = "斩魂绝刃"
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 90
+power_pct = 125.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "anti_heal"
+status_turns = 2
+vfx_asset_id = "vfx_tianjian_antiheal"
+description = "单体物理点杀并附加 2 回合重伤禁疗"
+
+[[classes.skills]]
+id = "tianjian_counter_guard"
+name = "剑心护体"
+kind = "counter_stance"
+target = "self_only"
+max_targets = 1
+mp_cost = 70
+power_pct = 100.0
+hits = 1
+speed_factor = 1.35
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "counter_stance"
+status_turns = 1
+vfx_asset_id = "vfx_tianjian_counter"
+description = "进入防反姿态，减免受击伤害并反震近战攻击"
+
+[[classes.talents]]
+id = "tj_single_focus"
+name = "绝锋破军"
+branch = "single_target"
+max_rank = 3
+description = "点杀路线：单体剑技伤害每点 +8% 且额外无视目标 4% 物防"
+
+[[classes.talents]]
+id = "tj_execute_fury"
+name = "孤剑摄魂"
+branch = "single_target"
+max_rank = 2
+description = "点杀终结：对血量低于 45% 目标伤害每点 +10%，击倒额外回复战意 +10/点"
+
+[[classes.talents]]
+id = "tj_aoe_focus"
+name = "万剑归霜"
+branch = "aoe"
+max_rank = 3
+description = "面伤路线：千刃飞霜伤害每点 +10%，2 点及以上额外增加 1 名攻击目标（共 5 目标）"
+
+[[classes.talents]]
+id = "tj_aoe_shred"
+name = "寒锋裂甲"
+branch = "aoe"
+max_rank = 2
+description = "面伤破防：千刃飞霜命中目标附加 2 回合物防降低（每点 -8%）"
+
+[[classes.talents]]
+id = "tj_guard_mastery"
+name = "剑心不动"
+branch = "defense"
+max_rank = 2
+description = "防反路线：剑心护体反震伤害每点 +25%，2 点额外获得 1 回合物理免伤护体"
+
+# ==================== 3. 法系 · 玄雷殿 ====================
+[[classes]]
+id = "xuanlei"
+name = "玄雷殿"
+role_label = "法系"
+hero_asset_id = "hero_longtaizi"
+
+[classes.stat_weights]
+hp = 1.00
+mp = 1.28
+patk = 0.72
+pdef = 0.92
+matk = 1.24
+mdef = 1.15
+spd = 0.90
+
+[classes.passive]
+id = "passive_xuanlei_resonance"
+name = "雷火交感"
+description = "释放法术群攻时 15% 概率对主目标触发 50% 伤害法连"
+speed_bonus_pct = 0.0
+seal_hit_first_turn_pct = 0.0
+crit_bonus_pct = 0.0
+magic_combo_pct = 15.0
+heal_bonus_pct = 0.0
+survive_fatal_once = false
+
+[[classes.skills]]
+id = "xuanlei_sky_thunder"
+name = "九天玄雷"
+kind = "magic_attack"
+target = "enemy_multi"
+max_targets = 5
+mp_cost = 125
+power_pct = 86.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_turns = 0
+vfx_asset_id = "vfx_lightning_strike"
+description = "群体法术攻击敌方 5 个目标，稳定压血线与守尸"
+
+[[classes.skills]]
+id = "xuanlei_chiyang_lotus"
+name = "赤阳业莲"
+kind = "magic_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 105
+power_pct = 164.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "burn"
+status_turns = 2
+vfx_asset_id = "vfx_fire_lotus"
+description = "单体高倍率法术爆发并附加 2 回合灼烧"
+
+[[classes.skills]]
+id = "xuanlei_mana_drain_bolt"
+name = "雷霆震魂"
+kind = "magic_attack"
+target = "enemy_multi"
+max_targets = 3
+mp_cost = 110
+power_pct = 78.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "drain_mp_and_rage"
+status_turns = 0
+vfx_asset_id = "vfx_xuanlei_mana_drain"
+description = "攻击 3 名敌方并同步削减其法力值 MP 与战意值"
+
+[[classes.skills]]
+id = "xuanlei_shield_breaker"
+name = "风雷破盾"
+kind = "magic_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 90
+power_pct = 125.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 20.0
+status_effect = "double_vs_shield"
+status_turns = 0
+vfx_asset_id = "vfx_xuanlei_shield_break"
+description = "单体法术伤害，对持有护盾的目标造成双倍伤害"
+
+[[classes.skills]]
+id = "xuanlei_karma_flame"
+name = "焚天业火"
+kind = "magic_attack"
+target = "enemy_multi"
+max_targets = 3
+mp_cost = 115
+power_pct = 92.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "mdef_down"
+status_turns = 2
+vfx_asset_id = "vfx_xuanlei_karma_flame"
+description = "攻击敌方 3 目标并附加 2 回合法防降低"
+
+[[classes.skills]]
+id = "xuanlei_spirit_focus"
+name = "聚灵归元"
+kind = "charge_up"
+target = "self_only"
+max_targets = 1
+mp_cost = 60
+power_pct = 0.0
+hits = 1
+speed_factor = 1.15
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "matk_crit_up"
+status_turns = 2
+vfx_asset_id = "vfx_xuanlei_spirit_focus"
+description = "蓄力 1 回合，提升自身下 2 回合法攻与法暴"
+
+[[classes.talents]]
+id = "xl_aoe_focus"
+name = "雷海滔天"
+branch = "aoe"
+max_rank = 3
+description = "面伤路线：群体法术伤害每点 +9%，2 点及以上焚天业火额外增加 1 名目标（共 4 目标）"
+
+[[classes.talents]]
+id = "xl_mana_burn"
+name = "震魂噬灵"
+branch = "aoe"
+max_rank = 2
+description = "炸蓝控场：雷霆震魂削减敌方法力与战意效果每点 +25%"
+
+[[classes.talents]]
+id = "xl_single_burst"
+name = "业莲焚心"
+branch = "single_target"
+max_rank = 3
+description = "单爆路线：赤阳业莲与风雷破盾伤害每点 +10%，灼烧持续伤害每点 +20%"
+
+[[classes.talents]]
+id = "xl_combo_surge"
+name = "双雷交感"
+branch = "burst"
+max_rank = 2
+description = "连击路线：雷火交感法连概率每点 +6%，法连伤害比例提升至 60%/70%"
+
+[[classes.talents]]
+id = "xl_magic_ward"
+name = "玄雷护身"
+branch = "defense"
+max_rank = 2
+description = "自保路线：聚灵归元蓄力回合赋予自身 1 回合 50%/100% 法术免伤"
+
+# ==================== 4. 医生 · 济世谷 ====================
+[[classes]]
+id = "jishi"
+name = "济世谷"
+role_label = "医生"
+hero_asset_id = "hero_xuancaie"
+
+[classes.stat_weights]
+hp = 1.20
+mp = 1.22
+patk = 0.72
+pdef = 1.18
+matk = 0.90
+mdef = 1.18
+spd = 1.04
+
+[classes.passive]
+id = "passive_jishi_mercy"
+name = "悬壶济世"
+description = "治疗效果 +10%，每场战斗 1 次受致命伤害时保命留 1 血"
+speed_bonus_pct = 0.0
+seal_hit_first_turn_pct = 0.0
+crit_bonus_pct = 0.0
+magic_combo_pct = 0.0
+heal_bonus_pct = 10.0
+survive_fatal_once = true
+
+[[classes.skills]]
+id = "jishi_spring_rain"
+name = "春风化雨"
+kind = "heal"
+target = "ally_multi"
+max_targets = 4
+mp_cost = 115
+power_pct = 90.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_turns = 0
+vfx_asset_id = "vfx_heal_aura"
+description = "为己方 4 名队友恢复可观气血"
+
+[[classes.skills]]
+id = "jishi_revive_dew"
+name = "玄元甘露"
+kind = "revive"
+target = "ally_dead_single"
+max_targets = 1
+mp_cost = 140
+power_pct = 120.0
+hits = 1
+speed_factor = 0.95
+rest_after_use = false
+ignore_def_pct = 0.0
+status_turns = 0
+vfx_asset_id = "vfx_revive_lotus"
+description = "复活倒地队友并恢复中等气血"
+
+[[classes.skills]]
+id = "jishi_shield_heal"
+name = "圣手护心"
+kind = "heal"
+target = "ally_single"
+max_targets = 1
+mp_cost = 95
+power_pct = 155.0
+hits = 1
+speed_factor = 1.05
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "shield"
+status_turns = 2
+vfx_asset_id = "vfx_jishi_shield_heal"
+description = "为己方单体大幅回血并附加 2 回合吸收护盾"
+
+[[classes.skills]]
+id = "jishi_lotus_cleanse"
+name = "青莲净世"
+kind = "cleanse"
+target = "ally_multi"
+max_targets = 2
+mp_cost = 110
+power_pct = 45.0
+hits = 1
+speed_factor = 1.05
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "cleanse_all"
+status_turns = 0
+vfx_asset_id = "vfx_jishi_lotus_cleanse"
+description = "解除己方 2 名目标封印与异常减益并微额回血"
+
+[[classes.skills]]
+id = "jishi_panshi_buff"
+name = "磐石护道印"
+kind = "buff"
+target = "ally_multi"
+max_targets = 4
+mp_cost = 100
+power_pct = 15.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "patk_pdef_up"
+status_turns = 4
+vfx_asset_id = "vfx_jishi_panshi"
+description = "为己方 4 目标提升物攻与物防，持续 4 回合"
+
+[[classes.skills]]
+id = "jishi_qiming_buff"
+name = "玄灵启明阵"
+kind = "buff"
+target = "ally_multi"
+max_targets = 4
+mp_cost = 100
+power_pct = 15.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "matk_mdef_up"
+status_turns = 4
+vfx_asset_id = "vfx_jishi_qiming"
+description = "为己方 4 目标提升法攻与法防，持续 4 回合"
+
+[[classes.skills]]
+id = "jishi_phys_ward"
+name = "磐岳御兵盾"
+kind = "buff"
+target = "ally_multi"
+max_targets = 1
+mp_cost = 125
+power_pct = 100.0
+hits = 1
+speed_factor = 1.35
+rest_after_use = false
+ignore_def_pct = 0.0
+status_effect = "phys_immune"
+status_turns = 1
+required_talent = "js_phys_immune_ward"
+vfx_asset_id = "vfx_jishi_phys_ward"
+description = "专精分支技：高速为己方目标施加 1 回合物理免疫护体（2 点可保 2 名队友）"
+
+[[classes.skills]]
+id = "jishi_lotus_wrath"
+name = "青莲业浪"
+kind = "magic_attack"
+target = "enemy_multi"
+max_targets = 3
+mp_cost = 115
+power_pct = 88.0
+hits = 1
+speed_factor = 1.00
+rest_after_use = false
+ignore_def_pct = 0.0
+status_turns = 0
+required_talent = "js_magic_aoe_wrath"
+vfx_asset_id = "vfx_jishi_lotus_wrath"
+description = "专精分支技：化药灵为法术面伤，攻击敌方 3 名目标（2 点增至 4 目标并提升伤害）"
+
+[[classes.talents]]
+id = "js_single_heal"
+name = "灵枢单疗"
+branch = "single_heal"
+max_rank = 3
+description = "单疗路线：圣手护心与玄元甘露单体治疗/复活血量每点 +12%，护盾系数每点 +10%"
+
+[[classes.talents]]
+id = "js_group_heal"
+name = "甘霖普降"
+branch = "group_heal"
+max_rank = 3
+description = "群疗路线：春风化雨与青莲净世群体治疗每点 +12%，2 点及以上春风化雨额外增加 1 名目标（共 5 目标）"
+
+[[classes.talents]]
+id = "js_phys_immune_ward"
+name = "磐岳御兵诀"
+branch = "phys_immune"
+max_rank = 2
+exclusive_with = ["js_magic_aoe_wrath"]
+unlocks_skill = "jishi_phys_ward"
+description = "免伤路线（与青莲焚世诀互斥）：学会「磐岳御兵盾」，1 点赋予 1 名队友 1 回合物理免疫，2 点可护 2 人"
+
+[[classes.talents]]
+id = "js_magic_aoe_wrath"
+name = "青莲焚世诀"
+branch = "magic_aoe"
+max_rank = 2
+exclusive_with = ["js_phys_immune_ward"]
+unlocks_skill = "jishi_lotus_wrath"
+description = "输出路线（与磐岳御兵诀互斥）：学会法术面伤技「青莲业浪」，1 点打 3 目标，2 点打 4 目标且伤害每点 +15%"

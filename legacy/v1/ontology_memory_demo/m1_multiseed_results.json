@@ -1,0 +1,292 @@
+{
+  "device": "cuda:0",
+  "runs": [
+    {
+      "all_gates_passed": true,
+      "checkpoint": "/root/llm-research-lab/ontology_memory_demo/artifacts/m1-iso-seed-1234/checkpoint.pt",
+      "eval_val_gate_accepted": true,
+      "fixed_counterfactual_compliance": 1.0,
+      "fixed_full_answer_accuracy": 1.0,
+      "fixed_full_path_accuracy": 1.0,
+      "fixed_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 2.7801132202148438,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 9000
+        },
+        "world_count": 16
+      },
+      "fresh_counterfactual_compliance": 1.0,
+      "fresh_full_answer_accuracy": 1.0,
+      "fresh_full_path_accuracy": 1.0,
+      "fresh_local_edit_median_ms": 0.8493450000059966,
+      "fresh_replications_all_accepted": true,
+      "fresh_replications_count": 2,
+      "fresh_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 4.4795684814453125,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 100007922513886
+        },
+        "world_count": 16
+      },
+      "parameter_sha256": "23ca37228cc388d7449662f33c616df416126028db6c898499b7525e372ae841",
+      "parameters_unchanged": true,
+      "seed": 1234,
+      "sphere_stress_10k": {
+        "failed_worlds": 4,
+        "min_margin": -1.0082778930664062,
+        "worlds": 10000
+      },
+      "train_seconds": 479.9763298140001,
+      "train_val_gate_accepted": true,
+      "train_val_min_read": 1.0,
+      "train_val_min_slot": 1.0,
+      "trained_steps": 10000
+    },
+    {
+      "all_gates_passed": true,
+      "checkpoint": "/root/llm-research-lab/ontology_memory_demo/artifacts/m1-iso-seed-1235/checkpoint.pt",
+      "eval_val_gate_accepted": true,
+      "fixed_counterfactual_compliance": 1.0,
+      "fixed_full_answer_accuracy": 1.0,
+      "fixed_full_path_accuracy": 1.0,
+      "fixed_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 7.3054046630859375,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 9000
+        },
+        "world_count": 16
+      },
+      "fresh_counterfactual_compliance": 1.0,
+      "fresh_full_answer_accuracy": 1.0,
+      "fresh_full_path_accuracy": 1.0,
+      "fresh_local_edit_median_ms": 1.3339009997253015,
+      "fresh_replications_all_accepted": true,
+      "fresh_replications_count": 2,
+      "fresh_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 5.289215087890625,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 93232861472764
+        },
+        "world_count": 16
+      },
+      "parameter_sha256": "cb01693c09ee8e2ccc65269dae2db4d55084d90c1db84acb840eba7a784a543c",
+      "parameters_unchanged": true,
+      "seed": 1235,
+      "sphere_stress_10k": {
+        "failed_worlds": 0,
+        "min_margin": 0.17327499389648438,
+        "worlds": 10000
+      },
+      "train_seconds": 475.52191607500026,
+      "train_val_gate_accepted": true,
+      "train_val_min_read": 1.0,
+      "train_val_min_slot": 1.0,
+      "trained_steps": 10000
+    },
+    {
+      "all_gates_passed": true,
+      "checkpoint": "/root/llm-research-lab/ontology_memory_demo/artifacts/m1-iso-seed-1236/checkpoint.pt",
+      "eval_val_gate_accepted": true,
+      "fixed_counterfactual_compliance": 1.0,
+      "fixed_full_answer_accuracy": 1.0,
+      "fixed_full_path_accuracy": 1.0,
+      "fixed_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 3.58746337890625,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 9000
+        },
+        "world_count": 16
+      },
+      "fresh_counterfactual_compliance": 1.0,
+      "fresh_full_answer_accuracy": 1.0,
+      "fresh_full_path_accuracy": 1.0,
+      "fresh_local_edit_median_ms": 1.3725764999890089,
+      "fresh_replications_all_accepted": true,
+      "fresh_replications_count": 2,
+      "fresh_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 5.533416748046875,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 59317587905620
+        },
+        "world_count": 16
+      },
+      "parameter_sha256": "729f153f3e9a1d308b08382bdc081844635426bdfc2f94b7f7f85aa858d65bca",
+      "parameters_unchanged": true,
+      "seed": 1236,
+      "sphere_stress_10k": {
+        "failed_worlds": 2,
+        "min_margin": -0.0972442626953125,
+        "worlds": 10000
+      },
+      "train_seconds": 479.8017689469998,
+      "train_val_gate_accepted": true,
+      "train_val_min_read": 1.0,
+      "train_val_min_slot": 1.0,
+      "trained_steps": 10000
+    },
+    {
+      "all_gates_passed": true,
+      "checkpoint": "/root/llm-research-lab/ontology_memory_demo/artifacts/m1-iso-seed-1237/checkpoint.pt",
+      "eval_val_gate_accepted": true,
+      "fixed_counterfactual_compliance": 1.0,
+      "fixed_full_answer_accuracy": 1.0,
+      "fixed_full_path_accuracy": 1.0,
+      "fixed_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 3.4045867919921875,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 9000
+        },
+        "world_count": 16
+      },
+      "fresh_counterfactual_compliance": 1.0,
+      "fresh_full_answer_accuracy": 1.0,
+      "fresh_full_path_accuracy": 1.0,
+      "fresh_local_edit_median_ms": 1.4046179999240849,
+      "fresh_replications_all_accepted": true,
+      "fresh_replications_count": 2,
+      "fresh_test_audit": {
+        "accepted": true,
+        "audited_relations": 128,
+        "catastrophic_relation_count": 0,
+        "entity_relation_queries": 8192,
+        "min_correct_hard_negative_margin": 4.977832794189453,
+        "min_relation_object_accuracy": 1.0,
+        "min_relation_read_object_accuracy": 1.0,
+        "min_relation_slot_accuracy": 1.0,
+        "weak_relations": [],
+        "weakest_relation": {
+          "object_accuracy": 1.0,
+          "read_object_accuracy": 1.0,
+          "relation": 0,
+          "slot_accuracy": 1.0,
+          "world_seed": 82012198792588
+        },
+        "world_count": 16
+      },
+      "parameter_sha256": "60a4641d3be2effd667105d6c05479832290d98cc29190a4f91441bfac243d11",
+      "parameters_unchanged": true,
+      "seed": 1237,
+      "sphere_stress_10k": {
+        "failed_worlds": 3,
+        "min_margin": -0.4257240295410156,
+        "worlds": 10000
+      },
+      "train_seconds": 475.4559689900002,
+      "train_val_gate_accepted": true,
+      "train_val_min_read": 1.0,
+      "train_val_min_slot": 1.0,
+      "trained_steps": 10000
+    }
+  ],
+  "source_sha256": "25860b4eca027584de1d123259776edb1a978e821ff05d24e1cdcef018ca0c13",
+  "summary": {
+    "accepted_seed_count": 4,
+    "all_seeds_accepted": true,
+    "fixed_answer_max": 1.0,
+    "fixed_answer_mean": 1.0,
+    "fixed_answer_min": 1.0,
+    "fresh_answer_max": 1.0,
+    "fresh_answer_mean": 1.0,
+    "fresh_answer_min": 1.0,
+    "fresh_counterfactual_mean": 1.0,
+    "seed_count": 4,
+    "seeds": [
+      1234,
+      1235,
+      1236,
+      1237
+    ],
+    "total_fixed_test_catastrophic_relations": 0,
+    "total_fresh_test_catastrophic_relations": 0,
+    "total_sphere_10k_failed_worlds": 9,
+    "worst_fixed_test_read_accuracy": 1.0,
+    "worst_fixed_test_slot_accuracy": 1.0,
+    "worst_fresh_test_read_accuracy": 1.0,
+    "worst_fresh_test_slot_accuracy": 1.0,
+    "worst_sphere_10k_min_margin": -1.0082778930664062
+  }
+}

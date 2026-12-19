@@ -1,0 +1,349 @@
+# 5 Original Strategic Summon Pet Archetypes (pure aptitude, ZERO growth rate, NO equipment, STRICTLY < geared human <= 82%)
+
+max_loadout_slots = 5
+max_battle_summons = 5
+max_ratio_vs_geared_human = 0.82
+min_archetypes = 30
+burn_stat_bonus_pct = 10.0
+burn_allow_jade_extension = false
+
+[rating_formula]
+aptitude_min = 58
+aptitude_max = 130
+aptitude_max_score = 100
+skill_count_scores = [0, 8, 16, 24, 32, 42, 52, 64, 76, 90]
+low_skill_score = 3
+high_skill_score = 10
+special_skill_score = 20
+threshold_wu = 0
+threshold_ding = 75
+threshold_bing = 120
+threshold_yi = 165
+threshold_jia = 235
+
+[stat_constants]
+hp_per_aptitude = 26.0
+mp_per_aptitude = 10.0
+patk_per_aptitude = 6.5
+pdef_per_aptitude = 5.0
+matk_per_aptitude = 6.5
+mdef_per_aptitude = 5.0
+spd_per_aptitude = 4.2
+
+# 1. 云灵团 — 配速卡速灵兽（先手喂解封/血/蓝药）
+[[archetypes]]
+id = "pet_yunling"
+name = "云灵团"
+role = "speed_support"
+asset_id = "pet_paopao"
+skeleton_family = "paopao"
+source_maps = ["M01", "M02"]
+source_activities = ["dao_sparring", "nine_heavens_tower"]
+traits = ["swift_feed", "blessed_revive_low", "stealth_opening"]
+innate_special_skill = "sp_gale_purify"
+innate_general_pool = ["p_swift_feed", "p_stealth", "p_revive_lotus", "p_swift"]
+lore = "天京与青丘常见萌系风团灵兽，经典开场隐身配速解封药宠"
+[archetypes.aptitude_ranges]
+wu = { min = 58, max = 68 }
+ding = { min = 70, max = 82 }
+bing = { min = 86, max = 98 }
+yi = { min = 102, max = 114 }
+jia = { min = 118, max = 130 }
+[archetypes.role_multipliers]
+hp = 1.05
+mp = 0.85
+patk = 0.55
+pdef = 0.90
+matk = 0.55
+mdef = 0.95
+spd = 1.24
+
+[[archetypes.active_skills]]
+id = "pet_yunling_swift_cleanse"
+name = "灵风净涤"
+kind = "cleanse"
+target = "ally_single"
+max_targets = 1
+mp_cost = 65
+cooldown_turns = 2
+power_pct = 0.0
+hits = 1
+speed_factor = 1.22
+ignore_def_pct = 0.0
+status_effect = "cleanse_all"
+status_turns = 0
+semantic_tags = ["speed_support", "cleanse_seal", "combo_enabler", "preserves_stealth"]
+vfx_asset_id = "vfx_heal_aura"
+description = "极速解除己方单体所有封印与异常减益（不消耗药品次数，保持自身隐身）"
+
+[[archetypes.active_skills]]
+id = "pet_yunling_gale_boost"
+name = "乘风灵羽"
+kind = "buff"
+target = "ally_single"
+max_targets = 1
+mp_cost = 55
+cooldown_turns = 3
+power_pct = 12.0
+hits = 1
+speed_factor = 1.25
+ignore_def_pct = 0.0
+status_effect = "ally_spd_up"
+status_turns = 2
+semantic_tags = ["speed_support", "speed_control", "preserves_stealth"]
+vfx_asset_id = "vfx_buff_atk_def"
+description = "极速为己方单体附加 2 回合 12% 速度提升，助核心抢占先手"
+
+# 2. 玄甲灵龟 — 龟速血耐灵兽（末速拉人喂大血防守尸）
+[[archetypes]]
+id = "pet_xuanjia_turtle"
+name = "玄甲灵龟"
+role = "turtle_tank"
+asset_id = "pet_dahaigui"
+skeleton_family = "turtle"
+source_maps = ["M05"]
+source_activities = ["nine_heavens_tower"]
+traits = ["iron_shell", "blessed_revive_med", "anti_crit"]
+innate_special_skill = "sp_bastion_oath"
+innate_general_pool = ["p_iron_guard", "p_fortitude", "p_revive_lotus", "p_vitality"]
+lore = "沧澜翡翠玄甲老龟，超低速血耐末速拉人护主防守尸"
+[archetypes.aptitude_ranges]
+wu = { min = 58, max = 68 }
+ding = { min = 70, max = 82 }
+bing = { min = 86, max = 98 }
+yi = { min = 102, max = 114 }
+jia = { min = 118, max = 130 }
+[archetypes.role_multipliers]
+hp = 1.18
+mp = 0.70
+patk = 0.45
+pdef = 1.15
+matk = 0.40
+mdef = 1.12
+spd = 0.30
+
+[[archetypes.active_skills]]
+id = "pet_turtle_bastion_shell"
+name = "玄甲护主"
+kind = "heal"
+target = "ally_single"
+max_targets = 1
+mp_cost = 70
+cooldown_turns = 2
+power_pct = 65.0
+hits = 1
+speed_factor = 0.85
+ignore_def_pct = 0.0
+status_effect = "shield"
+status_turns = 2
+semantic_tags = ["turtle_tank", "ally_shield", "anti_burst"]
+vfx_asset_id = "vfx_buff_shield"
+description = "末速为己方单体回血并施加 2 回合玄甲吸收护盾，防止被守尸"
+
+[[archetypes.active_skills]]
+id = "pet_turtle_fortify_taunt"
+name = "不动如山"
+kind = "buff"
+target = "self_only"
+max_targets = 1
+mp_cost = 50
+cooldown_turns = 2
+power_pct = 25.0
+hits = 1
+speed_factor = 1.40
+ignore_def_pct = 0.0
+status_effect = "pet_taunt_guard"
+status_turns = 1
+semantic_tags = ["turtle_tank", "taunt", "dmg_reduce"]
+vfx_asset_id = "vfx_buff_shield"
+description = "先手进入玄甲嘲讽守御，减免 25% 伤害并吸引敌方单体物理集火"
+
+# 3. 九尾仙狐 — 高速法攻守尸灵兽
+[[archetypes]]
+id = "pet_jiuwei_fox"
+name = "九尾仙狐"
+role = "magic_finisher"
+asset_id = "pet_linghu"
+skeleton_family = "linghu"
+source_maps = ["M02"]
+source_activities = ["star_mansions"]
+traits = ["magic_burst", "magic_crit", "perception"]
+innate_special_skill = "sp_ninefold_flare"
+innate_general_pool = ["p_magic_amp", "p_magic_crit", "p_perception", "p_aoe_flame"]
+lore = "青丘灵林九尾妖狐，高速洞虚反隐群法守尸主力"
+[archetypes.aptitude_ranges]
+wu = { min = 58, max = 68 }
+ding = { min = 70, max = 82 }
+bing = { min = 86, max = 98 }
+yi = { min = 102, max = 114 }
+jia = { min = 118, max = 130 }
+[archetypes.role_multipliers]
+hp = 0.82
+mp = 1.15
+patk = 0.45
+pdef = 0.72
+matk = 1.18
+mdef = 0.92
+spd = 0.88
+
+[[archetypes.active_skills]]
+id = "pet_fox_triple_flame"
+name = "狐火三叠"
+kind = "magic_attack"
+target = "enemy_multi"
+max_targets = 3
+mp_cost = 85
+cooldown_turns = 0
+power_pct = 74.0
+hits = 1
+speed_factor = 1.00
+ignore_def_pct = 0.0
+status_turns = 0
+semantic_tags = ["magic_aoe", "corpse_camp", "perception_hit"]
+vfx_asset_id = "vfx_fire_lotus"
+description = "群体法术攻击敌方 3 目标，稳定压血线并触发感知反隐守尸"
+
+[[archetypes.active_skills]]
+id = "pet_fox_soul_sear"
+name = "九幽业炎"
+kind = "magic_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 90
+cooldown_turns = 2
+power_pct = 128.0
+hits = 1
+speed_factor = 1.02
+ignore_def_pct = 12.0
+status_effect = "burn"
+status_turns = 2
+semantic_tags = ["magic_single", "burn_dot", "finisher", "perception_hit"]
+vfx_asset_id = "vfx_fire_lotus"
+description = "单体穿透法攻并附加 2 回合灼烧，可直击隐身单位补刀收割"
+
+# 4. 苍渊幼螭 — 单点爆发攻宠（清宠 + 补齐斩杀线）
+[[archetypes]]
+id = "pet_cangyuan_chi"
+name = "苍渊幼螭"
+role = "physical_burst"
+asset_id = "pet_xiaoshenlong"
+skeleton_family = "dragon_baby"
+source_maps = ["M05"]
+source_activities = ["star_mansions"]
+traits = ["double_strike", "phys_crit", "vampiric"]
+innate_special_skill = "sp_dragon_rend"
+innate_general_pool = ["p_phys_crit", "p_phys_combo", "p_lifesteal", "p_ambush"]
+lore = "沧澜龙脉孕育的幼螭灵龙，高破甲单点物理爆发清宠尖兵"
+[archetypes.aptitude_ranges]
+wu = { min = 58, max = 68 }
+ding = { min = 70, max = 82 }
+bing = { min = 86, max = 98 }
+yi = { min = 102, max = 114 }
+jia = { min = 118, max = 130 }
+[archetypes.role_multipliers]
+hp = 0.86
+mp = 0.65
+patk = 1.20
+pdef = 0.78
+matk = 0.40
+mdef = 0.72
+spd = 0.96
+
+[[archetypes.active_skills]]
+id = "pet_chi_rend_fang"
+name = "裂甲猛袭"
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 75
+cooldown_turns = 2
+power_pct = 132.0
+hits = 1
+speed_factor = 1.04
+ignore_def_pct = 20.0
+status_effect = "pdef_down"
+status_turns = 2
+semantic_tags = ["phys_single", "armor_shred", "pet_hunter"]
+vfx_asset_id = "vfx_triple_slash"
+description = "无视 20% 物防的单体猛袭并降低目标 15% 物防（2 回合），清宠集火核心技"
+
+[[archetypes.active_skills]]
+id = "pet_chi_dragon_frenzy"
+name = "苍渊二连"
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 95
+cooldown_turns = 3
+power_pct = 156.0
+hits = 2
+speed_factor = 1.00
+ignore_def_pct = 5.0
+status_turns = 0
+semantic_tags = ["phys_single", "multi_hit", "finisher"]
+vfx_asset_id = "vfx_triple_slash"
+description = "确定性物理 2 连突袭并触发嗜血吸血，高效斩杀残血核心与灵兽"
+
+# 5. 墨玉玄傀 — 护盾保护肉盾灵兽（吸收点杀伤害 + 反震）
+[[archetypes]]
+id = "pet_moyu_golem"
+name = "墨玉玄傀"
+role = "shield_guard"
+asset_id = "mob_rune_golem"
+skeleton_family = "golem"
+source_maps = ["M04"]
+source_activities = ["nine_heavens_tower", "five_peaks_purge"]
+traits = ["guardian_shield", "thorns_counter", "seal_resist"]
+innate_special_skill = "sp_jade_aegis"
+innate_general_pool = ["p_opening_barrier", "p_thorns", "p_clear_mind", "p_iron_guard"]
+lore = "墨竹机关坊精铸玄傀，团队护盾吸收伤害并强力反震近战"
+[archetypes.aptitude_ranges]
+wu = { min = 58, max = 68 }
+ding = { min = 70, max = 82 }
+bing = { min = 86, max = 98 }
+yi = { min = 102, max = 114 }
+jia = { min = 118, max = 130 }
+[archetypes.role_multipliers]
+hp = 1.15
+mp = 0.70
+patk = 0.65
+pdef = 1.12
+matk = 0.40
+mdef = 1.05
+spd = 0.72
+
+[[archetypes.active_skills]]
+id = "pet_golem_aegis_pulse"
+name = "岩盾共鸣"
+kind = "buff"
+target = "ally_multi"
+max_targets = 2
+mp_cost = 80
+cooldown_turns = 3
+power_pct = 14.0
+hits = 1
+speed_factor = 1.15
+ignore_def_pct = 0.0
+status_effect = "ally_pdef_and_shield"
+status_turns = 2
+semantic_tags = ["shield_guard", "team_shield", "pdef_up"]
+vfx_asset_id = "vfx_buff_shield"
+description = "为己方 2 名低血量队友提升 14% 物防并赋予 2 回合岩玉吸收护盾"
+
+[[archetypes.active_skills]]
+id = "pet_golem_quake_counter"
+name = "玄傀震击"
+kind = "physical_attack"
+target = "enemy_single"
+max_targets = 1
+mp_cost = 65
+cooldown_turns = 2
+power_pct = 112.0
+hits = 1
+speed_factor = 0.96
+ignore_def_pct = 0.0
+status_effect = "enemy_dmg_down"
+status_turns = 2
+semantic_tags = ["shield_guard", "debuff_atk", "anti_burst"]
+vfx_asset_id = "vfx_triple_slash"
+description = "沉重震击敌方主力并降低其 12% 输出（2 回合），有效抑制敌方爆发"

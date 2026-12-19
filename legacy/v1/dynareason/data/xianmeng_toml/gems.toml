@@ -1,0 +1,98 @@
+# 6 Attribute Gems (1..=6 safe, 7..=10 potential activation -> destroyed after guild war)
+# + S-grade ultra-rare Taixu Spirit Anchor Jade (infinite renewal)
+
+max_safe_level = 6
+max_potential_level = 10
+synth_ratio = 2
+tradable_min_level = 5
+
+[[potential_bonus_pct_by_level]]
+gem_level = 7
+extra_main_stat_pct = 12.0
+
+[[potential_bonus_pct_by_level]]
+gem_level = 8
+extra_main_stat_pct = 22.0
+
+[[potential_bonus_pct_by_level]]
+gem_level = 9
+extra_main_stat_pct = 35.0
+
+[[potential_bonus_pct_by_level]]
+gem_level = 10
+extra_main_stat_pct = 50.0
+
+[spirit_anchor_jade]
+id = "taixu_spirit_anchor_jade"
+name = "太虚定灵玉"
+grade = "Jia"
+asset_id = "item_taixu_spirit_anchor_jade"
+source_maps = ["M10"]
+source_activities = ["hexagram_trials"]
+description = "甲品极稀有至宝（可交易）：对已激活潜能的装备使用后，将其世界帮战结算销毁顺延至下一次世界帮战结束，只要持续持有即可无限次续期。"
+
+[[gems]]
+kind = "chiyang"
+id = "gem_chiyang"
+name = "赤阳石"
+stat = "patk"
+value_per_level = 28
+allowed_slots = ["weapon", "helmet"]
+source_maps = ["M06"]
+source_activities = ["spirit_convoy", "star_mansions", "nine_heavens_tower"]
+asset_id = "gem_chiyang"
+
+[[gems]]
+kind = "xuanling"
+id = "gem_xuanling"
+name = "玄灵珠"
+stat = "matk"
+value_per_level = 28
+allowed_slots = ["weapon", "necklace"]
+source_maps = ["M07"]
+source_activities = ["spirit_convoy", "star_mansions", "nine_heavens_tower"]
+asset_id = "gem_xuanling"
+
+[[gems]]
+kind = "xuantie"
+id = "gem_xuantie"
+name = "玄铁晶"
+stat = "pdef"
+value_per_level = 22
+allowed_slots = ["helmet", "armor"]
+source_maps = ["M04"]
+source_activities = ["nine_heavens_tower", "five_peaks_purge"]
+asset_id = "gem_xuantie"
+
+[[gems]]
+kind = "biyu"
+id = "gem_biyu"
+name = "碧玉髓"
+stat = "mdef"
+value_per_level = 22
+allowed_slots = ["necklace", "armor", "boots"]
+source_maps = ["M05"]
+source_activities = ["nine_heavens_tower", "five_peaks_purge"]
+asset_id = "gem_biyu"
+
+[[gems]]
+kind = "liufeng"
+id = "gem_liufeng"
+name = "流风石"
+stat = "spd"
+value_per_level = 15
+allowed_slots = ["belt", "boots"]
+source_maps = ["M08"]
+source_activities = ["spirit_convoy", "star_mansions", "taixu_labyrinth"]
+asset_id = "gem_liufeng"
+
+[[gems]]
+kind = "changsheng"
+id = "gem_changsheng"
+name = "长生琥珀"
+stat = "hp"
+value_per_level = 85
+allowed_slots = ["belt", "armor", "helmet"]
+source_maps = ["M03"]
+source_activities = ["nine_heavens_tower", "taixu_labyrinth"]
+asset_id = "gem_changsheng"

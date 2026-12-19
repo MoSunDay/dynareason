@@ -1,0 +1,141 @@
+# Dynamic-Rule NetOps Incident Defense Knowledge Base (Non-Game 3rd Domain Maiden Flight)
+# Zero symbol overlap with 《仙盟斩道》 and Dynamic-Rule Snake-Arena.
+# Compiled via Path-A SOP into Tier-1 dynamic weights (.dkw / .dkwp), optimizer_steps == 0.
+
+[meta]
+domain = "netops_defense"
+kb_version = "netops-defense-v1.0"
+description = "Cloud-native L4/L7 incident defense policy routing with hot-swappable signatures, cost budgets, and zero-day mitigations"
+
+[global_rules]
+dmg_scale = 1.0
+def_coeff = 0.45
+crit_mult = 1.45
+burn_bonus = 0.0
+shield_cap_ratio = 0.80
+anti_revive_penalty = 0.0
+stamina_cap = 10.0
+stamina_decay = [1.0, 1.0, 0.50, 0.25]
+anti_revive_tag = "session_quarantine"
+thorns_tag = "tarpit_backpressure"
+
+[[maneuver_cards]]
+id = "rate_throttle"
+archetype = "single_strike"
+tag = "rate_limit_tag"
+power_pct = 1.70
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 25.0
+cooldown = 0
+def_ignore = 0.15
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "deep_packet_drop"
+archetype = "single_strike"
+tag = "dpi_scrub_tag"
+power_pct = 0.85
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 40.0
+cooldown = 0
+def_ignore = 0.05
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "ebpf_xdp_filter"
+archetype = "single_strike"
+tag = "ebpf_xdp_tag"
+power_pct = 1.15
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 30.0
+cooldown = 0
+def_ignore = 0.10
+shield_pierce = 0.0
+speed_mod = 0.15
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "waf_sig_block"
+archetype = "single_strike"
+tag = "waf_sig_tag"
+power_pct = 1.15
+heal_pct = 0.0
+shield_pct = 0.0
+target_count = 1
+mp_cost = 30.0
+cooldown = 0
+def_ignore = 0.10
+shield_pierce = 0.0
+speed_mod = 0.15
+target_side = "enemy"
+
+[[maneuver_cards]]
+id = "canary_drain"
+archetype = "heal_single"
+tag = "canary_recover_tag"
+power_pct = 0.0
+heal_pct = 0.40
+shield_pct = 0.0
+target_count = 1
+mp_cost = 20.0
+cooldown = 0
+def_ignore = 0.0
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "ally"
+is_med = true
+
+[[maneuver_cards]]
+id = "circuit_shield"
+archetype = "shield_ally"
+tag = "breaker_guard_tag"
+power_pct = 0.0
+heal_pct = 0.0
+shield_pct = 0.35
+target_count = 1
+mp_cost = 25.0
+cooldown = 1
+def_ignore = 0.0
+shield_pierce = 0.0
+speed_mod = 0.0
+target_side = "ally"
+
+[[rule_edges]]
+subject = "ebpf_xdp_tag"
+predicate = "counters"
+object = "syn_stealth_flood"
+amp = 1.0
+
+[[rule_edges]]
+subject = "mutated_botnet"
+predicate = "immune_to"
+object = "rate_limit_tag"
+amp = 1.0
+
+[[rule_edges]]
+subject = "breaker_guard_tag"
+predicate = "counters"
+object = "slowloris_drain"
+amp = 0.75
+
+[[rule_edges]]
+subject = "session_quarantine"
+predicate = "anti_revive"
+object = "session_quarantine"
+amp = 1.0
+
+[[rule_edges]]
+subject = "tarpit_backpressure"
+predicate = "thorns"
+object = "tarpit_backpressure"
+amp = 0.35

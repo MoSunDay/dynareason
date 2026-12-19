@@ -1,0 +1,109 @@
+# 4 Original Medicine Categories (HealHp / RestoreMp / CleanseSeal / CleanseDebuff)
+# Strict limits: max 10 uses per battle; after 2 uses in same turn -> -25% / -50% / -75% / -100%
+
+max_per_battle = 10
+same_turn_free_uses = 2
+same_turn_reduction_pct = [0, 0, 25, 50, 75, 100]
+
+# ==================== 回血丹药 ====================
+[[medicines]]
+id = "med_heal_c"
+name = "青元活血散"
+category = "heal_hp"
+grade = "Ding"
+base_value = 900
+can_revive = false
+source_maps = ["M02", "M03"]
+source_activities = ["nine_heavens_tower", "dao_sparring"]
+asset_id = "item_med_heal"
+
+[[medicines]]
+id = "med_heal_a"
+name = "赤芝续脉膏"
+category = "heal_hp"
+grade = "Yi"
+base_value = 1800
+can_revive = false
+source_maps = ["M03"]
+source_activities = ["spirit_convoy", "star_mansions"]
+asset_id = "item_med_heal"
+
+[[medicines]]
+id = "med_revive_s"
+name = "太初复生丹"
+category = "heal_hp"
+grade = "Jia"
+base_value = 1400
+can_revive = true
+source_maps = ["M03", "M10"]
+source_activities = ["hexagram_trials", "spirit_convoy"]
+asset_id = "item_med_heal"
+
+# ==================== 回蓝丹药 (MP) ====================
+[[medicines]]
+id = "med_mp_c"
+name = "凝气灵香"
+category = "restore_mp"
+grade = "Ding"
+base_value = 450
+can_revive = false
+source_maps = ["M02", "M03"]
+source_activities = ["nine_heavens_tower", "dao_sparring"]
+asset_id = "item_med_mp"
+
+[[medicines]]
+id = "med_mp_a"
+name = "碧落回灵露"
+category = "restore_mp"
+grade = "Yi"
+base_value = 950
+can_revive = false
+source_maps = ["M03", "M05"]
+source_activities = ["spirit_convoy", "taixu_labyrinth"]
+asset_id = "item_med_mp"
+
+# ==================== 解封印丹药 ====================
+[[medicines]]
+id = "med_cleanse_seal_c"
+name = "破障清灵丸"
+category = "cleanse_seal"
+grade = "Ding"
+base_value = 100
+can_revive = false
+source_maps = ["M02", "M03"]
+source_activities = ["nine_heavens_tower", "taixu_labyrinth"]
+asset_id = "item_med_cleanse_seal"
+
+[[medicines]]
+id = "med_cleanse_seal_a"
+name = "天醒解厄丹"
+category = "cleanse_seal"
+grade = "Yi"
+base_value = 350
+can_revive = false
+source_maps = ["M03", "M08"]
+source_activities = ["spirit_convoy", "star_mansions"]
+asset_id = "item_med_cleanse_seal"
+
+# ==================== 去异常状态丹药 ====================
+[[medicines]]
+id = "med_cleanse_debuff_c"
+name = "净络玉露丸"
+category = "cleanse_debuff"
+grade = "Ding"
+base_value = 100
+can_revive = false
+source_maps = ["M03", "M04"]
+source_activities = ["nine_heavens_tower", "dao_sparring"]
+asset_id = "item_med_cleanse_debuff"
+
+[[medicines]]
+id = "med_cleanse_debuff_a"
+name = "澄源涤秽散"
+category = "cleanse_debuff"
+grade = "Yi"
+base_value = 350
+can_revive = false
+source_maps = ["M03", "M09"]
+source_activities = ["spirit_convoy", "five_peaks_purge"]
+asset_id = "item_med_cleanse_debuff"

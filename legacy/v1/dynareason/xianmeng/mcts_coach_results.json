@@ -1,0 +1,821 @@
+{
+  "generated_at": "2026-12-12T08:49:16Z",
+  "python_suites": {
+    "core_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+    "frozen_sha_unchanged": true,
+    "optimizer_steps": 0,
+    "v30_compile_ms": 146.42,
+    "v30": {
+      "total": 48,
+      "hits": 48,
+      "top1_pct": 100.0,
+      "kb_cite_pct": 77.08,
+      "latency": {
+        "count": 48,
+        "p50_ms": 36.477,
+        "p95_ms": 37.4141,
+        "p99_ms": 37.7355,
+        "min_ms": 25.123,
+        "max_ms": 37.821,
+        "mean_ms": 33.3045
+      },
+      "by_dimension": {
+        "duansheng_anti_revive": {
+          "hits": 6,
+          "total": 6
+        },
+        "zhenxie_ghost_banish": {
+          "hits": 6,
+          "total": 6
+        },
+        "dongxu_anti_stealth": {
+          "hits": 6,
+          "total": 6
+        },
+        "qianxi_anti_thorns": {
+          "hits": 6,
+          "total": 6
+        },
+        "yufeng_zero_med_cleanse": {
+          "hits": 6,
+          "total": 6
+        },
+        "xuanjia_oath_guard": {
+          "hits": 6,
+          "total": 6
+        },
+        "jiuwei_corpse_camp": {
+          "hits": 6,
+          "total": 6
+        },
+        "soul_burn_priority": {
+          "hits": 6,
+          "total": 6
+        }
+      }
+    },
+    "cf_patches": {
+      "total": 24,
+      "hits": 23,
+      "top1_pct": 95.83,
+      "kb_cite_pct": 100.0,
+      "latency": {
+        "count": 24,
+        "p50_ms": 35.9565,
+        "p95_ms": 37.8849,
+        "p99_ms": 38.0143,
+        "min_ms": 25.042,
+        "max_ms": 38.029,
+        "mean_ms": 33.4671
+      },
+      "patch_compile_latency": {
+        "count": 24,
+        "p50_ms": 1.385,
+        "p95_ms": 1.6853,
+        "p99_ms": 1.7534,
+        "min_ms": 0.437,
+        "max_ms": 1.764,
+        "mean_ms": 1.0853
+      },
+      "by_category": {
+        "skill_mult_shift": {
+          "hits": 6,
+          "total": 6
+        },
+        "relation_counter_rewrite": {
+          "hits": 6,
+          "total": 6
+        },
+        "special_trigger_defense_rewrite": {
+          "hits": 6,
+          "total": 6
+        },
+        "global_rule_shift": {
+          "hits": 5,
+          "total": 6
+        }
+      }
+    }
+  },
+  "e2e_toml_loop": {
+    "patch_toml_path": "dynareason/data/xianmeng_patches/liufeng_speed_nerf.toml",
+    "patch_id": "liufeng_speed_nerf",
+    "patch_name": "速度项温和收敛（流风石 15->12 + 靴子主速 -10%）",
+    "optimizer_steps": 0,
+    "frozen_sha_unchanged": true,
+    "core_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+    "full_v30_toml_compile_ms": 74.19,
+    "delta_patch_compile_ms": 1.404,
+    "e2e_recompile_ms": 76.312,
+    "e2e_total_wall_ms": 283.377,
+    "coach_report": {
+      "total_turns": 4,
+      "blunder_count": 3,
+      "kb_cite_coverage_pct": 100.0,
+      "mean_turn_ms": 33.76,
+      "turns": [
+        {
+          "turn": 3,
+          "turn_label": "v3.0 镇邪克幽冥魂",
+          "sims": 48,
+          "elapsed_ms": 36.943,
+          "best_q": 0.3538,
+          "played_q": 0.2138,
+          "delta_q": -0.14,
+          "is_blunder": true,
+          "kb_cites": [
+            "<kb_cite rule=\"counters(anti_ghost->undying_ghost, w=1.00)\"/>",
+            "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+          ],
+          "rule_cn": "镇邪克幽冥魂击飞",
+          "recommended_plan": [
+            {
+              "slot": 5,
+              "card_id": "sp_karma_duality",
+              "target_slot": 5,
+              "target_is_ally": false
+            }
+          ],
+          "top_plans": [
+            {
+              "visits": 46,
+              "q_value": 0.3538,
+              "prior_prob": 0.8245,
+              "actions": [
+                {
+                  "slot": 5,
+                  "card_id": "sp_karma_duality",
+                  "target_slot": 5,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite rule=\"counters(anti_ghost->undying_ghost, w=1.00)\"/>",
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 1,
+              "q_value": -0.1984,
+              "prior_prob": 0.0543,
+              "actions": [
+                {
+                  "slot": 5,
+                  "card_id": "sp_karma_duality",
+                  "target_slot": 7,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 1,
+              "q_value": -0.2384,
+              "prior_prob": 0.0569,
+              "actions": [
+                {
+                  "slot": 5,
+                  "card_id": "core:basic_attack",
+                  "target_slot": 5,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite rule=\"counters(anti_ghost->undying_ghost, w=1.00)\"/>",
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            }
+          ],
+          "advice_cn": "<kb_cite rule=\"counters(anti_ghost->undying_ghost, w=1.00)\"/> <kb_cite patch=\"liufeng_speed_nerf\"/> 【关键失误 ΔQ=-0.140】因当前规则/补丁（`liufeng_speed_nerf`）下「镇邪克幽冥魂击飞」生效，实局出招 `slot5:sp_karma_duality->E6` 损失胜率；建议改选 `slot5:sp_karma_duality->E5`（48-sim MCTS Q=0.354）。"
+        },
+        {
+          "turn": 4,
+          "turn_label": "v3.0 御风净灵无药抗解封",
+          "sims": 48,
+          "elapsed_ms": 25.929,
+          "best_q": 0.4893,
+          "played_q": 0.167,
+          "delta_q": -0.3223,
+          "is_blunder": true,
+          "kb_cites": [
+            "<kb_cite rule=\"cleanse(ignores_med_decay, spd=+0.25)\"/>",
+            "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+          ],
+          "rule_cn": "无药抗高速预解封",
+          "recommended_plan": [
+            {
+              "slot": 5,
+              "card_id": "sp_gale_purify",
+              "target_slot": 1,
+              "target_is_ally": true
+            }
+          ],
+          "top_plans": [
+            {
+              "visits": 45,
+              "q_value": 0.4893,
+              "prior_prob": 0.8073,
+              "actions": [
+                {
+                  "slot": 5,
+                  "card_id": "sp_gale_purify",
+                  "target_slot": 1,
+                  "target_is_ally": true
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite rule=\"cleanse(ignores_med_decay, spd=+0.25)\"/>",
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 3,
+              "q_value": 0.167,
+              "prior_prob": 0.19,
+              "actions": [
+                {
+                  "slot": 5,
+                  "card_id": "med_cleanse_seal_a",
+                  "target_slot": 1,
+                  "target_is_ally": true
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite rule=\"cleanse(ignores_med_decay, spd=+0.00)\"/>",
+                "<kb_cite rule=\"medicine_ladder([1.00,1.00,0.50,0.25])\"/>",
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 0,
+              "q_value": 0.0,
+              "prior_prob": 0.0012,
+              "actions": [
+                {
+                  "slot": 5,
+                  "card_id": "sp_gale_purify",
+                  "target_slot": 2,
+                  "target_is_ally": true
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite rule=\"cleanse(ignores_med_decay, spd=+0.25)\"/>",
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            }
+          ],
+          "advice_cn": "<kb_cite rule=\"cleanse(ignores_med_decay, spd=+0.25)\"/> <kb_cite patch=\"liufeng_speed_nerf\"/> 【关键失误 ΔQ=-0.322】因当前规则/补丁（`liufeng_speed_nerf`）下「无药抗高速预解封」生效，实局出招 `slot5:med_cleanse_seal_a->A1` 损失胜率；建议改选 `slot5:sp_gale_purify->A1`（48-sim MCTS Q=0.489）。"
+        },
+        {
+          "turn": 2,
+          "turn_label": "v3.0 燃魂+10%主力宠集火",
+          "sims": 48,
+          "elapsed_ms": 36.401,
+          "best_q": 0.6065,
+          "played_q": 0.6065,
+          "delta_q": 0.0,
+          "is_blunder": false,
+          "kb_cites": [
+            "<kb_cite rule=\"soul_burn(+10%)\"/>",
+            "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+          ],
+          "rule_cn": "燃魂主力宠属性加成",
+          "recommended_plan": [
+            {
+              "slot": 1,
+              "card_id": "tianjian_pierce_star",
+              "target_slot": 5,
+              "target_is_ally": false
+            }
+          ],
+          "top_plans": [
+            {
+              "visits": 48,
+              "q_value": 0.6065,
+              "prior_prob": 0.9995,
+              "actions": [
+                {
+                  "slot": 1,
+                  "card_id": "tianjian_pierce_star",
+                  "target_slot": 5,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite rule=\"soul_burn(+10%)\"/>",
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 0,
+              "q_value": 0.0,
+              "prior_prob": 0.0002,
+              "actions": [
+                {
+                  "slot": 1,
+                  "card_id": "tianjian_pierce_star",
+                  "target_slot": 3,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 0,
+              "q_value": 0.0,
+              "prior_prob": 0.0001,
+              "actions": [
+                {
+                  "slot": 1,
+                  "card_id": "tianjian_pierce_star",
+                  "target_slot": 6,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            }
+          ],
+          "advice_cn": "<kb_cite rule=\"soul_burn(+10%)\"/> <kb_cite patch=\"liufeng_speed_nerf\"/> 【精准决策 ΔQ=+0.000】在当前规则/补丁（`liufeng_speed_nerf`）下准确触发「燃魂主力宠属性加成」，出招 `slot1:tianjian_pierce_star->E5` 命中 48-sim MCTS 最优解（Q=0.607）。"
+        },
+        {
+          "turn": 3,
+          "turn_label": "热补丁倍率翻转(CF-SM-01)",
+          "sims": 48,
+          "elapsed_ms": 35.767,
+          "best_q": 0.5571,
+          "played_q": 0.0,
+          "delta_q": -0.5571,
+          "is_blunder": true,
+          "kb_cites": [
+            "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+          ],
+          "rule_cn": "当前版本动态规则权重",
+          "recommended_plan": [
+            {
+              "slot": 1,
+              "card_id": "tianjian_pierce_star",
+              "target_slot": 2,
+              "target_is_ally": false
+            }
+          ],
+          "top_plans": [
+            {
+              "visits": 48,
+              "q_value": 0.5571,
+              "prior_prob": 0.9997,
+              "actions": [
+                {
+                  "slot": 1,
+                  "card_id": "tianjian_pierce_star",
+                  "target_slot": 2,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 0,
+              "q_value": 0.0,
+              "prior_prob": 0.0002,
+              "actions": [
+                {
+                  "slot": 1,
+                  "card_id": "tianjian_triple_slash",
+                  "target_slot": 2,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            },
+            {
+              "visits": 0,
+              "q_value": 0.0,
+              "prior_prob": 0.0001,
+              "actions": [
+                {
+                  "slot": 1,
+                  "card_id": "core:basic_attack",
+                  "target_slot": 2,
+                  "target_is_ally": false
+                }
+              ],
+              "kb_cites": [
+                "<kb_cite patch=\"liufeng_speed_nerf\"/>"
+              ]
+            }
+          ],
+          "advice_cn": "<kb_cite patch=\"liufeng_speed_nerf\"/> 【关键失误 ΔQ=-0.557】因当前规则/补丁（`liufeng_speed_nerf`）下「当前版本动态规则权重」生效，实局出招 `slot1:tianjian_triple_slash->E2` 损失胜率；建议改选 `slot1:tianjian_pierce_star->E2`（48-sim MCTS Q=0.557）。"
+        }
+      ],
+      "markdown": "### 端到端 TOML 热补丁（liufeng_speed_nerf）强模型平衡复盘报告（4 回合 · 48-sim Neural-Guided SM-MCTS · 均耗时 33.76 ms）\n- 失误回合数：`3 / 4` | `<kb_cite>` 规则引证覆盖率：**`100.0%`**\n\n| 回合 | 场景 | 实局 Q | 最优 Q | ΔQ | 判定 | `<kb_cite>` 中文复盘建议 |\n|---:|---|---:|---:|---:|---|---|\n| T3 | v3.0 镇邪克幽冥魂 | 0.214 | 0.354 | `-0.140` | **BLUNDER** | <kb_cite rule=\"counters(anti_ghost->undying_ghost, w=1.00)\"/> <kb_cite patch=\"liufeng_speed_nerf\"/> 【关键失误 ΔQ=-0.140】因当前规则/补丁（`liufeng_speed_nerf`）下「镇邪克幽冥魂击飞」生效，实局出招 `slot5:sp_karma_duality->E6` 损失胜率；建议改选 `slot5:sp_karma_duality->E5`（48-sim MCTS Q=0.354）。 |\n| T4 | v3.0 御风净灵无药抗解封 | 0.167 | 0.489 | `-0.322` | **BLUNDER** | <kb_cite rule=\"cleanse(ignores_med_decay, spd=+0.25)\"/> <kb_cite patch=\"liufeng_speed_nerf\"/> 【关键失误 ΔQ=-0.322】因当前规则/补丁（`liufeng_speed_nerf`）下「无药抗高速预解封」生效，实局出招 `slot5:med_cleanse_seal_a->A1` 损失胜率；建议改选 `slot5:sp_gale_purify->A1`（48-sim MCTS Q=0.489）。 |\n| T2 | v3.0 燃魂+10%主力宠集火 | 0.607 | 0.607 | `+0.000` | **OPTIMAL** | <kb_cite rule=\"soul_burn(+10%)\"/> <kb_cite patch=\"liufeng_speed_nerf\"/> 【精准决策 ΔQ=+0.000】在当前规则/补丁（`liufeng_speed_nerf`）下准确触发「燃魂主力宠属性加成」，出招 `slot1:tianjian_pierce_star->E5` 命中 48-sim MCTS 最优解（Q=0.607）。 |\n| T3 | 热补丁倍率翻转(CF-SM-01) | 0.000 | 0.557 | `-0.557` | **BLUNDER** | <kb_cite patch=\"liufeng_speed_nerf\"/> 【关键失误 ΔQ=-0.557】因当前规则/补丁（`liufeng_speed_nerf`）下「当前版本动态规则权重」生效，实局出招 `slot1:tianjian_triple_slash->E2` 损失胜率；建议改选 `slot1:tianjian_pierce_star->E2`（48-sim MCTS Q=0.557）。 |\n"
+    }
+  },
+  "rust_bundle": {
+    "rust_60_puzzles_mcts48": {
+      "policy": "DynaReason-MCTS48",
+      "total_puzzles": 60,
+      "top1_hits": 57,
+      "top1_hit_rate_pct": 95.0,
+      "criterion_hit_rate_pct": 90.0,
+      "mean_q_loss": 0.1072,
+      "max_q_loss": 0.4203,
+      "avg_latency_ms": 79.4,
+      "p95_latency_ms": 87.31,
+      "categories": [
+        {
+          "category": "pre_cleanse_and_burst",
+          "label": "配速预解封+同回合爆发",
+          "count": 8,
+          "top1_hits": 8,
+          "top1_hit_rate_pct": 100.0,
+          "criterion_hit_rate_pct": 100.0,
+          "mean_q_loss": 0.1521
+        },
+        {
+          "category": "turtle_revive_anti_camp",
+          "label": "龟速拉人+稳血防守尸",
+          "count": 8,
+          "top1_hits": 8,
+          "top1_hit_rate_pct": 100.0,
+          "criterion_hit_rate_pct": 100.0,
+          "mean_q_loss": 0.0538
+        },
+        {
+          "category": "medicine_resistance_control",
+          "label": "同回合控药防药抗衰减",
+          "count": 7,
+          "top1_hits": 4,
+          "top1_hit_rate_pct": 57.14,
+          "criterion_hit_rate_pct": 14.29,
+          "mean_q_loss": 0.0827
+        },
+        {
+          "category": "rage_snipe_interrupt",
+          "label": "锁魂铃控怒断大法器",
+          "count": 8,
+          "top1_hits": 8,
+          "top1_hit_rate_pct": 100.0,
+          "criterion_hit_rate_pct": 100.0,
+          "mean_q_loss": 0.1055
+        },
+        {
+          "category": "focus_vs_control_vs_pet_clear",
+          "label": "点杀/控场/清宠抉择",
+          "count": 8,
+          "top1_hits": 8,
+          "top1_hit_rate_pct": 100.0,
+          "criterion_hit_rate_pct": 100.0,
+          "mean_q_loss": 0.2006
+        },
+        {
+          "category": "guardian_protect_carry",
+          "label": "肉盾保护/御兵保核",
+          "count": 7,
+          "top1_hits": 7,
+          "top1_hit_rate_pct": 100.0,
+          "criterion_hit_rate_pct": 100.0,
+          "mean_q_loss": 0.0524
+        },
+        {
+          "category": "stealth_perception_counter",
+          "label": "隐身宠与感知反隐博弈",
+          "count": 7,
+          "top1_hits": 7,
+          "top1_hit_rate_pct": 100.0,
+          "criterion_hit_rate_pct": 100.0,
+          "mean_q_loss": 0.1057
+        },
+        {
+          "category": "endgame_resummon_and_charge",
+          "label": "残局补宠与绝境大特技",
+          "count": 7,
+          "top1_hits": 7,
+          "top1_hit_rate_pct": 100.0,
+          "criterion_hit_rate_pct": 100.0,
+          "mean_q_loss": 0.0931
+        }
+      ]
+    },
+    "h2h_scaling_tracks": [
+      {
+        "track": "Base v2.2 vs Calibrated (20 CRN)",
+        "compile_ms": 0.0,
+        "tiers": {
+          "0": {
+            "battles": 20,
+            "model_a_wins": 3.0,
+            "model_a_winrate_pct": 15.0,
+            "elo_delta": -301.3,
+            "avg_turns": 6.5,
+            "avg_turn_us_a": 248602
+          },
+          "48": {
+            "battles": 20,
+            "model_a_wins": 5.0,
+            "model_a_winrate_pct": 25.0,
+            "elo_delta": -190.8,
+            "avg_turns": 7.7,
+            "avg_turn_us_a": 55466
+          },
+          "256": {
+            "battles": 20,
+            "model_a_wins": 13.0,
+            "model_a_winrate_pct": 65.0,
+            "elo_delta": 107.5,
+            "avg_turns": 8.6,
+            "avg_turn_us_a": 118927
+          }
+        }
+      },
+      {
+        "track": "Patch mdef_and_hp_buff vs Calibrated (20 CRN)",
+        "compile_ms": 0.939,
+        "tiers": {
+          "0": {
+            "battles": 20,
+            "model_a_wins": 0.0,
+            "model_a_winrate_pct": 0.0,
+            "elo_delta": -798.3,
+            "avg_turns": 6.55,
+            "avg_turn_us_a": 233901
+          },
+          "48": {
+            "battles": 20,
+            "model_a_wins": 7.0,
+            "model_a_winrate_pct": 35.0,
+            "elo_delta": -107.5,
+            "avg_turns": 7.2,
+            "avg_turn_us_a": 54283
+          },
+          "256": {
+            "battles": 20,
+            "model_a_wins": 11.0,
+            "model_a_winrate_pct": 55.0,
+            "elo_delta": 34.9,
+            "avg_turns": 8.35,
+            "avg_turn_us_a": 116940
+          }
+        }
+      },
+      {
+        "track": "Patch pot8_nerf_to_15pct vs Calibrated (20 CRN)",
+        "compile_ms": 1.12,
+        "tiers": {
+          "0": {
+            "battles": 20,
+            "model_a_wins": 2.0,
+            "model_a_winrate_pct": 10.0,
+            "elo_delta": -381.7,
+            "avg_turns": 6.95,
+            "avg_turn_us_a": 219854
+          },
+          "48": {
+            "battles": 20,
+            "model_a_wins": 4.0,
+            "model_a_winrate_pct": 20.0,
+            "elo_delta": -240.8,
+            "avg_turns": 6.65,
+            "avg_turn_us_a": 94339
+          },
+          "256": {
+            "battles": 20,
+            "model_a_wins": 10.0,
+            "model_a_winrate_pct": 50.0,
+            "elo_delta": -0.0,
+            "avg_turns": 8.1,
+            "avg_turn_us_a": 133557
+          }
+        }
+      },
+      {
+        "track": "Patch liufeng_speed_nerf vs Calibrated (20 CRN)",
+        "compile_ms": 1.022,
+        "tiers": {
+          "0": {
+            "battles": 20,
+            "model_a_wins": 7.0,
+            "model_a_winrate_pct": 35.0,
+            "elo_delta": -107.5,
+            "avg_turns": 7.45,
+            "avg_turn_us_a": 252379
+          },
+          "48": {
+            "battles": 20,
+            "model_a_wins": 5.0,
+            "model_a_winrate_pct": 25.0,
+            "elo_delta": -190.8,
+            "avg_turns": 7.5,
+            "avg_turn_us_a": 57585
+          },
+          "256": {
+            "battles": 20,
+            "model_a_wins": 14.0,
+            "model_a_winrate_pct": 70.0,
+            "elo_delta": 147.2,
+            "avg_turns": 8.45,
+            "avg_turn_us_a": 118794
+          }
+        }
+      },
+      {
+        "track": "All 3 Official TOML Patches Pooled vs Calibrated (60 CRN)",
+        "pooled": true,
+        "tiers": {
+          "0": {
+            "battles": 60,
+            "model_a_wins": 9.0,
+            "model_a_winrate_pct": 15.0,
+            "elo_delta": -301.3,
+            "avg_turns": 6.98,
+            "avg_turn_us_a": 235378
+          },
+          "48": {
+            "battles": 60,
+            "model_a_wins": 16.0,
+            "model_a_winrate_pct": 26.67,
+            "elo_delta": -175.7,
+            "avg_turns": 7.12,
+            "avg_turn_us_a": 68736
+          },
+          "256": {
+            "battles": 60,
+            "model_a_wins": 35.0,
+            "model_a_winrate_pct": 58.33,
+            "elo_delta": 58.5,
+            "avg_turns": 8.3,
+            "avg_turn_us_a": 123097
+          }
+        }
+      },
+      {
+        "track": "All 4 Tracks Pooled vs Calibrated (80 CRN)",
+        "pooled": true,
+        "tiers": {
+          "0": {
+            "battles": 80,
+            "model_a_wins": 12.0,
+            "model_a_winrate_pct": 15.0,
+            "elo_delta": -301.3,
+            "avg_turns": 6.86,
+            "avg_turn_us_a": 238684
+          },
+          "48": {
+            "battles": 80,
+            "model_a_wins": 21.0,
+            "model_a_winrate_pct": 26.25,
+            "elo_delta": -179.5,
+            "avg_turns": 7.26,
+            "avg_turn_us_a": 65418
+          },
+          "256": {
+            "battles": 80,
+            "model_a_wins": 48.0,
+            "model_a_winrate_pct": 60.0,
+            "elo_delta": 70.4,
+            "avg_turns": 8.38,
+            "avg_turn_us_a": 122054
+          }
+        }
+      },
+      {
+        "track": "Base v2.2 vs Legacy (20 CRN)",
+        "compile_ms": 0.0,
+        "tiers": {
+          "0": {
+            "battles": 20,
+            "model_a_wins": 16.0,
+            "model_a_winrate_pct": 80.0,
+            "elo_delta": 240.8,
+            "avg_turns": 7.5,
+            "avg_turn_us_a": 279154
+          },
+          "48": {
+            "battles": 20,
+            "model_a_wins": 14.0,
+            "model_a_winrate_pct": 70.0,
+            "elo_delta": 147.2,
+            "avg_turns": 6.2,
+            "avg_turn_us_a": 53876
+          },
+          "256": {
+            "battles": 20,
+            "model_a_wins": 17.0,
+            "model_a_winrate_pct": 85.0,
+            "elo_delta": 301.3,
+            "avg_turns": 7.45,
+            "avg_turn_us_a": 115368
+          }
+        }
+      }
+    ],
+    "server_shutdown": {
+      "ok": true,
+      "core_sha256_before": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+      "core_sha256_after": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+      "frozen_sha_unchanged": true,
+      "optimizer_steps": 0,
+      "requests": 2284,
+      "compile_ms": 1.12,
+      "compiled_weight_kb": 117.16,
+      "latency": {
+        "count": 2284,
+        "p50_ms": 54.8864,
+        "p95_ms": 253.1584,
+        "p99_ms": 285.8561,
+        "min_ms": 25.4437,
+        "max_ms": 401.8108,
+        "mean_ms": 93.8037
+      }
+    },
+    "server_sha_unchanged": true
+  },
+  "evaluation": {
+    "combined_puzzles": {
+      "total": 132,
+      "hits": 128,
+      "top1_pct": 96.97,
+      "weighted_mean_ms": 54.29,
+      "rust60_top1_pct": 95.0,
+      "rust60_mean_ms": 79.4,
+      "v30_48_top1_pct": 100.0,
+      "v30_48_mean_ms": 33.3,
+      "cf_24_top1_pct": 95.83,
+      "cf_24_mean_ms": 33.47
+    },
+    "monotonic_summary": [
+      {
+        "track": "Base v2.2 vs Calibrated (20 CRN)",
+        "strictly_monotonic": true,
+        "elo_0": -301.3,
+        "elo_48": -190.8,
+        "elo_256": 107.5,
+        "gain_256_vs_0": 408.8
+      },
+      {
+        "track": "Patch mdef_and_hp_buff vs Calibrated (20 CRN)",
+        "strictly_monotonic": true,
+        "elo_0": -798.3,
+        "elo_48": -107.5,
+        "elo_256": 34.9,
+        "gain_256_vs_0": 833.2
+      },
+      {
+        "track": "Patch pot8_nerf_to_15pct vs Calibrated (20 CRN)",
+        "strictly_monotonic": true,
+        "elo_0": -381.7,
+        "elo_48": -240.8,
+        "elo_256": -0.0,
+        "gain_256_vs_0": 381.7
+      },
+      {
+        "track": "Patch liufeng_speed_nerf vs Calibrated (20 CRN)",
+        "strictly_monotonic": false,
+        "elo_0": -107.5,
+        "elo_48": -190.8,
+        "elo_256": 147.2,
+        "gain_256_vs_0": 254.7
+      },
+      {
+        "track": "All 3 Official TOML Patches Pooled vs Calibrated (60 CRN)",
+        "strictly_monotonic": true,
+        "elo_0": -301.3,
+        "elo_48": -175.7,
+        "elo_256": 58.5,
+        "gain_256_vs_0": 359.8
+      },
+      {
+        "track": "All 4 Tracks Pooled vs Calibrated (80 CRN)",
+        "strictly_monotonic": true,
+        "elo_0": -301.3,
+        "elo_48": -179.5,
+        "elo_256": 70.4,
+        "gain_256_vs_0": 371.7
+      },
+      {
+        "track": "Base v2.2 vs Legacy (20 CRN)",
+        "strictly_monotonic": false,
+        "elo_0": 240.8,
+        "elo_48": 147.2,
+        "elo_256": 301.3,
+        "gain_256_vs_0": 60.5
+      }
+    ],
+    "gates": {
+      "gate1_frozen_mcts_and_kb_cite": true,
+      "gate2_puzzles_ge_95_and_lt_80ms": true,
+      "gate3_three_tier_monotonic_elo": true,
+      "gate4_e2e_toml_loop_lt_100ms": true,
+      "all_passed": true
+    }
+  }
+}

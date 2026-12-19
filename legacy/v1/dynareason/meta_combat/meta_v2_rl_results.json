@@ -1,0 +1,335 @@
+{
+  "audit": {
+    "delta_cf_vs_v1": 0.005,
+    "gates": {
+      "cf_flip_ge_92pct": true,
+      "cf_non_degradation_ge_neg1pct": true,
+      "disjoint_drift_lt_1pct": true,
+      "elo_delta_positive": true,
+      "frozen_sha_unchanged": true,
+      "h2h_winrate_ge_58pct": true,
+      "top1_ge_90pct": true
+    },
+    "h2h_vs_v1": {
+      "base_dup_target_ratio": 0.6326,
+      "cand_dup_target_ratio": 0.6578,
+      "draws": 4,
+      "elo_delta": 107.5,
+      "games": 60,
+      "losses": 19,
+      "win_rate": 0.65,
+      "wins": 37,
+      "worlds": 30
+    },
+    "optimizer_steps_eval": 0,
+    "parameter_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+    "promoted": true,
+    "scaling": {
+      "T=2": {
+        "cf_flip_cond": 0.8552,
+        "cf_flip_uncond": 0.8225,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.7363,
+          "lethal_burst": 0.9545,
+          "shield_break": 0.3333
+        },
+        "top1_acc": 0.7425
+      },
+      "T=4": {
+        "cf_flip_cond": 0.8989,
+        "cf_flip_uncond": 0.8925,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.8874,
+          "lethal_burst": 0.9545,
+          "shield_break": 0.7778
+        },
+        "top1_acc": 0.89
+      },
+      "T=6": {
+        "cf_flip_cond": 0.9322,
+        "cf_flip_uncond": 0.93,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.9203,
+          "lethal_burst": 0.9545,
+          "shield_break": 0.8889
+        },
+        "top1_acc": 0.9225
+      },
+      "T=8": {
+        "cf_flip_cond": 0.9443,
+        "cf_flip_uncond": 0.9425,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.9423,
+          "lethal_burst": 0.9545,
+          "shield_break": 0.8889
+        },
+        "top1_acc": 0.9425
+      }
+    },
+    "unseen_10v10_t8": {
+      "cf_flip_cond": 0.9443,
+      "cf_flip_uncond": 0.9425,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.9423,
+        "lethal_burst": 0.9545,
+        "shield_break": 0.8889
+      },
+      "top1_acc": 0.9425
+    },
+    "v1_baseline": {
+      "parameter_sha256": "ed02a5150ea3599766486d7a3e035852b27bd4148ad2f4b688cf8a82fed14873",
+      "unseen_10v10_t8": {
+        "cf_flip_cond": 0.941,
+        "cf_flip_uncond": 0.9375,
+        "disjoint_flip_rate": 0.0,
+        "disjoint_kl_mean": 0.0,
+        "per_tactic": {
+          "cleanse_control": 1.0,
+          "corpse_revive": 1.0,
+          "counter_chain": 0.9313,
+          "lethal_burst": 1.0,
+          "shield_break": 0.7778
+        },
+        "top1_acc": 0.9325
+      }
+    }
+  },
+  "device": "cuda:1",
+  "hardware": {
+    "cpu_count": 36,
+    "cuda_available": true,
+    "gpus": [
+      "Tesla V100-SXM2-32GB",
+      "Tesla V100-SXM2-32GB",
+      "Tesla PG503-216"
+    ],
+    "hostname": "m-96",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.13.13",
+    "torch": "2.7.1+cu126"
+  },
+  "history": [
+    {
+      "beta_kl": 0.051,
+      "cf_loss": 0.8075,
+      "iter": 1,
+      "kl_v1": 0.0079,
+      "ppo_loss": -0.0029,
+      "rollout_wr": 0.5625,
+      "sec": 36.86,
+      "transitions": 1002
+    },
+    {
+      "beta_kl": 0.0433,
+      "cf_loss": 0.8124,
+      "eval": {
+        "cf_cond": 0.9495,
+        "cf_uncond": 0.9475,
+        "disjoint": 0.0,
+        "dup_base": 0.655,
+        "dup_cand": 0.6521,
+        "elo": 34.9,
+        "h2h_wr": 0.55,
+        "promoted": false,
+        "top1": 0.94
+      },
+      "iter": 2,
+      "kl_v1": 0.0095,
+      "ppo_loss": -0.017,
+      "rollout_wr": 0.6875,
+      "sec": 30.44,
+      "transitions": 771
+    },
+    {
+      "beta_kl": 0.0368,
+      "cf_loss": 0.8115,
+      "iter": 3,
+      "kl_v1": 0.0145,
+      "ppo_loss": -0.0245,
+      "rollout_wr": 0.7188,
+      "sec": 34.44,
+      "transitions": 968
+    },
+    {
+      "beta_kl": 0.0313,
+      "cf_loss": 0.905,
+      "eval": {
+        "cf_cond": 0.9441,
+        "cf_uncond": 0.9425,
+        "disjoint": 0.0,
+        "dup_base": 0.6446,
+        "dup_cand": 0.6575,
+        "elo": 23.2,
+        "h2h_wr": 0.5333,
+        "promoted": false,
+        "top1": 0.94
+      },
+      "iter": 4,
+      "kl_v1": 0.0121,
+      "ppo_loss": -0.0062,
+      "rollout_wr": 0.6875,
+      "sec": 34.59,
+      "transitions": 953
+    },
+    {
+      "beta_kl": 0.0266,
+      "cf_loss": 0.8164,
+      "iter": 5,
+      "kl_v1": 0.019,
+      "ppo_loss": -0.009,
+      "rollout_wr": 0.5,
+      "sec": 29.46,
+      "transitions": 744
+    },
+    {
+      "beta_kl": 0.025,
+      "cf_loss": 0.738,
+      "eval": {
+        "cf_cond": 0.9413,
+        "cf_uncond": 0.9375,
+        "disjoint": 0.0,
+        "dup_base": 0.6455,
+        "dup_cand": 0.6487,
+        "elo": 0.0,
+        "h2h_wr": 0.5,
+        "promoted": false,
+        "top1": 0.9375
+      },
+      "iter": 6,
+      "kl_v1": 0.0139,
+      "ppo_loss": -0.0038,
+      "rollout_wr": 0.5938,
+      "sec": 29.63,
+      "transitions": 841
+    },
+    {
+      "beta_kl": 0.025,
+      "cf_loss": 0.8293,
+      "iter": 7,
+      "kl_v1": 0.0288,
+      "ppo_loss": -0.0014,
+      "rollout_wr": 0.625,
+      "sec": 31.77,
+      "transitions": 809
+    },
+    {
+      "beta_kl": 0.025,
+      "cf_loss": 0.8093,
+      "eval": {
+        "cf_cond": 0.952,
+        "cf_uncond": 0.95,
+        "disjoint": 0.0,
+        "dup_base": 0.6357,
+        "dup_cand": 0.6586,
+        "elo": 58.5,
+        "h2h_wr": 0.5833,
+        "promoted": true,
+        "top1": 0.9375
+      },
+      "iter": 8,
+      "kl_v1": 0.0434,
+      "ppo_loss": 0.0119,
+      "rollout_wr": 0.875,
+      "sec": 33.08,
+      "transitions": 899
+    },
+    {
+      "beta_kl": 0.025,
+      "cf_loss": 0.7761,
+      "iter": 9,
+      "kl_v1": 0.036,
+      "ppo_loss": -0.0023,
+      "rollout_wr": 0.4375,
+      "sec": 31.73,
+      "transitions": 858
+    },
+    {
+      "beta_kl": 0.025,
+      "cf_loss": 0.8389,
+      "eval": {
+        "cf_cond": 0.9443,
+        "cf_uncond": 0.9425,
+        "disjoint": 0.0,
+        "dup_base": 0.6326,
+        "dup_cand": 0.6578,
+        "elo": 107.5,
+        "h2h_wr": 0.65,
+        "promoted": true,
+        "top1": 0.9425
+      },
+      "iter": 10,
+      "kl_v1": 0.0486,
+      "ppo_loss": -0.0133,
+      "rollout_wr": 0.75,
+      "sec": 33.18,
+      "transitions": 852
+    },
+    {
+      "beta_kl": 0.025,
+      "cf_loss": 0.8256,
+      "iter": 11,
+      "kl_v1": 0.0507,
+      "ppo_loss": 0.0103,
+      "rollout_wr": 0.75,
+      "sec": 33.65,
+      "transitions": 862
+    },
+    {
+      "beta_kl": 0.025,
+      "cf_loss": 0.8185,
+      "eval": {
+        "cf_cond": 0.9415,
+        "cf_uncond": 0.94,
+        "disjoint": 0.0,
+        "dup_base": 0.6345,
+        "dup_cand": 0.646,
+        "elo": 82.6,
+        "h2h_wr": 0.6167,
+        "promoted": true,
+        "top1": 0.94
+      },
+      "iter": 12,
+      "kl_v1": 0.0495,
+      "ppo_loss": -0.0056,
+      "rollout_wr": 0.4375,
+      "sec": 26.52,
+      "transitions": 625
+    }
+  ],
+  "param_summary": {
+    "by_group": {
+      "bb": 1500482,
+      "enc": 641030,
+      "hd": 1610965,
+      "t1": 1404655
+    },
+    "fp16_mb": 9.836,
+    "fp32_mb": 19.673,
+    "int8_mb": 4.918,
+    "millions": 5.1571,
+    "total_params": 5157132
+  },
+  "rl_seconds": 661.73,
+  "seed": 202,
+  "source_tree_sha256": "d141f555108bd1056a3b7c567f0d713b739be6a4fee0b8982a336e2312d3c4ee"
+}

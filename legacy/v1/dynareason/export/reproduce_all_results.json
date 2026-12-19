@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-12T12:03:27Z",
+  "device": "cuda:0",
+  "total_elapsed_s": 20.77,
+  "source_tree_sha256": "75d38a9ca55c50e8f9cce5f44b5a888bb08e1ee39e0ad64d22529b04f3289dc0",
+  "stages": [
+    {
+      "stage": "m3_synth_frozen_audit",
+      "elapsed_s": 9.15,
+      "checkpoint": "dynareason/m3_synth/m3_pretrained_core.pt",
+      "parameter_sha256": "b0127f2358557bee2a7bd85120ae1014845962b0cbbfa2d932fa84cf2c17c05b",
+      "optimizer_steps": 0,
+      "overall_accuracy": 0.981,
+      "worst_primitive": "conditional_resource",
+      "worst_primitive_accuracy": 0.95,
+      "cf_flip_cond": 1.0,
+      "disjoint_flip_rate": 0.0,
+      "t2_composite_4to6": 0.312,
+      "t4_composite_4to6": 0.514,
+      "t8_composite_4to6": 0.994,
+      "all_gates_passed": true
+    },
+    {
+      "stage": "xianmeng_kb_hot_compile_and_dkw",
+      "elapsed_s": 1.22,
+      "core_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+      "frozen_sha_unchanged": true,
+      "optimizer_steps": 0,
+      "v22_cards": 116,
+      "v22_records": 647,
+      "v22_compile_ms": 10.523,
+      "v30_cards": 202,
+      "v30_records": 1686,
+      "v30_edges": 28,
+      "v30_toml_compile_ms": 17.683,
+      "dkw_contract_tests_passed": true,
+      "all_gates_passed": true
+    },
+    {
+      "stage": "cross_domain_snake_arena",
+      "elapsed_s": 1.93,
+      "core_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+      "frozen_sha_unchanged": true,
+      "optimizer_steps": 0,
+      "decisive_hits": 20,
+      "decisive_total": 20,
+      "decisive_acc_pct": 100.0,
+      "disjoint_drift_pct": 0.0,
+      "disjoint_max_logit_diff": 0.0,
+      "compile_ms": {
+        "base": 2.28,
+        "counter_flip": 2.047,
+        "numeric_patch": 1.95,
+        "unseen_card_add": 2.181,
+        "immunity_flip": 2.063,
+        "disjoint_patch": 2.084
+      },
+      "dkw_v1_kb_sha256": "8e224f294345bc221eaedef113d8fc4bb86d9924aa8fa54eb2c30fc84ac53ea9",
+      "dkw_v2_kb_sha256": "b83bbe0137f595688e47aa8db52f67599e0fadb4688d282fcf2590d11d3f7ec6",
+      "all_gates_passed": true
+    },
+    {
+      "stage": "rust_nvllm_dynareason_offline",
+      "elapsed_s": 8.47,
+      "returncode": 0,
+      "compiler_warnings": 0,
+      "all_gates_passed": true
+    }
+  ],
+  "all_stages_passed": true
+}

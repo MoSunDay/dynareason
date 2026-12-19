@@ -1,0 +1,189 @@
+{
+  "source_tree_sha256": "5b92954a3873d84af32e07617711c95f9f28824931b86de5b0c1d9be8b2e4185",
+  "hardware": {
+    "hostname": "m-96",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.10.20",
+    "torch": "2.5.1+cu121",
+    "cpu_count": 36,
+    "cuda_available": true,
+    "gpus": [
+      "Tesla V100-SXM2-32GB",
+      "Tesla V100-SXM2-32GB",
+      "Tesla PG503-216"
+    ]
+  },
+  "device": "cuda:0",
+  "train_seconds": 145.0,
+  "steps": 700,
+  "optimizer_steps_eval": 0,
+  "v2_core_sha256": "3646d61f702d6265ba8b5a36d51b671fd306cf7302fee6b69795fe242418e5a7",
+  "v3_core_sha256": "51c0d99e035d97b56f44542c7832472822e3dd732cb256a87d0c1a7816b87b88",
+  "total_params": 5157132,
+  "v2_scaling": {
+    "T=2": {
+      "top1_acc": 0.74,
+      "cf_flip_uncond": 0.81,
+      "cf_flip_cond": 0.848,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.7302,
+        "lethal_burst": 1.0,
+        "shield_break": 0.375
+      }
+    },
+    "T=4": {
+      "top1_acc": 0.89,
+      "cf_flip_uncond": 0.8975,
+      "cf_flip_cond": 0.9017,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.8856,
+        "lethal_burst": 1.0,
+        "shield_break": 0.75
+      }
+    },
+    "T=6": {
+      "top1_acc": 0.92,
+      "cf_flip_uncond": 0.935,
+      "cf_flip_cond": 0.9348,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.9155,
+        "lethal_burst": 1.0,
+        "shield_break": 0.875
+      }
+    },
+    "T=8": {
+      "top1_acc": 0.9425,
+      "cf_flip_uncond": 0.9425,
+      "cf_flip_cond": 0.9416,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.9428,
+        "lethal_burst": 0.9524,
+        "shield_break": 0.875
+      }
+    }
+  },
+  "v3_scaling": {
+    "T=2": {
+      "top1_acc": 0.9275,
+      "cf_flip_uncond": 0.94,
+      "cf_flip_cond": 0.938,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.9292,
+        "lethal_burst": 0.9524,
+        "shield_break": 0.75
+      }
+    },
+    "T=4": {
+      "top1_acc": 0.9375,
+      "cf_flip_uncond": 0.945,
+      "cf_flip_cond": 0.9493,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.9401,
+        "lethal_burst": 0.9048,
+        "shield_break": 0.875
+      }
+    },
+    "T=6": {
+      "top1_acc": 0.95,
+      "cf_flip_uncond": 0.95,
+      "cf_flip_cond": 0.9526,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.951,
+        "lethal_burst": 0.9524,
+        "shield_break": 0.875
+      }
+    },
+    "T=8": {
+      "top1_acc": 0.945,
+      "cf_flip_uncond": 0.95,
+      "cf_flip_cond": 0.9524,
+      "disjoint_flip_rate": 0.0,
+      "disjoint_kl_mean": 0.0,
+      "per_tactic": {
+        "cleanse_control": 1.0,
+        "corpse_revive": 1.0,
+        "counter_chain": 0.9482,
+        "lethal_burst": 0.9524,
+        "shield_break": 0.75
+      }
+    }
+  },
+  "deltas": {
+    "t2_top1_gain": 0.1875,
+    "t2_shield_break_gain": 0.375,
+    "t2_counter_chain_gain": 0.199,
+    "t8_cf_cond_delta": 0.0108
+  },
+  "xianmeng_72_zeroshot": {
+    "v2_T2": {
+      "T": 2,
+      "v30_hits": 48,
+      "v30_total": 48,
+      "cf_hits": 22,
+      "cf_total": 24,
+      "total_pct": 97.22
+    },
+    "v2_T4": {
+      "T": 4,
+      "v30_hits": 48,
+      "v30_total": 48,
+      "cf_hits": 22,
+      "cf_total": 24,
+      "total_pct": 97.22
+    },
+    "v3_T2": {
+      "T": 2,
+      "v30_hits": 48,
+      "v30_total": 48,
+      "cf_hits": 22,
+      "cf_total": 24,
+      "total_pct": 97.22
+    },
+    "v3_T4": {
+      "T": 4,
+      "v30_hits": 48,
+      "v30_total": 48,
+      "cf_hits": 22,
+      "cf_total": 24,
+      "total_pct": 97.22
+    }
+  },
+  "gates": {
+    "t2_shield_gain_ge_15pct": true,
+    "t2_top1_gain_ge_10pct": true,
+    "t8_top1_ge_93pct": true,
+    "t8_cf_non_degradation_ge_neg1pct": true,
+    "t8_disjoint_zero_drift": true,
+    "t2_disjoint_zero_drift": true,
+    "frozen_sha_unchanged": true
+  },
+  "all_gates_passed": true
+}

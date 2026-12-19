@@ -1,0 +1,145 @@
+# 五人组队、队长轨迹跟随与自由阵法双向制衡配置表（单一事实源）
+# 100% 原创国风仙侠命名；禁止任何纯正面无代价效果；召唤兽严格不吃组队效果数值（仅「宠跟人走」）。
+
+max_party_size = 5
+grid_cols = 5
+grid_rows = 3
+trail_capacity = 24
+follow_step_gap = 1
+disconnect_grace_secs = 120
+speed_jitter_pct = 5
+row_spacing = 1.35
+pet_forward_offset = 0.62
+default_effect = "balanced"
+default_preset_id = "line_balanced"
+allow_duplicate_effects = true
+applies_to_pets = false
+
+[[effects]]
+id = "balanced"
+name = "均衡"
+short_tag = "均"
+color_hex = "#38bdf8"
+dmg_dealt_pct = 0
+dmg_taken_pct = 0
+spd_pct = 0
+hp_pct = 0
+description = "默认均衡效果：无额外增益与减益，攻防速血稳健平衡"
+
+[[effects]]
+id = "offense"
+name = "输出"
+short_tag = "攻"
+color_hex = "#ef4444"
+dmg_dealt_pct = 15
+dmg_taken_pct = 15
+spd_pct = 0
+hp_pct = 0
+description = "破军强攻：人物伤害结果 +15%，同时受到的伤害结果 +15%"
+
+[[effects]]
+id = "damage_reduction"
+name = "减伤"
+short_tag = "防"
+color_hex = "#f59e0b"
+dmg_dealt_pct = -15
+dmg_taken_pct = -15
+spd_pct = 0
+hp_pct = 0
+description = "玄甲御守：人物受到的伤害结果 -15%，同时自身输出伤害结果 -15%（不影响治疗）"
+
+[[effects]]
+id = "speed"
+name = "速度"
+short_tag = "速"
+color_hex = "#10b981"
+dmg_dealt_pct = 0
+dmg_taken_pct = 0
+spd_pct = 11
+hp_pct = -32
+description = "疾风先机：人物战斗速度 +11%（稳破乱敏），同时气血上限 -32%"
+
+[[effects]]
+id = "vitality"
+name = "血牛"
+short_tag = "血"
+color_hex = "#a855f7"
+dmg_dealt_pct = 0
+dmg_taken_pct = 0
+spd_pct = -11
+hp_pct = 45
+description = "厚土长生：人物气血上限 +45%，同时战斗速度 -11%"
+
+# 经典自由布阵坐标快捷模板（5 列 col=0..4 × 3 排 row=0前/1中/2后；套用后仍可随意拖动）
+
+[[presets]]
+id = "line_balanced"
+name = "一字长蛇"
+description = "五人居中一字排开，阵线舒展，经典均衡默认站位"
+positions = [
+  { col = 0, row = 1 },
+  { col = 1, row = 1 },
+  { col = 2, row = 1 },
+  { col = 3, row = 1 },
+  { col = 4, row = 1 },
+]
+
+[[presets]]
+id = "spearhead_rush"
+name = "破军锋矢"
+description = "中路突前、两翼梯次跟进，极具冲击力的三角箭头阵势"
+positions = [
+  { col = 2, row = 0 },
+  { col = 1, row = 1 },
+  { col = 3, row = 1 },
+  { col = 0, row = 2 },
+  { col = 4, row = 2 },
+]
+
+[[presets]]
+id = "twin_wings"
+name = "苍鹰两翼"
+description = "左右双翼前压包抄、中军后置压阵，视野开阔"
+positions = [
+  { col = 0, row = 0 },
+  { col = 4, row = 0 },
+  { col = 1, row = 1 },
+  { col = 3, row = 1 },
+  { col = 2, row = 2 },
+]
+
+[[presets]]
+id = "plum_blossom"
+name = "太极梅花"
+description = "前二中一后二梅花错落布阵，层次分明错位舒展"
+positions = [
+  { col = 1, row = 0 },
+  { col = 3, row = 0 },
+  { col = 2, row = 1 },
+  { col = 1, row = 2 },
+  { col = 3, row = 2 },
+]
+
+[[presets]]
+id = "iron_shell"
+name = "玄甲龟阵"
+description = "前排三人并肩筑墙、后排双核稳坐后方，厚重稳固"
+positions = [
+  { col = 1, row = 0 },
+  { col = 2, row = 0 },
+  { col = 3, row = 0 },
+  { col = 1, row = 2 },
+  { col = 3, row = 2 },
+]
+
+[[presets]]
+id = "crane_surge"
+name = "鹤羽疾阵"
+description = "三尖前探、二翼策应的灵动前倾阵形"
+positions = [
+  { col = 0, row = 0 },
+  { col = 2, row = 0 },
+  { col = 4, row = 0 },
+  { col = 1, row = 1 },
+  { col = 3, row = 1 },
+]

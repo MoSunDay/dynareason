@@ -1,0 +1,107 @@
+# 4 Enlightenment Schools (extra independent equipment stat + 2/4/6-piece resonance)
+
+stone_asset_id = "item_enlightenment_stone"
+
+[[schools]]
+school = "yanyang"
+id = "enlighten_yanyang"
+name = "炎阳点化"
+primary_stat = "patk"
+source_maps = ["M06", "M09"]
+source_activities = ["five_peaks_purge", "star_mansions"]
+[schools.ranges]
+wu = { min = 10, max = 14 }
+ding = { min = 15, max = 22 }
+bing = { min = 26, max = 36 }
+yi = { min = 42, max = 56 }
+jia = { min = 64, max = 82 }
+[[schools.resonances]]
+pieces = 2
+stat = "patk"
+bonus_value = 35
+[[schools.resonances]]
+pieces = 4
+stat = "crit_pct"
+bonus_value = 4
+[[schools.resonances]]
+pieces = 6
+stat = "patk"
+bonus_value = 90
+
+[[schools]]
+school = "jifeng"
+id = "enlighten_jifeng"
+name = "疾风点化"
+primary_stat = "spd"
+source_maps = ["M08", "M02"]
+source_activities = ["five_peaks_purge", "taixu_labyrinth"]
+[schools.ranges]
+wu = { min = 4, max = 5 }
+ding = { min = 6, max = 9 }
+bing = { min = 11, max = 16 }
+yi = { min = 19, max = 26 }
+jia = { min = 30, max = 40 }
+[[schools.resonances]]
+pieces = 2
+stat = "spd"
+bonus_value = 18
+[[schools.resonances]]
+pieces = 4
+stat = "seal_hit_pct"
+bonus_value = 4
+[[schools.resonances]]
+pieces = 6
+stat = "spd"
+bonus_value = 48
+
+[[schools]]
+school = "qinglian"
+id = "enlighten_qinglian"
+name = "青莲点化"
+primary_stat = "hp"
+source_maps = ["M03", "M05"]
+source_activities = ["five_peaks_purge", "taixu_labyrinth"]
+[schools.ranges]
+wu = { min = 50, max = 70 }
+ding = { min = 75, max = 105 }
+bing = { min = 120, max = 160 }
+yi = { min = 180, max = 235 }
+jia = { min = 260, max = 330 }
+[[schools.resonances]]
+pieces = 2
+stat = "hp"
+bonus_value = 180
+[[schools.resonances]]
+pieces = 4
+stat = "seal_resist_pct"
+bonus_value = 5
+[[schools.resonances]]
+pieces = 6
+stat = "heal_pct"
+bonus_value = 8
+
+[[schools]]
+school = "youming"
+id = "enlighten_youming"
+name = "幽冥点化"
+primary_stat = "matk"
+source_maps = ["M07", "M10"]
+source_activities = ["five_peaks_purge", "hexagram_trials"]
+[schools.ranges]
+wu = { min = 10, max = 14 }
+ding = { min = 15, max = 22 }
+bing = { min = 26, max = 36 }
+yi = { min = 42, max = 56 }
+jia = { min = 64, max = 82 }
+[[schools.resonances]]
+pieces = 2
+stat = "matk"
+bonus_value = 35
+[[schools.resonances]]
+pieces = 4
+stat = "mdef"
+bonus_value = 55
+[[schools.resonances]]
+pieces = 6
+stat = "matk"
+bonus_value = 90
