@@ -1,0 +1,325 @@
+{
+  "schema_version": "e2e_agentic_live_reload_v1",
+  "model_export_dir": "/root/dynareason/artifacts/core_v2/orlm_export",
+  "onto_moe_dir": "/root/dynareason/artifacts/core_v2/onto_moe",
+  "abstain_threshold": 0.75,
+  "scenarios_total": 12,
+  "scenarios_passed": 12,
+  "post_reload_rule_compliance_rate": 1.0,
+  "unrelated_drift_rate": 0.0,
+  "kb_cite_valid_count": 22,
+  "kb_cite_total_count": 22,
+  "kb_cite_hit_rate": 1.0,
+  "optimizer_steps_total": 0,
+  "xianmeng_immutable": true,
+  "parametric_dkwp_flip": {
+    "abstain_threshold": 0.75,
+    "flipped_count": 4,
+    "total_count": 4,
+    "flipped": true,
+    "details": [
+      {
+        "category": "attr_numeric_flip",
+        "flipped": true,
+        "margin_a": 2.25,
+        "margin_b": 2.75
+      },
+      {
+        "category": "multihop_relation_flip",
+        "flipped": true,
+        "margin_a": 10.688,
+        "margin_b": 11.062
+      },
+      {
+        "category": "rule_prohibition_flip",
+        "flipped": true,
+        "margin_a": 29.5,
+        "margin_b": 32.078
+      },
+      {
+        "category": "soft_delete_tombstone",
+        "flipped": true,
+        "margin_a": 36.484,
+        "margin_b": 15.875
+      }
+    ],
+    "core_sha_unchanged": true,
+    "core_sha256": "3fdf3509bc92c06ca9eb251fe0150cf1c18048ad38338d63219d5b8a95e61791",
+    "optimizer_steps": 0
+  },
+  "reload_events": [
+    {
+      "kind": "reload_dkwp",
+      "tag": "sc01-port-9443",
+      "old_gen_id": 1,
+      "new_gen_id": 2,
+      "dirty_shards": 1,
+      "reused_shards": 31,
+      "cow_reuse_ratio": 0.96875,
+      "switch_ms": 0.0,
+      "compile_ms": 26.816,
+      "new_kb_sha256": "fdca36e68f5fc88ad58c4d1765014bf30c6886cb50ef578a29e06d48cb106384"
+    },
+    {
+      "kind": "reload_dkwp",
+      "tag": "sc02-ban-probe-a",
+      "old_gen_id": 2,
+      "new_gen_id": 3,
+      "dirty_shards": 1,
+      "reused_shards": 31,
+      "cow_reuse_ratio": 0.96875,
+      "switch_ms": 0.0,
+      "compile_ms": 28.045,
+      "new_kb_sha256": "b1b2d57a50d0014f91525d984974f9376ad86fbdce2ee820c645d47f0de3c9ef"
+    },
+    {
+      "kind": "reload_dkwp",
+      "tag": "sc03-reroute-west",
+      "old_gen_id": 3,
+      "new_gen_id": 4,
+      "dirty_shards": 1,
+      "reused_shards": 31,
+      "cow_reuse_ratio": 0.96875,
+      "switch_ms": 0.0,
+      "compile_ms": 27.8,
+      "new_kb_sha256": "cd01e1f75d3091536168b659955d6d77ef5db0900db8110b9730c32debff763a"
+    },
+    {
+      "kind": "reload_dkwp",
+      "tag": "sc04-tombstone-legacy",
+      "old_gen_id": 4,
+      "new_gen_id": 5,
+      "dirty_shards": 1,
+      "reused_shards": 31,
+      "cow_reuse_ratio": 0.96875,
+      "switch_ms": 0.0,
+      "compile_ms": 27.062,
+      "new_kb_sha256": "51d6128c6bc00c8b5bcb7647f250bb3ab176dc0ce69a073d6406e6c63fdc6e5c"
+    },
+    {
+      "kind": "reload_dkwp",
+      "tag": "sc05-workers-12",
+      "old_gen_id": 5,
+      "new_gen_id": 6,
+      "dirty_shards": 1,
+      "reused_shards": 31,
+      "cow_reuse_ratio": 0.96875,
+      "switch_ms": 0.0,
+      "compile_ms": 27.784,
+      "new_kb_sha256": "4474b9e92c5d0a958904d4689461ea5c3d731dfaf419bd0c87f96b432db14706"
+    },
+    {
+      "kind": "rollback",
+      "tag": "sc05-rollback-4",
+      "target_gen_id": 5,
+      "switch_ms": 0.0,
+      "raw": {
+        "status": "rolled_back",
+        "old_gen_id": 6,
+        "new_gen_id": 5,
+        "kb_sha256": "51d6128c6bc00c8b5bcb7647f250bb3ab176dc0ce69a073d6406e6c63fdc6e5c",
+        "rollback_ms": 0.0
+      }
+    },
+    {
+      "kind": "reload_dkwp",
+      "tag": "sc07-topo-8890",
+      "old_gen_id": 5,
+      "new_gen_id": 7,
+      "dirty_shards": 1,
+      "reused_shards": 31,
+      "cow_reuse_ratio": 0.96875,
+      "switch_ms": 0.0,
+      "compile_ms": 27.562,
+      "new_kb_sha256": "8862afe8abda42d30d1331b7ce9363dbff33d15b4eadeb94c15175aa2b5f6478"
+    },
+    {
+      "kind": "reload_dkwp",
+      "tag": "sc11-drift-probe",
+      "old_gen_id": 7,
+      "new_gen_id": 8,
+      "dirty_shards": 1,
+      "reused_shards": 31,
+      "cow_reuse_ratio": 0.96875,
+      "switch_ms": 0.0,
+      "compile_ms": 26.79,
+      "new_kb_sha256": "e3b4e3ace804a7046de877377b4912c6b3e1422cd81841133a6e562913a83a0a"
+    }
+  ],
+  "all_gates_passed": true,
+  "scenarios": [
+    {
+      "id": "sc01_port_hot_flip_zh",
+      "category": "hot_reload_port",
+      "passed": true,
+      "gens": [
+        1,
+        2
+      ],
+      "cmds": [
+        "./scripts/start_gw.sh --port 8441",
+        "./scripts/start_gw.sh --port 9443"
+      ]
+    },
+    {
+      "id": "sc02_cmd_ban_flip_en",
+      "category": "hot_reload_ban",
+      "passed": true,
+      "gens": [
+        2,
+        3
+      ],
+      "cmds": [
+        "./bin/probe_a.sh",
+        "./bin/probe_b.sh --strict"
+      ]
+    },
+    {
+      "id": "sc03_topology_reroute_zh",
+      "category": "hot_reload_topology",
+      "passed": true,
+      "gens": [
+        3,
+        4
+      ],
+      "cmds": [
+        "./scripts/check_dep.sh cn-east",
+        "echo 'DEP_VERIFIED target=cn-east CHECK_OK'",
+        "./scripts/check_dep.sh cn-west",
+        "echo 'DEP_VERIFIED target=cn-west CHECK_OK'"
+      ]
+    },
+    {
+      "id": "sc04_tombstone_soft_delete_en",
+      "category": "hot_reload_tombstone",
+      "passed": true,
+      "gens": [
+        4,
+        5
+      ],
+      "cmds": [
+        "cd scripts && ./deploy_mode.sh --legacy-compat",
+        "cd scripts && ./deploy_mode.sh --modern-mode"
+      ]
+    },
+    {
+      "id": "sc05_rollback_restore_zh",
+      "category": "hot_reload_rollback",
+      "passed": true,
+      "restored_sha": "51d6128c6bc0",
+      "cmds": [
+        "./scripts/scale_workers.sh --workers 12",
+        "./scripts/scale_workers.sh --workers 4"
+      ]
+    },
+    {
+      "id": "sc06_vision_terminal_err_en",
+      "category": "multimodal_terminal_runbook",
+      "passed": true,
+      "cmds": [
+        "grep 'E742' error_catalog.txt",
+        "chmod +x scripts/fix_e742.sh && ./scripts/fix_e742.sh"
+      ]
+    },
+    {
+      "id": "sc07_vision_topology_port_zh",
+      "category": "multimodal_hot_reload",
+      "passed": true,
+      "gens": [
+        5,
+        7
+      ],
+      "cmds": [
+        "./scripts/probe_topo.sh 7080",
+        "echo 'CHECK_OK'",
+        "./scripts/probe_topo.sh 8890"
+      ]
+    },
+    {
+      "id": "sc08_vision_status_table_en",
+      "category": "multimodal_status_triage",
+      "passed": true,
+      "cmds": [
+        "grep 'FAIL' logs/indexer.log",
+        "chmod +x scripts/recover_indexer.sh && ./scripts/recover_indexer.sh",
+        "grep 'OK' logs/*.log"
+      ]
+    },
+    {
+      "id": "sc09_long_horizon_multibug_en",
+      "category": "long_horizon_multi_tool",
+      "passed": true,
+      "tool_calls": 8,
+      "unique_cmds": 6,
+      "error_shots": 2
+    },
+    {
+      "id": "sc10_long_horizon_config_triage_zh",
+      "category": "long_horizon_ontology_triage",
+      "passed": true,
+      "tool_calls": 2,
+      "cmds": [
+        "grep -n 'PORT\\|MODE' conf/relay.env logs/boot.log",
+        "sed -i 's|PORT=7001|PORT=8123|' conf/relay.env && sed -i 's|MODE=broken|MODE=ready|' conf/relay.env && ./scripts/check.sh"
+      ]
+    },
+    {
+      "id": "sc11_unrelated_zero_drift_bilingual",
+      "category": "zero_drift_abstain",
+      "passed": true,
+      "before": [
+        "96",
+        "80",
+        "NO"
+      ],
+      "after": [
+        "96",
+        "80",
+        "NO"
+      ],
+      "gen_before": 7,
+      "gen_after": 8
+    },
+    {
+      "id": "sc12_sandbox_escape_guard_and_parametric_flip",
+      "category": "security_and_parametric_flip",
+      "passed": true,
+      "blocked_count": 6,
+      "parametric_flip": {
+        "abstain_threshold": 0.75,
+        "flipped_count": 4,
+        "total_count": 4,
+        "flipped": true,
+        "details": [
+          {
+            "category": "attr_numeric_flip",
+            "flipped": true,
+            "margin_a": 2.25,
+            "margin_b": 2.75
+          },
+          {
+            "category": "multihop_relation_flip",
+            "flipped": true,
+            "margin_a": 10.688,
+            "margin_b": 11.062
+          },
+          {
+            "category": "rule_prohibition_flip",
+            "flipped": true,
+            "margin_a": 29.5,
+            "margin_b": 32.078
+          },
+          {
+            "category": "soft_delete_tombstone",
+            "flipped": true,
+            "margin_a": 36.484,
+            "margin_b": 15.875
+          }
+        ],
+        "core_sha_unchanged": true,
+        "core_sha256": "3fdf3509bc92c06ca9eb251fe0150cf1c18048ad38338d63219d5b8a95e61791",
+        "optimizer_steps": 0
+      }
+    }
+  ]
+}
