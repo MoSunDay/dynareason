@@ -1,0 +1,76 @@
+{
+  "schema_version": "nginx_reload_stress_v1",
+  "all_gates_passed": true,
+  "checks": {
+    "ops_200_executed": true,
+    "zero_http_5xx": true,
+    "zero_sse_truncation": true,
+    "fault_block_rate_100pct": true,
+    "dkwp_switch_p99_lt_5ms": true,
+    "rollback_p99_lt_5ms": true,
+    "old_generations_100pct_drained": true,
+    "vram_leak_le_32mib": true,
+    "rollback_output_consistency_100pct": true,
+    "optimizer_steps_zero": true,
+    "core_and_xianmeng_immutable": true
+  },
+  "concurrency": 16,
+  "control_ops_total": 200,
+  "op_counts": {
+    "full_ok": 20,
+    "inc_ok": 130,
+    "fault_blocked": 30,
+    "fault_escaped": 0,
+    "rollback_ok": 20,
+    "ctrl_5xx": 0,
+    "ctrl_err": 0
+  },
+  "data_plane": {
+    "total_requests": 99,
+    "ok_requests": 99,
+    "http_5xx": 0,
+    "sse_truncated": 0,
+    "latency_p50_ms": 504.0963,
+    "latency_p95_ms": 1156.8145,
+    "latency_p99_ms": 1201.7849,
+    "by_kind": {
+      "sse_stream": 38,
+      "multimodal_vision": 24,
+      "cache_salt_terminal": 37
+    }
+  },
+  "control_plane_ms": {
+    "full_switch_p50": 0.0,
+    "full_switch_p99": 0.001,
+    "dkwp_switch_p50": 0.0,
+    "dkwp_switch_p99": 0.001,
+    "rollback_p50": 0.0,
+    "rollback_p99": 0.001,
+    "mean_cow_reuse_ratio": 0.9373
+  },
+  "memory_and_drain": {
+    "vram_baseline_mib": 4089,
+    "vram_peak_mib": 4181,
+    "vram_after_drain_mib": 3941,
+    "vram_drift_mib": -148,
+    "vram_samples_mib": [
+      4089,
+      4112,
+      4118,
+      4143,
+      4137,
+      3925,
+      3947,
+      3956,
+      4156,
+      4158,
+      4181
+    ],
+    "active_gen_id": 155,
+    "active_inflight": 0,
+    "ring_history_len": 16,
+    "metrics_has_dynareason": true
+  },
+  "rollback_output_consistency": 1.0,
+  "wall_seconds": 18.33
+}
