@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "dynareason_status": {
+    "enabled": true,
+    "active_gen_id": 1,
+    "active_experts": 27,
+    "active_kb_sha256": "74ed672c5109dca82c2e5e4ac4859186aa6c4193248660733d7ba829ce7cdd9b",
+    "validate_ok": true
+  },
+  "non_streaming_tool_calls": {
+    "finish_reason": "tool_calls",
+    "tool_call_count": 1,
+    "first_id": "call_orlm_10",
+    "first_name": "bash",
+    "first_args": {
+      "command": "find . -type f | sort"
+    }
+  },
+  "streaming_sse_tool_calls": {
+    "saw_done": true,
+    "finish_reason": "tool_calls",
+    "tool_call_count": 1,
+    "first_id": "call_orlm_11",
+    "first_name": "bash",
+    "first_args": {
+      "command": "find . -type f | sort"
+    }
+  },
+  "opencoder_multiturn_session": {
+    "session_id": "operator-01MA789FW18XKZGTX1E7STC6DV",
+    "orlm_chat_delta": 3,
+    "assistant_turns": 3,
+    "sequential_tool_rounds": 2,
+    "total_tool_uses": 2,
+    "tool_ids": [
+      "call_orlm_12",
+      "call_orlm_13"
+    ],
+    "final_reply": "<token>DR_ORLM_OK42</token>"
+  },
+  "elapsed_s": 2.074
+}
