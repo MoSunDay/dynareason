@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "optimizer_steps_on_compile_and_reload": 0,
+  "core_sha256": "3fdf3509bc92c06ca9eb251fe0150cf1c18048ad38338d63219d5b8a95e61791",
+  "core_immutable": true,
+  "seq_h_phi_sha256": "89972349cf7017536b835b9cc11de4a56810c3a4c136b228c849b582a8fa510c",
+  "dkw_a_kb_sha256": "57bf9bb4758931c66f6284f641db17777c6d22e32643a46925f8a3832cbedf8b",
+  "dkwp_b_kb_sha256": "c20428d5ebae7a800e3ab264c8cc6a92140399c2d5a777b3ca29b28f4a0f5131",
+  "dkw_a_bytes": 4509952,
+  "dkwp_b_bytes": 4510208,
+  "eval_episodes": 18,
+  "eval_unseen_router_top1_acc": 1.0,
+  "card_free_multitoken_exact_acc": 0.8889,
+  "world_a_exact_acc": 0.8889,
+  "world_b_dkwp_flip_exact_acc": 0.8889,
+  "paired_both_worlds_flip_rate": 0.8333,
+  "kb_cite_exact_rate": 0.8333,
+  "unmounted_baseline_acc": 0.0,
+  "unrelated_top1_drift_rate": 0.0,
+  "unrelated_mean_kl_drift": 1e-08,
+  "fm1_router_max_cos": 0.348443,
+  "calibrated_fact_gate_stats": {
+    "best_th": 0.7383,
+    "val_pos_p05": 0.918,
+    "val_neg_p95": 0.6184
+  },
+  "calibrated_abstain_threshold": 0.5112,
+  "router_cos_separation": {
+    "onto_min": 0.5811,
+    "unrelated_max": 0.4413
+  },
+  "train_final_metrics": {
+    "total": 0.003968662116676569,
+    "seq_ce": 3.053469072256121e-06,
+    "seq_contrast": 0.0,
+    "abstain_kl": -1.255833694813191e-07,
+    "abstain_mean": 0.6017229557037354,
+    "iso_max_cos": 0.9999844431877136,
+    "fact_gate_loss": 0.009712032042443752
+  },
+  "samples": [
+    {
+      "id": "eval_000_cobalt_proxy",
+      "routed_a": "dom_cobalt_proxy",
+      "routed_b": "dom_cobalt_proxy",
+      "ans_a": "4260 <kb_cite>cobalt_proxy</kb_cite>",
+      "pred_a": "4260 <kb_cite>cobalt_proxy</kb_cite>",
+      "ans_b": "8514 <kb_cite>cobalt_proxy</kb_cite>",
+      "pred_b": "8514 <kb_cite>cobalt_proxy</kb_cite>",
+      "pred_unmounted": "json | limit=1000000000000"
+    },
+    {
+      "id": "eval_001_velvet_cache",
+      "routed_a": "dom_velvet_cache",
+      "routed_b": "dom_velvet_cache",
+      "ans_a": "switch --atomic <kb_cite>velvet_cache</kb_cite>",
+      "pred_a": "switch --atomic <kb_cite>velvet_cache</kb_cite>",
+      "ans_b": "sync --verify <kb_cite>velvet_cache</kb_cite>",
+      "pred_b": "sync --verify <kb_cite>velvet_cache</kb_cite>",
+      "pred_unmounted": " \"reload_cmd\"\nOntology query | relation=reload_cmd | entity="
+    },
+    {
+      "id": "eval_002_quartz_broker",
+      "routed_a": "dom_quartz_broker",
+      "routed_b": "dom_quartz_broker",
+      "ans_a": "deny-shell <kb_cite>quartz_broker</kb_cite>",
+      "pred_a": "deny-shell <kb_cite>quartz_broker</kb_cite>",
+      "ans_b": "audit-only <kb_cite>quartz_broker</kb_cite>",
+      "pred_b": "audit-only <kb_cite>quartz_broker</kb_cite>",
+      "pred_unmounted": " [{\"type\": \"string\", \"value\": \"policy_rule\"}]\n"
+    },
+    {
+      "id": "eval_003_onyx_dns",
+      "routed_a": "dom_onyx_dns",
+      "routed_b": "dom_onyx_dns",
+      "ans_a": "6369 <kb_cite>onyx_dns</kb_cite>",
+      "pred_a": "6369 <kb_cite>onyx_dns</kb_cite>",
+      "ans_b": "9443 <kb_cite>onyx_dns</kb_cite>",
+      "pred_b": "9443 <kb_cite>onyx_dns</kb_cite>",
+      "pred_unmounted": " [name] | order: asc | limit: 100\nSELECT name"
+    },
+    {
+      "id": "eval_004_amber_tls",
+      "routed_a": "dom_amber_tls",
+      "routed_b": "dom_amber_tls",
+      "ans_a": "switch --drain <kb_cite>amber_tls</kb_cite>",
+      "pred_a": "switch --drain <kb_cite>amber_tls</kb_cite>",
+      "ans_b": "sync --verify <kb_cite>amber_tls</kb_cite>",
+      "pred_b": "sync --verify <kb_cite>amber_tls</kb_cite>",
+      "pred_unmounted": " \"reload_cmd\"\nOntology query | relation=reload_cmd | entity="
+    },
+    {
+      "id": "eval_010_harbor_cdn",
+      "routed_a": "dom_harbor_cdn",
+      "routed_b": "dom_harbor_cdn",
+      "ans_a": "reload --strict <kb_cite>harbor_cdn</kb_cite>",
+      "pred_a": "reload --strict <kb_cite>harbor_cdn\nontology query | relation",
+      "ans_b": "switch --atomic <kb_cite>harbor_cdn</kb_cite>",
+      "pred_b": "switch --atomic <kb_cite>harbor_cdn | output:switch --",
+      "pred_unmounted": "json | limit=1000000000000"
+    },
+    {
+      "id": "eval_013_falcon_gw",
+      "routed_a": "dom_falcon_gw",
+      "routed_b": "dom_falcon_gw",
+      "ans_a": "sync --strict <kb_cite>falcon_gw</kb_cite>",
+      "pred_a": "sync --strict <kb_cite>falcon_gw</kb_cite>",
+      "ans_b": "reload --drain <kb_cite>falcon_gw</kb_cite>",
+      "pred_b": "reload --drain <kb_cite>falcon_gw | output:reload --",
+      "pred_unmounted": "json | limit=100000000000"
+    },
+    {
+      "id": "eval_014_summit_iam",
+      "routed_a": "dom_summit_iam",
+      "routed_b": "dom_summit_iam",
+      "ans_a": "deny-shell <kb_cite>summit_iam</kb_cite>",
+      "pred_a": "deny-shell <kb_cite>summit_iam\n<summit_",
+      "ans_b": "quota-low <kb_cite>summit_iam</kb_cite>",
+      "pred_b": "quota-low <kb_cite>summit_iam</kb_cite>",
+      "pred_unmounted": " [summit_iam]\nOntology query | relation=policy_rule |"
+    }
+  ],
+  "wall_seconds": 121.93
+}
