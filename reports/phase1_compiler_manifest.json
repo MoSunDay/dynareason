@@ -1,0 +1,55 @@
+{
+  "schema_version": "dynareason-phase1-compiler-v1",
+  "compatible_core_sha256": "64721df8598ea611928c71e0f48f606dbc118ba12be64f63b8451ccc8ffde282",
+  "frozen_backbone_path": "/root/models/Qwen3.5-4B",
+  "hook_layers": [
+    28,
+    29,
+    30,
+    31
+  ],
+  "d_model": 2560,
+  "enc_dim": 2560,
+  "router_dim": 64,
+  "rank_rule": 8,
+  "fact_dim": 32,
+  "hidden_dim": 1024,
+  "abstain_threshold": 0.434,
+  "trainable_params": 17425685,
+  "backbone_param_estimate": 4659914048,
+  "trainable_param_ratio": 0.003739,
+  "h_phi_file": "h_phi_phase1.safetensors",
+  "h_phi_sha256": "7515ce01ea4e8a2951a9cd4a57c204bfae79025ee196ff0699a1a8dcb145f3ef",
+  "h_phi_file_sha256": "db4b8f6d9b572e09ffb05657335e02847c792dbd2117db62a980c8dc9454d1e9",
+  "hooks_file": "hooks_phase1.safetensors",
+  "hooks_file_sha256": "9679222327dfad01304ab399f10d80e35be65f85f894df671f78f31452e90417",
+  "train_summary": {
+    "mode": "hybrid_4term",
+    "seed": 20260502,
+    "steps": 200,
+    "num_episodes": 240,
+    "first_loss": 83.3457,
+    "last_loss": 0.2463,
+    "last_breakdown": {
+      "total": 0.009272,
+      "cf_loss": 0.002586,
+      "cf_flip_margin": 0.0,
+      "abstain_kl": 0.000318,
+      "abstain_mean": 0.997603,
+      "fact_loss": 0.0,
+      "fact_worst_margin": 0.0,
+      "iso_max_cos": 0.350449,
+      "cos_sep": 0.000562,
+      "r_sup": 0.471257
+    },
+    "calibration": {
+      "onto_min_layer_cos_p05": 0.7043,
+      "onto_min_layer_cos_min": 0.6407,
+      "abs_all_tok_cos_max": -0.0681,
+      "calibrated_abstain_threshold": 0.434
+    },
+    "peak_vram_mib": 4145.3,
+    "wall_seconds": 336.05,
+    "core_sha256_immutable": true
+  }
+}

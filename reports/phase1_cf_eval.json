@@ -1,0 +1,90 @@
+{
+  "schema_version": "dynareason-phase1-cf-eval-v1",
+  "all_gates_passed": true,
+  "gates": {
+    "core_sha256_immutable": true,
+    "trainable_param_budget_lt_8pct": true,
+    "unseen_cf_flip_ge_92pct": true,
+    "unrelated_shard_drift_le_0_5pct": true,
+    "base_bilingual_degradation_le_0_5pct": true,
+    "base_terminal_degradation_le_0_5pct": true,
+    "base_vision_degradation_le_0_5pct": true,
+    "sft_only_fake_mount_blocked": true,
+    "orlm_cuda_parity_passed": true
+  },
+  "core_sha256": "64721df8598ea611928c71e0f48f606dbc118ba12be64f63b8451ccc8ffde282",
+  "trainable_params": 17425685,
+  "trainable_param_ratio": 0.003739,
+  "abstain_threshold": 0.434,
+  "eval_seed": 20269901,
+  "unseen_cf_flip_rate": 0.9875,
+  "unseen_cf_passed": 79,
+  "unseen_cf_total": 80,
+  "unmounted_baseline_cf_flips": 0,
+  "by_category": {
+    "attr_numeric_flip": {
+      "passed": 20,
+      "total": 20,
+      "flip_rate": 1.0
+    },
+    "multihop_relation_flip": {
+      "passed": 19,
+      "total": 20,
+      "flip_rate": 0.95
+    },
+    "rule_prohibition_flip": {
+      "passed": 20,
+      "total": 20,
+      "flip_rate": 1.0
+    },
+    "soft_delete_tombstone": {
+      "passed": 20,
+      "total": 20,
+      "flip_rate": 1.0
+    }
+  },
+  "abstain_general_drift": {
+    "total": 20,
+    "top1_changed": 0,
+    "drift_rate": 0.0,
+    "mean_kl": 0.0,
+    "max_logit_abs": 0.0,
+    "mean_abstain_prob": 1.0
+  },
+  "base_suite_preservation": {
+    "bilingual_logic_v1": {
+      "total": 24,
+      "top1_changed": 0,
+      "drift_rate": 0.0,
+      "mean_kl": 1e-08,
+      "max_logit_abs": 0.0625,
+      "mean_abstain_prob": 0.99981
+    },
+    "terminal_agentic_v1": {
+      "total": 24,
+      "top1_changed": 0,
+      "drift_rate": 0.0,
+      "mean_kl": -1e-08,
+      "max_logit_abs": 0.0,
+      "mean_abstain_prob": 1.0
+    },
+    "multimodal_vision_v1": {
+      "total": 24,
+      "top1_changed": 0,
+      "drift_rate": 0.0,
+      "mean_kl": -2e-08,
+      "max_logit_abs": 0.0,
+      "mean_abstain_prob": 1.0
+    }
+  },
+  "orlm_cuda_parity": {
+    "ran": true,
+    "passed": true,
+    "max_abs": 0.0,
+    "dkw_bytes": 1032448,
+    "compiled_shards": 2,
+    "optimizer_steps": 0,
+    "orlm_stdout": ""
+  },
+  "wall_seconds": 50.72
+}

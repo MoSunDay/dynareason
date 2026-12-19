@@ -48,6 +48,18 @@ def hash_bilingual_text(text: str, *, dim: int = 64) -> torch.Tensor:
     return vec
 
 
+def _fold_vector(raw: torch.Tensor, dim: int) -> torch.Tensor:
+    flat = raw.detach().cpu().float().reshape(-1)
+    if flat.shape[0] == dim:
+        return flat
+    if flat.shape[0] < dim:
+        return F.pad(flat, (0, dim - flat.shape[0]))
+    rem = flat.shape[0] % dim
+    if rem:
+        flat = F.pad(flat, (0, dim - rem))
+    return flat.reshape(-1, dim).mean(dim=0)
+
+
 def _encode_text_dual_channel(
     text: str,
     *,
@@ -57,13 +69,23 @@ def _encode_text_dual_channel(
     sym_vec = hash_bilingual_text(text, dim=enc_dim)
     if embed_text_fn is None or not text.strip():
         return sym_vec
-    sem_raw = embed_text_fn(text).detach().cpu().float().reshape(-1)
-    if sem_raw.shape[0] < enc_dim:
-        sem = F.pad(sem_raw, (0, enc_dim - sem_raw.shape[0]))
-    else:
-        sem = sem_raw[:enc_dim]
-    sem = F.normalize(sem, dim=0, eps=1e-8)
-    return F.normalize(0.5 * sym_vec + 0.5 * sem, dim=0, eps=1e-8)
+    sem = F.normalize(_fold_vector(embed_text_fn(text), enc_dim), dim=0, eps=1e-8)
+    return F.normalize(0.15 * sym_vec + 0.85 * sem, dim=0, eps=1e-8)
+
+
+def _encode_key_dual_channel(
+    sym_label: str,
+    text: str,
+    *,
+    dim: int,
+    embed_text_fn: EmbedTextFn | None = None,
+    salt_map: Mapping[str, int] | None = None,
+) -> torch.Tensor:
+    sym = _symbol_tensor(sym_label, dim=dim, salt_map=salt_map)
+    if embed_text_fn is None or not text.strip():
+        return sym
+    sem = F.normalize(_fold_vector(embed_text_fn(text), dim), dim=0, eps=1e-8)
+    return F.normalize(0.25 * sym + 0.75 * sem, dim=0, eps=1e-8)
 
 
 def _encode_numeric_summary(shard: Mapping[str, Any], *, slots: int = 8) -> torch.Tensor:
@@ -140,8 +162,12 @@ def encode_shard_features(
         rel_list: list[torch.Tensor] = []
         obj_list: list[torch.Tensor] = []
         for tr in triples:
-            subj_list.append(_symbol_tensor(f"ent:{tr['subj']}", dim=fact_dim, salt_map=salt_map))
-            rel_list.append(_symbol_tensor(f"pred:{tr['pred']}", dim=fact_dim, salt_map=salt_map))
+            subj_list.append(
+                _encode_key_dual_channel(f"ent:{tr['subj']}", str(tr["subj"]), dim=fact_dim, embed_text_fn=embed_text_fn, salt_map=salt_map)
+            )
+            rel_list.append(
+                _encode_key_dual_channel(f"pred:{tr['pred']}", str(tr["pred"]), dim=fact_dim, embed_text_fn=embed_text_fn, salt_map=salt_map)
+            )
             obj_text = f"{tr.get('obj', '')} {tr.get('description', '')}".strip()
             obj_vec = _encode_text_dual_channel(obj_text, enc_dim=enc_dim, embed_text_fn=embed_text_fn)
             # Blend scalar numeric encoding if obj parses as a number
