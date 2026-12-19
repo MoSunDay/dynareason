@@ -1,0 +1,48 @@
+{
+  "train": {
+    "out_dir": "/root/dynareason/artifacts/core_v3/tokenizer",
+    "tokenizer_json": "/root/dynareason/artifacts/core_v3/tokenizer/tokenizer.json",
+    "tokenizer_sha256": "9cd9e741b671b522c72c5e3a16bc939ec5d510ee75a99f63cba3833bfb2e9e4d",
+    "target_vocab_size": 32768,
+    "actual_vocab_size": 32629,
+    "special_token_count": 36,
+    "reserved_vision_coord_tokens": 20,
+    "wall_seconds": 3.41
+  },
+  "bench": {
+    "ok": true,
+    "core_v3_vocab_size": 32629,
+    "qwen35_vocab_size": 248070,
+    "shell_json_ratio_v3_over_qwen35": 0.9773,
+    "domains": {
+      "zh_basic": {
+        "chars": 122,
+        "core_v3_tokens": 69,
+        "core_v3_chars_per_tok": 1.768,
+        "qwen35_tokens": 70,
+        "ratio_v3_over_qwen35": 0.9857
+      },
+      "en_basic": {
+        "chars": 266,
+        "core_v3_tokens": 53,
+        "core_v3_chars_per_tok": 5.019,
+        "qwen35_tokens": 52,
+        "ratio_v3_over_qwen35": 1.0192
+      },
+      "bash_shell": {
+        "chars": 312,
+        "core_v3_tokens": 114,
+        "core_v3_chars_per_tok": 2.737,
+        "qwen35_tokens": 112,
+        "ratio_v3_over_qwen35": 1.0179
+      },
+      "tool_json": {
+        "chars": 377,
+        "core_v3_tokens": 101,
+        "core_v3_chars_per_tok": 3.733,
+        "qwen35_tokens": 108,
+        "ratio_v3_over_qwen35": 0.9352
+      }
+    }
+  }
+}

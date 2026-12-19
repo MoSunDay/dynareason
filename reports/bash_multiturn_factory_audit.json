@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "num_shards": 3,
+  "total_records": 126,
+  "valid_records": 126,
+  "sandbox_pass_rate": 1.0,
+  "distinct_templates": 21,
+  "min_turns": 3,
+  "max_turns": 15,
+  "cross_shard_unique_ratio": 1.0,
+  "decontamination": {
+    "records_audited": 126,
+    "contaminated_records": 0,
+    "overlap_13gram_hits": 0,
+    "overlap_13gram_rate": 0.0,
+    "zero_leakage": true,
+    "eval_suites": {
+      "bilingual_logic_v1": 64,
+      "multimodal_vision_v1": 56,
+      "ontology_cf_v1": 64,
+      "terminal_agentic_v1": 64
+    }
+  },
+  "shards": [
+    {
+      "shard_id": 0,
+      "num_shards": 3,
+      "out_file": "/root/dynareason/artifacts/core_v3/bash_synth/shard_0.jsonl",
+      "total_records": 42,
+      "valid_records": 42,
+      "sandbox_pass_rate": 1.0,
+      "error_recovery_count": 36,
+      "min_turns": 3,
+      "max_turns": 15,
+      "templates_covered": 21,
+      "sha256": "8abf53ca0efe262d9c896f3676c1514d45ad978249e02f0b33685eff7e97e60a",
+      "wall_seconds": 3.52
+    },
+    {
+      "shard_id": 1,
+      "num_shards": 3,
+      "out_file": "/root/dynareason/artifacts/core_v3/bash_synth/shard_1.jsonl",
+      "total_records": 42,
+      "valid_records": 42,
+      "sandbox_pass_rate": 1.0,
+      "error_recovery_count": 36,
+      "min_turns": 3,
+      "max_turns": 15,
+      "templates_covered": 21,
+      "sha256": "70586509f6be4bf0be105ed238a3da14a49567b0970f066b008aa528000bd4da",
+      "wall_seconds": 3.63
+    },
+    {
+      "shard_id": 2,
+      "num_shards": 3,
+      "out_file": "/root/dynareason/artifacts/core_v3/bash_synth/shard_2.jsonl",
+      "total_records": 42,
+      "valid_records": 42,
+      "sandbox_pass_rate": 1.0,
+      "error_recovery_count": 36,
+      "min_turns": 3,
+      "max_turns": 15,
+      "templates_covered": 21,
+      "sha256": "a78ce2243e9673aff8eec0a82a44858fe63e2fea95341ffba4171f3a22f58a93",
+      "wall_seconds": 3.52
+    }
+  ],
+  "wall_seconds": 3.67
+}
