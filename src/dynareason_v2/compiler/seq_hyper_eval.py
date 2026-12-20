@@ -113,14 +113,20 @@ def run_seq_hyper_compiler_experiment(
     *,
     model_dir: Path | str = REPO_ROOT / "artifacts" / "core_v2" / "orlm_export",
     report_path: Path | str = REPO_ROOT / "reports" / "seq_hyper_compiler_eval.json",
+    hook_layers: Sequence[int] | None = None,
+    save_artifact_path: Path | str | None = None,
     steps: int = 240,
     lr: float = 4e-2,
     device: str = "cuda:0",
     seed: int = 20260803,
 ) -> dict[str, Any]:
-    """Train self-contextualized sequence H_phi on frozen Core-v2 and evaluate card-free .dkwp v2 flips."""
+    """Train self-contextualized sequence H_phi on frozen Core-v2/v3 and evaluate card-free .dkwp v2 flips."""
     t0 = time.monotonic()
-    ctx = load_frozen_core_v2_full(model_dir, device=device)
+    if hook_layers is None:
+        cfg_obj = json.loads((Path(model_dir) / "config.json").read_text(encoding="utf-8"))
+        nl = int(cfg_obj.get("text_config", cfg_obj).get("num_hidden_layers", 24))
+        hook_layers = tuple(range(nl - 4, nl))
+    ctx = load_frozen_core_v2_full(model_dir, hook_layers=hook_layers, device=device)
     tok, d_model, dev = ctx["tokenizer"], ctx["d_model"], ctx["device"]
     tokenize_fn = lambda s: tok.encode(s, add_special_tokens=False)
     router_dim, rank_rule, fact_dim, max_seq_steps = 256, 8, 128, 24
@@ -131,14 +137,20 @@ def run_seq_hyper_compiler_experiment(
         _, h_in, _ = precompute_top_layer_inputs(ctx, p_ids + list(val_ids[:-1]))
         return h_in[0, len(p_ids) - 1 : len(p_ids) - 1 + len(val_ids)].float()
 
+    probe_ids = tokenize_fn("Ontology query | relation=listen_port | entity=probe_svc | output:")
+    probe_x, _, probe_m = precompute_top_layer_inputs(ctx, probe_ids)
+    res_norm = float((probe_x.float() + probe_m.float()).norm(dim=-1).mean().item())
+    auto_val_scale = max(24.0, round(res_norm * 3.5, 1))
     h_phi = init_seq_hyper_compiler_params(
         d_model=d_model, router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim,
         num_hook_layers=num_hooks, max_seq_steps=max_seq_steps, seed=seed, device=dev,
     )
+    with torch.no_grad():
+        h_phi["seq_val_direct_scale"].fill_(auto_val_scale)
     hooks = [
         init_hook_layer_params(
             d_model, router_dim, fact_dim, seed=seed + 31 * hi,
-            init_gamma=(1.2 if hi == top_hi else 0.0),
+            init_gamma=(1.8 if hi == top_hi else 0.0),
             init_tau_router=14.0, init_tau_fact=56.0, init_bias_fact=-36.0, device=dev,
         )
         for hi in range(num_hooks)
@@ -148,7 +160,7 @@ def run_seq_hyper_compiler_experiment(
         for rk in ("rule_basis_gate", "rule_basis_up", "rule_basis_down", "seq_val_w2", "seq_step_k_subj"):
             h_phi[rk].zero_()
 
-    train_eps = build_seq_cf_episodes(split="train", seed=seed, train_count=220)
+    train_eps = build_seq_cf_episodes(split="train", seed=seed, train_count=360)
     eval_eps = build_seq_cf_episodes(split="eval", seed=seed)
     abs_train = build_unrelated_prompts(seed, count=48)
     abs_eval = build_unrelated_prompts(seed + 500, count=24)
@@ -170,15 +182,13 @@ def run_seq_hyper_compiler_experiment(
             base_logits, _ = forward_top_hook_logits(ctx, xx, hx, mx, top_hook, None, layer_idx=top_hi)
         abs_cache.append({"x": xx, "h": hx, "m": mx, "base_last": base_logits[:, -1, :].detach().cpu()})
 
-    tr_fit, tr_val = tr_cache[:176], tr_cache[176:]
+    tr_fit, tr_val = tr_cache[:288], tr_cache[288:]
     cal_stats = fit_whitened_projections_and_ridge(tr_fit, tr_val, abs_cache, h_phi, top_hook)
     calibrated_fact_th = cal_stats["best_th"]
 
     # Cross-fitted scalar tuning on held-out tr_val (44 unseen train entities -> zero gate-threshold overfitting!)
     train_params = [
         h_phi["seq_val_direct_scale"].requires_grad_(True),
-        top_hook["fact_query"]["log_tau"].requires_grad_(True),
-        top_hook["fact_query"]["bias"].requires_grad_(True),
         top_hook["gamma"].requires_grad_(True),
     ]
     opt = torch.optim.AdamW(train_params, lr=lr)
@@ -308,6 +318,19 @@ def run_seq_hyper_compiler_experiment(
         "samples": samples,
         "wall_seconds": round(time.monotonic() - t0, 2),
     }
+    if save_artifact_path is not None:
+        sp = Path(save_artifact_path)
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        _cpu = lambda obj: (
+            obj.detach().cpu() if isinstance(obj, torch.Tensor)
+            else ({k: _cpu(v) for k, v in obj.items()} if isinstance(obj, dict)
+                  else ([_cpu(v) for v in obj] if isinstance(obj, list) else obj))
+        )
+        torch.save({
+            "h_phi": _cpu(h_phi), "hooks": _cpu(hooks),
+            "hook_layers": list(ctx["hook_layers"]), "core_sha256": ctx["core_sha256"],
+            "abstain_threshold": float(abstain_th),
+        }, sp)
     rp = Path(report_path)
     rp.parent.mkdir(parents=True, exist_ok=True)
     rp.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

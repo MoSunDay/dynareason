@@ -173,7 +173,7 @@ def encode_seq_shard_features(
         subj_vecs, rel_vecs, prev_vecs, ctx_vecs, next_vecs = [zero_v], [zero_v], [zero_v], [zero_v], [zero_v]
         step_ids, is_bos, fact_mask_vals = [0], [True], [0]
 
-    sem_anchor = F.normalize(torch.stack(entity_sem_vecs, dim=0).mean(dim=0), dim=0, eps=1e-8) if entity_sem_vecs else _mean_token_embed(rule_summary, tokenize_fn, ew)
+    sem_anchor = F.normalize(ctx_vecs[0].float(), dim=0, eps=1e-8) if (use_ctx and ctx_vecs) else (F.normalize(torch.stack(entity_sem_vecs, dim=0).mean(dim=0), dim=0, eps=1e-8) if entity_sem_vecs else _mean_token_embed(rule_summary, tokenize_fn, ew))
     joined = " | ".join(text_chunks)
     return {
         "shard_id": shard_id,
@@ -237,7 +237,7 @@ def _compile_seq_tensors(
     eff_prev = torch.where(is_bos, h_phi["seq_bos_prev"].float().unsqueeze(0).expand_as(prev_v), prev_v)
     if bool(feats.get("use_ctx", False)):
         k_subj_raw = F.linear(ctx_v, h_phi["seq_ctx_proj"].float()) + 0.15 * h_phi["seq_step_k_subj"].float().index_select(0, step_ids)
-        k_rel_raw = F.linear(eff_prev, h_phi["seq_prev_proj"].float()) + 0.35 * F.linear(rel_v, h_phi["seq_rel_proj"].float())
+        k_rel_raw = F.linear(ctx_v, h_phi["seq_prev_proj"].float()) + 0.35 * F.linear(rel_v, h_phi["seq_rel_proj"].float())
     else:
         k_subj_raw = F.linear(eff_prev, h_phi["seq_prev_proj"].float()) + h_phi["seq_step_k_subj"].float().index_select(0, step_ids)
         k_rel_raw = F.linear(subj_v, h_phi["seq_subj_proj"].float()) + F.linear(rel_v, h_phi["seq_rel_proj"].float())
@@ -247,7 +247,7 @@ def _compile_seq_tensors(
         F.linear(torch.cat([next_v, eff_prev], dim=-1), h_phi["seq_val_w1"].float(), h_phi["seq_val_b1"].float())
         + h_phi["seq_step_v_emb"].float().index_select(0, step_ids)
     )
-    direct_scale = F.softplus(h_phi["seq_val_direct_scale"].float()).clamp(min=1.0, max=40.0)
+    direct_scale = F.softplus(h_phi["seq_val_direct_scale"].float()).clamp(min=1.0, max=8000.0)
     fact_v_obj = (direct_scale * next_v + F.linear(val_hid, h_phi["seq_val_w2"].float())) * fmask.float().unsqueeze(-1)
 
     target_dt = _WEIGHT_DTYPE_MAP[weight_dtype]

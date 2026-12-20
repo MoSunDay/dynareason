@@ -35,6 +35,7 @@ def init_svd_aligned_h_phi(
     fact_dim: int = 32,
     num_hook_layers: int = 4,
     hidden_dim: int = 512,
+    val_scale: float = 36.0,
     seed: int = 2026,
     device: torch.device | str = "cuda:0",
 ) -> dict[str, torch.Tensor]:
@@ -55,8 +56,8 @@ def init_svd_aligned_h_phi(
     w1[:half, :d_model] = basis
     w1[half : 2 * half, :d_model] = -basis
     w2 = torch.zeros((d_model, hidden_dim), dtype=torch.float32)
-    w2[:, :half] = basis.T * 36.0
-    w2[:, half : 2 * half] = -basis.T * 36.0
+    w2[:, :half] = basis.T * float(val_scale)
+    w2[:, half : 2 * half] = -basis.T * float(val_scale)
     h_phi["fact_val_w1"] = w1
     h_phi["fact_val_b1"] = torch.zeros(hidden_dim, dtype=torch.float32)
     h_phi["fact_val_w2"] = w2
@@ -69,6 +70,7 @@ def init_trainable_hooks(
     d_model: int,
     router_dim: int = 64,
     fact_dim: int = 32,
+    init_gamma: float = 0.85,
     seed: int = 2026,
     device: torch.device | str = "cuda:0",
 ) -> list[dict[str, Any]]:
@@ -77,7 +79,7 @@ def init_trainable_hooks(
     for hi, lid in enumerate(hook_layers):
         raw = init_hook_layer_params(
             d_model, router_dim, fact_dim, tier2_dim=16, seed=seed + lid * 13 + hi,
-            init_gamma=0.85, init_tau_router=10.0, init_tau_fact=10.0, init_bias_fact=-2.0,
+            init_gamma=float(init_gamma), init_tau_router=10.0, init_tau_fact=10.0, init_bias_fact=-2.0,
         )
         out.append({
             "router": {k: v.detach().to(device).requires_grad_(True) for k, v in raw["router"].items()},

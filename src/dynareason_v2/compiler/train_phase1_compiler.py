@@ -191,6 +191,8 @@ def train_phase1_compiler(
     top_k: int = 2,
     seed: int = 20260502,
     mode: str = "hybrid_4term",
+    init_gamma: float | None = 0.85,
+    auto_scale_val: bool = False,
     device: str = "cuda:0",
 ) -> dict[str, Any]:
     """Train H_phi + dynamic Ontology-MoE hooks with frozen Qwen3.5 backbone (core_sha256 immutable)."""
@@ -217,12 +219,25 @@ def train_phase1_compiler(
     )
     print(f"[phase1-train] Prefix cache ready ({len(cf_records)} CF + {len(abs_records)} Abstain) in {time.monotonic() - t0:.1f}s", flush=True)
 
+    eff_val_scale = 36.0
+    if auto_scale_val and cf_records:
+        with torch.no_grad():
+            _h = cf_records[0]["h_prefix"].to(device=dev, dtype=tail_ctx["dtype"])
+            _pos = torch.arange(_h.shape[1], device=dev).unsqueeze(0).unsqueeze(0).expand(3, -1, -1)
+            _pe = tail_ctx["rotary_emb"](_h, _pos)
+            for _il in range(tail_ctx["hook_start"], tail_ctx["num_layers"]):
+                _h = tail_ctx["tmodel"].layers[_il](_h, position_embeddings=_pe)
+                if isinstance(_h, tuple):
+                    _h = _h[0]
+            eff_val_scale = max(36.0, round(float(_h.float().norm(dim=-1).mean().item()) * 2.5, 1))
+    eff_gamma = 0.85 if init_gamma is None else float(init_gamma)
     h_phi = init_svd_aligned_h_phi(
         tail_ctx["embed_w_cpu"], d_model=d_model, router_dim=router_dim, rank_rule=rank_rule,
-        fact_dim=fact_dim, num_hook_layers=num_hook_layers, hidden_dim=hidden_dim, seed=seed, device=dev,
+        fact_dim=fact_dim, num_hook_layers=num_hook_layers, hidden_dim=hidden_dim,
+        val_scale=eff_val_scale, seed=seed, device=dev,
     )
     hooks = init_trainable_hooks(
-        tail_ctx["hook_layers"], d_model=d_model, router_dim=router_dim, fact_dim=fact_dim, seed=seed, device=dev
+        tail_ctx["hook_layers"], d_model=d_model, router_dim=router_dim, fact_dim=fact_dim, init_gamma=eff_gamma, seed=seed, device=dev
     )
     val_keys = {"fact_val_w1", "fact_val_b1", "fact_val_w2"}
     val_params = [h_phi[k] for k in sorted(val_keys)]

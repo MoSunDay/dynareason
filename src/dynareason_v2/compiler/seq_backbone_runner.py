@@ -247,4 +247,4 @@ def greedy_decode_card_free(
             nxt = int(logits[0, -1].argmax(dim=-1).item())
             gen.append(nxt)
             ids.append(nxt)
-    return gen, tok.decode(gen, skip_special_tokens=True), routed_sid
+    return gen, tok.decode(gen, skip_special_tokens=False), routed_sid
