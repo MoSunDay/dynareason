@@ -1,0 +1,395 @@
+{
+  "ok": true,
+  "tier": "fast",
+  "text_params": 346362560,
+  "checkpoint_path": "/root/dynareason/artifacts/core_v3/stage1_proto_350m/latest.pt",
+  "checkpoint_step": 9766,
+  "checkpoint_tokens_seen": 320012288,
+  "checkpoint_nan_steps": 0,
+  "checkpoint_state_sha256_prefix": "d00584148e42b63e",
+  "initial_val_ppl": 40133.6735,
+  "full_val_metrics": {
+    "val_chunks": 64,
+    "val_tokens_evaluated": 65536,
+    "val_loss": 2.454251,
+    "val_ppl": 11.6377
+  },
+  "basic_logic_20_acc": 0.7,
+  "basic_logic_20_passed": 14,
+  "basic_logic_20_total": 20,
+  "basic_logic_20_details": [
+    {
+      "id": "en_trans_1",
+      "passed": false,
+      "logp_good": -3.3105,
+      "logp_bad": -2.5084,
+      "margin": -0.8021
+    },
+    {
+      "id": "en_trans_2",
+      "passed": false,
+      "logp_good": -2.3097,
+      "logp_bad": -2.0789,
+      "margin": -0.2308
+    },
+    {
+      "id": "en_arith_1",
+      "passed": true,
+      "logp_good": -1.1674,
+      "logp_bad": -1.1915,
+      "margin": 0.0242
+    },
+    {
+      "id": "en_arith_2",
+      "passed": true,
+      "logp_good": -2.2198,
+      "logp_bad": -2.3452,
+      "margin": 0.1255
+    },
+    {
+      "id": "en_bool_1",
+      "passed": true,
+      "logp_good": -0.5381,
+      "logp_bad": -1.8751,
+      "margin": 1.337
+    },
+    {
+      "id": "en_bool_2",
+      "passed": true,
+      "logp_good": -4.4836,
+      "logp_bad": -5.3218,
+      "margin": 0.8382
+    },
+    {
+      "id": "en_code_1",
+      "passed": false,
+      "logp_good": -2.603,
+      "logp_bad": -2.5404,
+      "margin": -0.0626
+    },
+    {
+      "id": "en_code_2",
+      "passed": true,
+      "logp_good": -3.2044,
+      "logp_bad": -3.285,
+      "margin": 0.0806
+    },
+    {
+      "id": "en_set_1",
+      "passed": true,
+      "logp_good": -0.3261,
+      "logp_bad": -1.8364,
+      "margin": 1.5102
+    },
+    {
+      "id": "en_order_1",
+      "passed": true,
+      "logp_good": -0.7907,
+      "logp_bad": -1.126,
+      "margin": 0.3353
+    },
+    {
+      "id": "zh_trans_1",
+      "passed": true,
+      "logp_good": -4.294,
+      "logp_bad": -5.2814,
+      "margin": 0.9874
+    },
+    {
+      "id": "zh_trans_2",
+      "passed": true,
+      "logp_good": -1.76,
+      "logp_bad": -2.2879,
+      "margin": 0.528
+    },
+    {
+      "id": "zh_arith_1",
+      "passed": false,
+      "logp_good": -1.5086,
+      "logp_bad": -1.4547,
+      "margin": -0.0539
+    },
+    {
+      "id": "zh_arith_2",
+      "passed": false,
+      "logp_good": -4.1589,
+      "logp_bad": -3.9715,
+      "margin": -0.1874
+    },
+    {
+      "id": "zh_bool_1",
+      "passed": true,
+      "logp_good": -4.3112,
+      "logp_bad": -6.2576,
+      "margin": 1.9464
+    },
+    {
+      "id": "zh_bool_2",
+      "passed": true,
+      "logp_good": -3.4772,
+      "logp_bad": -4.4602,
+      "margin": 0.983
+    },
+    {
+      "id": "zh_ops_1",
+      "passed": true,
+      "logp_good": -2.1601,
+      "logp_bad": -2.6377,
+      "margin": 0.4776
+    },
+    {
+      "id": "zh_ops_2",
+      "passed": true,
+      "logp_good": -3.8493,
+      "logp_bad": -4.5953,
+      "margin": 0.746
+    },
+    {
+      "id": "zh_set_1",
+      "passed": true,
+      "logp_good": -2.4887,
+      "logp_bad": -3.518,
+      "margin": 1.0294
+    },
+    {
+      "id": "zh_order_1",
+      "passed": false,
+      "logp_good": -3.7233,
+      "logp_bad": -3.4202,
+      "margin": -0.3031
+    }
+  ],
+  "bash_json_gen_20_valid_rate": 0.95,
+  "bash_json_gen_20_valid": 19,
+  "bash_json_gen_20_total": 20,
+  "bash_json_gen_20_samples": [
+    {
+      "id": "bash_00",
+      "prompt": "检查当前目录文件并查看 app.conf 内容。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "ls -la logs/",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"ls -la logs/\"}}"
+    },
+    {
+      "id": "bash_01",
+      "prompt": "统计 logs/server.log 中 ERROR 出现的行数。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "ls -la logs/",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"ls -la logs/\"}}"
+    },
+    {
+      "id": "bash_02",
+      "prompt": "查看 conf/service.json 并找出监听端口。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "bash service.json",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"bash service.json\"}}"
+    },
+    {
+      "id": "bash_03",
+      "prompt": "运行 pytest 检查 tests/test_core.py 是否通过。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "ls -la logs/",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"ls -la logs/\"}}"
+    },
+    {
+      "id": "bash_04",
+      "prompt": "查看 nginx.conf 中 upstream 配置段。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "ls -la logs/",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"ls -la logs/\"}}"
+    },
+    {
+      "id": "bash_05",
+      "prompt": "查找 src 目录下所有 Python 文件列表。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "cat jobs.cron",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat jobs.cron\"}}"
+    },
+    {
+      "id": "bash_06",
+      "prompt": "读取 data/metrics.csv 的前 20 行内容。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "ls -la logs/",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"ls -la logs/\"}}"
+    },
+    {
+      "id": "bash_07",
+      "prompt": "检查 scripts/deploy.sh 是否有执行权限。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "ls -la current && test -e current/payload.txt",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"ls -la current && test -e current/payload.txt\"}}"
+    },
+    {
+      "id": "bash_08",
+      "prompt": "统计 report.jsonl 的总行数并输出最后 5 行。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "ls -la current && test -e current/payload.txt",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"ls -la current && test -e current/payload.txt\"}}"
+    },
+    {
+      "id": "bash_09",
+      "prompt": "检查 git status 与最近 3 条提交日志。",
+      "valid": true,
+      "name": "run_shell",
+      "command": "cat service.json",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat service.json\"}}"
+    },
+    {
+      "id": "bash_10",
+      "prompt": "Inspect conf/app.json and print its contents.",
+      "valid": false,
+      "reason": "no_json_object",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"python3 -c \\\"import json; d=json.load(open('service.json')); assert d['port']==8165; print('PORT_OK', d['port'])\\n                   "
+    },
+    {
+      "id": "bash_11",
+      "prompt": "Count lines matching WARN inside logs/worker.log.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "cat jobs.cron",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat jobs.cron\"}}"
+    },
+    {
+      "id": "bash_12",
+      "prompt": "List all files in the current workspace with sizes.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "cat jobs.cron",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat jobs.cron\"}}"
+    },
+    {
+      "id": "bash_13",
+      "prompt": "Check Python version and run unit tests under tests/.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "find . -maxdepth 2 -type f | sort",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"find . -maxdepth 2 -type f | sort\"}}"
+    },
+    {
+      "id": "bash_14",
+      "prompt": "Find all .json files under configs/ directory.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "git init -q && git -c user.name=bot -c user.email=bot@local add . && git -c user.name=bot -c user.email=bot@local commit -qm good",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"git init -q && git -c user.name=bot -c user.email=bot@local add . && git -c user.name=bot -c user.email=bot@local commit -qm good\"}}"
+    },
+    {
+      "id": "bash_15",
+      "prompt": "Read the last 30 lines of logs/access.log.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "cat raw.csv",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat raw.csv\"}}"
+    },
+    {
+      "id": "bash_16",
+      "prompt": "Check disk usage of the current directory.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "cat raw.csv",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat raw.csv\"}}"
+    },
+    {
+      "id": "bash_17",
+      "prompt": "Search for port 8081 inside conf/router.toml.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "cat nginx.conf",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat nginx.conf\"}}"
+    },
+    {
+      "id": "bash_18",
+      "prompt": "Show line numbers for scripts/check.py.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "python3 check.py",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"python3 check.py\"}}"
+    },
+    {
+      "id": "bash_19",
+      "prompt": "Verify JSON syntax of config/settings.json using python3.",
+      "valid": true,
+      "name": "run_shell",
+      "command": "printf 'def step(n): return n + 10\\n' > calc.py",
+      "raw": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"printf 'def step(n): return n + 10\\\\n' > calc.py\"}}"
+    }
+  ],
+  "qa_greedy_previews": {
+    "zh_http_404": "HTTP 404状态码是 HTTP 传输中用于保护数据在传输过程中的一种特殊状态码，它定义了HTTP请求的状态码。HTTP 404状态码是 HTTP 传输中用于保护数据的一种特殊状态码，它定义了HTTP请求的状态码。\n\nHTTP 404状态码是 HTTP",
+    "zh_logic_abc": "如果 A > B 且 B > C，那么 A、B、C 谁最大？",
+    "en_logic_abc": "If A < B and B < C, which is largest, the largest is **C**.\n\n### Example 1: A < B and C < A\n\n- **Construction**: A < B and C < A.\n- **Construction**: A < B and C < A.\n- **Construction**: A",
+    "en_bash_grep": "The Linux command grep is a command that does not have a specific command or command. It is a command that does not have a specific command or command. The Linux command is typically used to check the integrity of the command, and it is often used to check the integrity of the command.\n\nHere are some key points about",
+    "zh_bash_call": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat nginx.conf\"}}",
+    "en_bash_call": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"python3 -c \\\"import json; d=json.load(open('cfg.json')); d['port']=8394; open('cfg.json','w').write(json.dumps(d))\\\"\"}}"
+  },
+  "orlm_export": {
+    "export_dir": "/root/dynareason/artifacts/core_v3/stage1_proto_350m/orlm_export",
+    "core_sha256": "792cdbf06a68a5b11443b4bffec6a8c26cc078fc90d4ad41025be0875a3ce433",
+    "num_tensors": 214
+  },
+  "orlm_live_verify": {
+    "ok": true,
+    "tier": "fast",
+    "param_breakdown": {
+      "text_backbone_params": 346362560,
+      "native_hooks_params": 2229272,
+      "active_vision_params": 0,
+      "reserved_vision_params": 82482432,
+      "active_total_params": 348591832,
+      "total_with_reserved_vision_params": 431074264
+    },
+    "vram_estimate": {
+      "weights_bf16_gb": 0.649,
+      "fp8_kv_cache_gb": 0.125,
+      "gdn_state_gb": 0.0059,
+      "scratch_gb": 0.22,
+      "total_resident_gb": 1.0
+    },
+    "layer_parity": {
+      "L1": {
+        "cos_hidden": 0.9999996,
+        "max_abs_hidden": 0.016953
+      },
+      "L4": {
+        "cos_hidden": 0.9999998,
+        "max_abs_hidden": 0.021633
+      },
+      "L8": {
+        "cos_hidden": 0.9999994,
+        "max_abs_hidden": 0.041024
+      },
+      "L16": {
+        "cos_hidden": 0.9999989,
+        "max_abs_hidden": 1.09198
+      }
+    },
+    "min_layer_cos": 0.9999989,
+    "final_logits_cos": 0.9999992,
+    "bench": {
+      "decode_short_tok_s": 608.6,
+      "decode_ctx4096_tok_s": 550.71,
+      "orlm_weights_gb": 0.65,
+      "orlm_scratch_gb": 0.2,
+      "orlm_resident_with_32k_kv_gb": 0.981,
+      "vision_mm_cache_mb": 0
+    }
+  },
+  "gates": {
+    "external_weights_zero": true,
+    "zero_nan": true,
+    "val_ppl_converged_below_15": true,
+    "basic_logic_ge_70pct": true,
+    "bash_json_gen_ge_95pct": true,
+    "orlm_export_parity_and_bench_ok": true
+  },
+  "wall_seconds": 65.2
+}

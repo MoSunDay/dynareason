@@ -11,6 +11,7 @@ import torch
 from dynareason_v2.backbone.blocks import forward_gdn_token_mixer, init_gdn_layer_params
 from dynareason_v2.backbone.chunk_gdn import forward_gdn_token_mixer_chunked
 from dynareason_v2.backbone.core_v3_loop import make_core_v3_config
+from dynareason_v2.backbone.stage1_exit_eval import parse_single_turn_bash_json
 from dynareason_v2.backbone.stage1_pretrain_v3 import run_stage1_diloco_from_scratch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -67,3 +68,35 @@ def test_sealed_stage1_gpu_preflight_report_valid() -> None:
     rep = json.loads(rp.read_text(encoding="utf-8"))
     assert rep["ok"] is True and rep["external_weights_loaded"] is False and rep["nan_count"] == 0
     assert rep["final_val_ppl"] < rep["initial_val_ppl"] * 0.1
+
+
+def test_parse_single_turn_bash_json_valid_and_invalid() -> None:
+    good = '<think>check config</think>\n{"name": "run_shell", "arguments": {"command": "cat nginx.conf"}}'
+    res_good = parse_single_turn_bash_json(good)
+    assert res_good["valid"] is True and res_good["command"] == "cat nginx.conf"
+    bad = '<think></think>\n{"name": "wrong_tool", "arguments": {"command": ""}}'
+    assert parse_single_turn_bash_json(bad)["valid"] is False
+    assert parse_single_turn_bash_json("plain prose answer without json")["valid"] is False
+
+
+def test_sealed_stage1_curve_and_exit_eval_reports_pass_all_gates() -> None:
+    curve_p = REPO_ROOT / "reports" / "core_v3_fast_stage1_curve.json"
+    exit_p = REPO_ROOT / "reports" / "core_v3_fast_stage1_exit_eval.json"
+    manifest_p = REPO_ROOT / "reports" / "open_qwen_corpus_manifest.json"
+    for rp in (curve_p, exit_p, manifest_p):
+        assert rp.exists(), f"Missing {rp}"
+    curve = json.loads(curve_p.read_text(encoding="utf-8"))
+    assert curve["ok"] is True and curve["status"] == "completed"
+    assert curve["external_weights_loaded"] is False and curve["nan_steps"] == 0
+    assert curve["tokens_seen"] >= 320_000_000 and curve["latest_val_ppl"] < 15.0
+
+    ex = json.loads(exit_p.read_text(encoding="utf-8"))
+    assert ex["ok"] is True and all(ex["gates"].values())
+    assert ex["full_val_metrics"]["val_ppl"] < 15.0
+    assert ex["basic_logic_20_acc"] >= 0.70
+    assert ex["bash_json_gen_20_valid_rate"] >= 0.95
+    assert ex["orlm_live_verify"]["ok"] is True
+    assert ex["orlm_live_verify"]["min_layer_cos"] > 0.9999
+    assert ex["orlm_live_verify"]["final_logits_cos"] > 0.9999
+    assert ex["orlm_live_verify"]["bench"]["orlm_resident_with_32k_kv_gb"] <= 1.8
+    assert ex["orlm_live_verify"]["bench"]["decode_short_tok_s"] >= 550.0

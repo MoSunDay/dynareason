@@ -1,0 +1,436 @@
+{
+  "ok": true,
+  "status": "completed",
+  "run_mode": "node04_rtx2080ti_proto_from_scratch",
+  "external_weights_loaded": false,
+  "tier": "fast",
+  "text_params": 346362560,
+  "target_tokens": 320000000,
+  "tokens_seen": 320012288,
+  "step": 9766,
+  "total_steps": 9766,
+  "tokens_per_opt_step": 32768,
+  "avg_tokens_per_sec": 7008.6,
+  "peak_vram_gb": 15.272,
+  "nan_steps": 0,
+  "initial_val_ppl": 40133.6735,
+  "latest_val_ppl": 11.9422,
+  "checkpoint_path": "/root/dynareason/artifacts/core_v3/stage1_proto_350m/latest.pt",
+  "latest_samples": {
+    "zh_qa": "HTTP（超文本传输协议）是一种传输层协议，主要用于传输数据。404是HTTP的两种传输方式，它们的主要区别在于传输的格式和传输的格式。\n\n1",
+    "en_logic": "If A < B and B < C, which is largest, the largest is **C**.\n\n### Example 1: A < B and C < A\n\n- **Construction",
+    "bash_tool": "<think>\n\n</think>\n\n{\"name\": \"run_shell\", \"arguments\": {\"command\": \"cat app.py && cat check.py\"}}"
+  },
+  "curve": [
+    {
+      "step": 0,
+      "tokens_seen": 0,
+      "lr": 0.0,
+      "val_loss": 10.599971,
+      "val_ppl": 40133.6735,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 0.0
+    },
+    {
+      "step": 250,
+      "tokens_seen": 8192000,
+      "lr": 0.0001921,
+      "train_loss": 5.23363,
+      "val_loss": 5.46212,
+      "val_ppl": 235.5964,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 500,
+      "tokens_seen": 16384000,
+      "lr": 0.0003841,
+      "train_loss": 4.98075,
+      "val_loss": 4.546164,
+      "val_ppl": 94.2701,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 750,
+      "tokens_seen": 24576000,
+      "lr": 0.0005762,
+      "train_loss": 3.63373,
+      "val_loss": 4.084879,
+      "val_ppl": 59.4347,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 1000,
+      "tokens_seen": 32768000,
+      "lr": 0.0006,
+      "train_loss": 3.23048,
+      "val_loss": 3.699955,
+      "val_ppl": 40.4455,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 1250,
+      "tokens_seen": 40960000,
+      "lr": 0.0006,
+      "train_loss": 3.4715,
+      "val_loss": 3.45295,
+      "val_ppl": 31.5935,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 1500,
+      "tokens_seen": 49152000,
+      "lr": 0.0006,
+      "train_loss": 2.79279,
+      "val_loss": 3.338948,
+      "val_ppl": 28.1895,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 1750,
+      "tokens_seen": 57344000,
+      "lr": 0.0006,
+      "train_loss": 3.15578,
+      "val_loss": 3.222608,
+      "val_ppl": 25.0935,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 2000,
+      "tokens_seen": 65536000,
+      "lr": 0.0006,
+      "train_loss": 2.90537,
+      "val_loss": 3.183359,
+      "val_ppl": 24.1277,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 2250,
+      "tokens_seen": 73728000,
+      "lr": 0.0006,
+      "train_loss": 3.13942,
+      "val_loss": 3.079453,
+      "val_ppl": 21.7465,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 2500,
+      "tokens_seen": 81920000,
+      "lr": 0.0006,
+      "train_loss": 2.92349,
+      "val_loss": 3.038847,
+      "val_ppl": 20.8812,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 2750,
+      "tokens_seen": 90112000,
+      "lr": 0.0006,
+      "train_loss": 2.6176,
+      "val_loss": 2.99454,
+      "val_ppl": 19.9762,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 3000,
+      "tokens_seen": 98304000,
+      "lr": 0.0006,
+      "train_loss": 2.54846,
+      "val_loss": 2.970889,
+      "val_ppl": 19.5093,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 3250,
+      "tokens_seen": 106496000,
+      "lr": 0.0006,
+      "train_loss": 2.73569,
+      "val_loss": 2.94042,
+      "val_ppl": 18.9238,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 3500,
+      "tokens_seen": 114688000,
+      "lr": 0.0006,
+      "train_loss": 2.39897,
+      "val_loss": 2.916221,
+      "val_ppl": 18.4714,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 3750,
+      "tokens_seen": 122880000,
+      "lr": 0.0006,
+      "train_loss": 2.76044,
+      "val_loss": 2.898344,
+      "val_ppl": 18.1441,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 4000,
+      "tokens_seen": 131072000,
+      "lr": 0.0006,
+      "train_loss": 2.55992,
+      "val_loss": 2.888944,
+      "val_ppl": 17.9743,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 4250,
+      "tokens_seen": 139264000,
+      "lr": 0.0006,
+      "train_loss": 2.58562,
+      "val_loss": 2.857277,
+      "val_ppl": 17.414,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 4500,
+      "tokens_seen": 147456000,
+      "lr": 0.0006,
+      "train_loss": 2.60347,
+      "val_loss": 2.839491,
+      "val_ppl": 17.1071,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 4750,
+      "tokens_seen": 155648000,
+      "lr": 0.0006,
+      "train_loss": 2.19416,
+      "val_loss": 2.811949,
+      "val_ppl": 16.6423,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 5000,
+      "tokens_seen": 163840000,
+      "lr": 0.0006,
+      "train_loss": 2.68177,
+      "val_loss": 2.797005,
+      "val_ppl": 16.3955,
+      "basic_logic_pairwise_acc": 1.0,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 5250,
+      "tokens_seen": 172032000,
+      "lr": 0.0006,
+      "train_loss": 2.55623,
+      "val_loss": 2.772306,
+      "val_ppl": 15.9955,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 5500,
+      "tokens_seen": 180224000,
+      "lr": 0.0006,
+      "train_loss": 2.26791,
+      "val_loss": 2.77539,
+      "val_ppl": 16.0449,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 5750,
+      "tokens_seen": 188416000,
+      "lr": 0.0006,
+      "train_loss": 2.96013,
+      "val_loss": 2.747032,
+      "val_ppl": 15.5963,
+      "basic_logic_pairwise_acc": 1.0,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 6000,
+      "tokens_seen": 196608000,
+      "lr": 0.0006,
+      "train_loss": 2.09955,
+      "val_loss": 2.733813,
+      "val_ppl": 15.3915,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 6250,
+      "tokens_seen": 204800000,
+      "lr": 0.0006,
+      "train_loss": 2.66235,
+      "val_loss": 2.730226,
+      "val_ppl": 15.3364,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 6500,
+      "tokens_seen": 212992000,
+      "lr": 0.0006,
+      "train_loss": 2.80838,
+      "val_loss": 2.721327,
+      "val_ppl": 15.2005,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 6750,
+      "tokens_seen": 221184000,
+      "lr": 0.0006,
+      "train_loss": 2.379,
+      "val_loss": 2.707978,
+      "val_ppl": 14.9989,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 7000,
+      "tokens_seen": 229376000,
+      "lr": 0.0006,
+      "train_loss": 2.43642,
+      "val_loss": 2.69514,
+      "val_ppl": 14.8076,
+      "basic_logic_pairwise_acc": 1.0,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 7250,
+      "tokens_seen": 237568000,
+      "lr": 0.0006,
+      "train_loss": 2.70747,
+      "val_loss": 2.679965,
+      "val_ppl": 14.5846,
+      "basic_logic_pairwise_acc": 1.0,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 7500,
+      "tokens_seen": 245760000,
+      "lr": 0.0006,
+      "train_loss": 2.29018,
+      "val_loss": 2.671205,
+      "val_ppl": 14.4574,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 7750,
+      "tokens_seen": 253952000,
+      "lr": 0.0006,
+      "train_loss": 2.24994,
+      "val_loss": 2.675643,
+      "val_ppl": 14.5217,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 8000,
+      "tokens_seen": 262144000,
+      "lr": 0.0006,
+      "train_loss": 2.13818,
+      "val_loss": 2.683281,
+      "val_ppl": 14.633,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 8250,
+      "tokens_seen": 270336000,
+      "lr": 0.0006,
+      "train_loss": 2.42041,
+      "val_loss": 2.665343,
+      "val_ppl": 14.3729,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 8500,
+      "tokens_seen": 278528000,
+      "lr": 0.000576,
+      "train_loss": 2.27809,
+      "val_loss": 2.668932,
+      "val_ppl": 14.4246,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 8750,
+      "tokens_seen": 286720000,
+      "lr": 0.0004847,
+      "train_loss": 2.41227,
+      "val_loss": 2.639307,
+      "val_ppl": 14.0035,
+      "basic_logic_pairwise_acc": 1.0,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 9000,
+      "tokens_seen": 294912000,
+      "lr": 0.00035,
+      "train_loss": 2.33246,
+      "val_loss": 2.577261,
+      "val_ppl": 13.161,
+      "basic_logic_pairwise_acc": 0.5,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 9250,
+      "tokens_seen": 303104000,
+      "lr": 0.0002096,
+      "train_loss": 1.77491,
+      "val_loss": 2.528323,
+      "val_ppl": 12.5325,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 9500,
+      "tokens_seen": 311296000,
+      "lr": 0.0001031,
+      "train_loss": 2.07987,
+      "val_loss": 2.49629,
+      "val_ppl": 12.1374,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 9750,
+      "tokens_seen": 319488000,
+      "lr": 6.02e-05,
+      "train_loss": 1.70845,
+      "val_loss": 2.480849,
+      "val_ppl": 11.9514,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    },
+    {
+      "step": 9766,
+      "tokens_seen": 320012288,
+      "lr": 6e-05,
+      "train_loss": 2.06815,
+      "val_loss": 2.480078,
+      "val_ppl": 11.9422,
+      "basic_logic_pairwise_acc": 0.75,
+      "bash_json_valid_pref_rate": 1.0
+    }
+  ],
+  "wall_seconds": 45659.86
+}
