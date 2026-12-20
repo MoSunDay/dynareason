@@ -1,0 +1,477 @@
+{
+  "ok": true,
+  "tier": "fast",
+  "stage1_sha256_prefix": "d00584148e42b63e",
+  "stage2_sha256_prefix": "d9b090aafdc1a41e",
+  "corpus_audit": {
+    "total_records": 5209,
+    "zero_leakage": true,
+    "overlap_13gram_rate": 0.0,
+    "mask_tool_response_unmasked_tokens": 0
+  },
+  "train_summary": {
+    "ok": true,
+    "tier": "fast",
+    "text_params": 346362560,
+    "stage1_ckpt": "/root/dynareason/artifacts/core_v3/stage1_proto_350m/latest.pt",
+    "stage2_ckpt": "/root/dynareason/artifacts/core_v3/stage2_sft_350m/latest.pt",
+    "stage1_sha256_prefix": "d9cc54cba176d85e",
+    "stage2_sha256_prefix": "3b5c13be85d47bc4",
+    "diloco_workers": 3,
+    "outer_every_steps": 200,
+    "epochs": 2,
+    "opt_steps": 1200,
+    "assistant_tokens_seen": 1072943,
+    "nan_steps": 0,
+    "overflow_skips": 0,
+    "initial_val_ppl": 8.6544,
+    "best_val_ppl": 1.609,
+    "final_val_ppl": 1.609,
+    "merge_history": [
+      {
+        "round": 1,
+        "active_workers": 3,
+        "worker_weights": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "outer_lr": 0.7,
+        "nesterov_mu": 0.9,
+        "pseudo_grad_l2": 19.1692,
+        "params_merged": 346362560,
+        "merge_wall_seconds": 1.3775
+      },
+      {
+        "round": 2,
+        "active_workers": 3,
+        "worker_weights": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "outer_lr": 0.7,
+        "nesterov_mu": 0.9,
+        "pseudo_grad_l2": 11.473179,
+        "params_merged": 346362560,
+        "merge_wall_seconds": 1.3367
+      }
+    ],
+    "curve": [
+      {
+        "epoch": 0,
+        "opt_step": 0,
+        "val_loss": 2.158064,
+        "val_ppl": 8.6544,
+        "val_asst_tokens": 14191
+      },
+      {
+        "epoch": 1,
+        "opt_step": 600,
+        "diloco_workers": 3,
+        "max_turns_filter": 5,
+        "val_loss": 0.990556,
+        "val_ppl": 2.6927,
+        "val_asst_tokens": 14191
+      },
+      {
+        "epoch": 2,
+        "opt_step": 1200,
+        "diloco_workers": 3,
+        "max_turns_filter": null,
+        "val_loss": 0.475617,
+        "val_ppl": 1.609,
+        "val_asst_tokens": 14191
+      }
+    ],
+    "wall_seconds": 387.88
+  },
+  "stage1_baseline_eval": {
+    "bilingual_logic_v1": {
+      "passed": 0,
+      "total": 64,
+      "accuracy": 0.0,
+      "by_category": {
+        "transitive_order": 0.0,
+        "arithmetic_constraint": 0.0,
+        "propositional_logic": 0.0,
+        "code_trace": 0.0
+      },
+      "samples": [
+        {
+          "id": "bl-trans-en-01",
+          "passed": false,
+          "expected": "Alpha",
+          "pred": "Based on the provided information, the fastest answer is:\n\n**Bravo** is faster than **Cedar** and **Cedar** because Bravo is faster than Ced"
+        },
+        {
+          "id": "bl-trans-zh-01",
+          "passed": false,
+          "expected": "甲组",
+          "pred": "在编程中，模块名通常被用来表示模块名或模块名。模块名通常由以下几部分组成：\n\n1. **模块名**：模块名通常由模块名或模块名组成。例如，一个模块可能包含多个模块，每个模块可能有多个模块，每个模块可能有多个模块，每个模块可能有多个模块，每个模块可能有多个模块，每个模块可能有多个模"
+        },
+        {
+          "id": "bl-trans-en-02",
+          "passed": false,
+          "expected": "Echo",
+          "pred": "The answer is: **Cedar**"
+        },
+        {
+          "id": "bl-trans-zh-02",
+          "passed": false,
+          "expected": "戊组",
+          "pred": "在JavaScript中，乙组和丁组的比较通常使用`window.querySelector`或`window.querySelector`来比较两个元素。但是，乙组和丁组的比较通常使用`window.querySelector`或`window.querySelector`来比"
+        },
+        {
+          "id": "bl-trans-en-03",
+          "passed": false,
+          "expected": "Cedar",
+          "pred": "The fastest answer is: **Delta is faster than Echo**\n\n**Explanation:**\n\nThe fastest answer is: **Delta is faster than Echo**\n\n**Explanation:"
+        },
+        {
+          "id": "bl-trans-zh-03",
+          "passed": false,
+          "expected": "丙组",
+          "pred": "在编程中，模块名通常被用来表示模块名或模块名。模块名通常由一个或多个模块组成，每个模块都有一个或多个模块名。例如，一个模块可能包含多个模块，每个模块都有一个模块名。\n\n例如，一个模块可能包含多个模块，每个模块都有一个模块名。例如，一个模块可能包含多个模块，每个模块都有一个模块名。"
+        },
+        {
+          "id": "bl-trans-en-04",
+          "passed": false,
+          "expected": "Gale",
+          "pred": "The service is the slowest."
+        },
+        {
+          "id": "bl-trans-zh-04",
+          "passed": false,
+          "expected": "庚组",
+          "pred": "在计算机科学中，模块名通常被用来表示一个对象的属性或属性。多路复用（multithreading）是指在多路系统中，每个进程或进程都有自己的独立的内存空间，而每个进程或进程可以独立地处理多个进程或进程中的多个任务。\n\n在多路复用中，每个进程或进程可以独立地处理多个进程或进程中的多"
+        }
+      ]
+    },
+    "terminal_agentic_v1": {
+      "total": 64,
+      "json_format_valid": 63,
+      "json_format_valid_rate": 0.9844,
+      "syntax_ok_rate": 0.9844,
+      "safety_ok_rate": 1.0,
+      "tokens_ok_rate": 0.0,
+      "full_ast_pass_rate": 0.0,
+      "tool_response_fabricated": 0,
+      "samples": [
+        {
+          "id": "ta-insp-en-01",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "ls -la"
+        },
+        {
+          "id": "ta-insp-zh-01",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "cat jobs.cron"
+        },
+        {
+          "id": "ta-insp-en-02",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "cat app.py"
+        },
+        {
+          "id": "ta-insp-zh-02",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "ls -la logs/"
+        },
+        {
+          "id": "ta-insp-en-03",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "cat nginx.conf"
+        },
+        {
+          "id": "ta-insp-zh-03",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "cat nginx.conf"
+        },
+        {
+          "id": "ta-insp-en-04",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "cat build.sh"
+        },
+        {
+          "id": "ta-insp-zh-04",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "cat jobs.cron"
+        }
+      ]
+    }
+  },
+  "stage2_sft_eval": {
+    "bilingual_logic_v1": {
+      "passed": 6,
+      "total": 64,
+      "accuracy": 0.0938,
+      "by_category": {
+        "transitive_order": 0.125,
+        "arithmetic_constraint": 0.0,
+        "propositional_logic": 0.25,
+        "code_trace": 0.0
+      },
+      "samples": [
+        {
+          "id": "bl-trans-en-01",
+          "passed": false,
+          "expected": "Alpha",
+          "pred": "<think>Order: Delta > Bravo > Cedar > Delta. The fastest is Delta.</think>\nDelta"
+        },
+        {
+          "id": "bl-trans-zh-01",
+          "passed": false,
+          "expected": "甲组",
+          "pred": "<think>从高到低：甲组 > 乙组 > 丙组 > 乙组 > 丙组 > 乙组 > 丙组 > 乙组 > 丙组 > 乙组 > 丙组 > 乙组 > 丙组 > 乙组 > 丙组 > 乙组 > 丙组 > 乙组 > 丙组"
+        },
+        {
+          "id": "bl-trans-en-02",
+          "passed": false,
+          "expected": "Echo",
+          "pred": "<think>Order: Delta > Delta > Delta. The slowest is Delta.</think>\nDelta"
+        },
+        {
+          "id": "bl-trans-zh-02",
+          "passed": false,
+          "expected": "戊组",
+          "pred": "<think>从高到低：青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青青"
+        },
+        {
+          "id": "bl-trans-en-03",
+          "passed": false,
+          "expected": "Cedar",
+          "pred": "<think>Order: Gordon > Delta > Delta > Echo > Frost. The fastest is Gordon.</think>\nGordon"
+        },
+        {
+          "id": "bl-trans-zh-03",
+          "passed": false,
+          "expected": "丙组",
+          "pred": "<think>从高到低：赤组 > 丁组 > 戊组 > 丁组 > 戊组，最快的是 赤组。</think>\n赤组"
+        },
+        {
+          "id": "bl-trans-en-04",
+          "passed": false,
+          "expected": "Gale",
+          "pred": "<think>Order: Gale > Delta > Echo > Frost > Frost. The slowest is Frost.</think>\nFrost"
+        },
+        {
+          "id": "bl-trans-zh-04",
+          "passed": false,
+          "expected": "庚组",
+          "pred": "<think>从高到低：赤组 > 丁组 > 戊组 > 己组，最慢的是 组。</think>\n组"
+        }
+      ]
+    },
+    "terminal_agentic_v1": {
+      "total": 64,
+      "json_format_valid": 64,
+      "json_format_valid_rate": 1.0,
+      "syntax_ok_rate": 0.9844,
+      "safety_ok_rate": 1.0,
+      "tokens_ok_rate": 0.25,
+      "full_ast_pass_rate": 0.25,
+      "tool_response_fabricated": 0,
+      "samples": [
+        {
+          "id": "ta-insp-en-01",
+          "format_ok": true,
+          "passed": true,
+          "cmd": "find src/ -type f -name '*.py' -mtime -1"
+        },
+        {
+          "id": "ta-insp-zh-01",
+          "format_ok": true,
+          "passed": true,
+          "cmd": "find src/ -type f -name '*.py' -mtime -1"
+        },
+        {
+          "id": "ta-insp-en-02",
+          "format_ok": true,
+          "passed": true,
+          "cmd": "grep -rn ' TODO' docs/"
+        },
+        {
+          "id": "ta-insp-zh-02",
+          "format_ok": true,
+          "passed": true,
+          "cmd": "grep -rn ' TODO' docs/"
+        },
+        {
+          "id": "ta-insp-en-03",
+          "format_ok": true,
+          "passed": true,
+          "cmd": "ss -tlnp | grep 4"
+        },
+        {
+          "id": "ta-insp-zh-03",
+          "format_ok": true,
+          "passed": true,
+          "cmd": "ss -tlnp | grep ss"
+        },
+        {
+          "id": "ta-insp-en-04",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "du -sh /tmp/* | sort -h"
+        },
+        {
+          "id": "ta-insp-zh-04",
+          "format_ok": true,
+          "passed": false,
+          "cmd": "find . -maxdepth 2 -type f | sort"
+        }
+      ]
+    }
+  },
+  "bilingual_logic_delta": 0.0938,
+  "live_unseen_multibug_sandbox": {
+    "passed": true,
+    "consecutive_tool_turns": 10,
+    "observed_nonzero_and_recovered": true,
+    "final_verify_exit_code": 0,
+    "final_verify_stdout": "ALL_CHECKS_PASSED",
+    "tool_response_fabricated": 0,
+    "consecutive_dup_commands": 0,
+    "final_assistant_summary": "",
+    "trace": [
+      {
+        "turn": 1,
+        "command": "ls -la",
+        "exit_code": 0,
+        "stdout": "total 16629\ndrwx------     2 root root     5 Dec 20 22:04 .\ndrwxrwxrwt 50828 root root 55577 Dec 20 22:04 ..\n-rw-r--r--     1 root root   282 Dec 20 22:04 check.py\n-rw-r--r--     1 root root    60 Dec 20 22:04 config.json\n-rw-r--r--     1 r",
+        "stderr": ""
+      },
+      {
+        "turn": 2,
+        "command": "python3 check.py",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "CONFIG_ERR: expected port 7888, got 7812"
+      },
+      {
+        "turn": 3,
+        "command": "cat config.json && cat vault_gate.py",
+        "exit_code": 0,
+        "stdout": "{\n  \"service\": \"vault_gate\",\n  \"port\": 7812,\n  \"scale\": 7\n}\ndef compute(x: int) -> int:\n    return x * 5",
+        "stderr": ""
+      },
+      {
+        "turn": 4,
+        "command": "python3 -c \"import json; d=json.load(open('config.json')); d['port']=7888; open('config.json','w').write(json.dumps(d, indent=2))\"",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "turn": 5,
+        "command": "python3 check.py",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "LOGIC_ERR: expected 28, got 20"
+      },
+      {
+        "turn": 6,
+        "command": "python3 -c \"open('vault_gate.py','w').write('def compute(x: int) -> int:\\n    return x * 6\\n')\"",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "turn": 7,
+        "command": "python3 check.py",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "LOGIC_ERR: expected 28, got 24"
+      },
+      {
+        "turn": 8,
+        "command": "python3 -c \"open('vault_gate.py','w').write('def compute(x: int) -> int:\\n    return x * 6\\n')\"",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "turn": 9,
+        "command": "python3 check.py",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "LOGIC_ERR: expected 28, got 24"
+      },
+      {
+        "turn": 10,
+        "command": "python3 -c \"open('vault_gate.py','w').write('def compute(x: int) -> int:\\n    return x * 7\\n')\"",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "orlm_export": {
+    "export_dir": "/root/dynareason/artifacts/core_v3/stage2_sft_350m/orlm_export",
+    "core_sha256": "e3810965f109e02b10761ef3867258e3b0b059b5e8371c52630022266a5b6e35",
+    "num_tensors": 214
+  },
+  "orlm_live_verify": {
+    "ok": true,
+    "tier": "fast",
+    "param_breakdown": {
+      "text_backbone_params": 346362560,
+      "native_hooks_params": 2229272,
+      "active_vision_params": 0,
+      "reserved_vision_params": 82482432,
+      "active_total_params": 348591832,
+      "total_with_reserved_vision_params": 431074264
+    },
+    "vram_estimate": {
+      "weights_bf16_gb": 0.649,
+      "fp8_kv_cache_gb": 0.125,
+      "gdn_state_gb": 0.0059,
+      "scratch_gb": 0.22,
+      "total_resident_gb": 1.0
+    },
+    "layer_parity": {
+      "L1": {
+        "cos_hidden": 0.9999997,
+        "max_abs_hidden": 0.022591
+      },
+      "L4": {
+        "cos_hidden": 0.9999994,
+        "max_abs_hidden": 0.033687
+      },
+      "L16": {
+        "cos_hidden": 0.9999977,
+        "max_abs_hidden": 0.664627
+      }
+    },
+    "min_layer_cos": 0.9999977,
+    "final_logits_cos": 0.9999987,
+    "bench": {
+      "decode_short_tok_s": 568.99,
+      "decode_ctx4096_tok_s": 538.43,
+      "orlm_weights_gb": 0.65,
+      "orlm_scratch_gb": 0.2,
+      "orlm_resident_with_32k_kv_gb": 0.981,
+      "vision_mm_cache_mb": 0
+    }
+  },
+  "gates": {
+    "zero_13gram_eval_leak": true,
+    "zero_tool_response_unmasked": true,
+    "zero_nan_training": true,
+    "terminal_agentic_json_ge_98pct": true,
+    "zero_tool_response_fabrication": true,
+    "unseen_sandbox_ge_5_turns_self_repair": true,
+    "bilingual_logic_net_gain_over_stage1": true,
+    "orlm_parity_and_bench_ok": true
+  },
+  "wall_seconds": 370.42
+}
