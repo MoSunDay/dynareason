@@ -15,7 +15,7 @@ CompileShardFn = Callable[[Mapping[str, Any]], dict[str, Any]]
 
 def compute_router_max_cos(compiled_shards: Mapping[str, Mapping[str, Any]]) -> float:
     """Compute worst off-diagonal cosine similarity across compiled shard router keys (FM-1 audit)."""
-    keys = [entry["tensors"]["router_key"].float() for entry in compiled_shards.values()]
+    keys = [entry["tensors"]["router_key"].detach().cpu().float() for entry in compiled_shards.values()]
     if len(keys) < 2:
         return 0.0
     kmat = F.normalize(torch.stack(keys, dim=0), dim=-1, eps=1e-8)
