@@ -1,0 +1,313 @@
+{
+  "todo_id": "pt-01MA778P8EKR7ND95K0G1D4W62",
+  "milestone": "12-1",
+  "hardware": {
+    "host": "node04",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "node03_used": false
+  },
+  "orlm_vision_contract": {
+    "passed": true,
+    "expected_tensors": 129,
+    "actual_tensors": 129,
+    "missing_tensors": [],
+    "mismatched_tensors": [],
+    "total_params": 82482432,
+    "param_cap": 90000000,
+    "orlm_fp16_slab_mib": 157.52,
+    "orlm_vision_config": {
+      "depth": 10,
+      "hidden_size": 768,
+      "num_heads": 12,
+      "intermediate_size": 2816,
+      "out_hidden_size": 1024,
+      "patch_size": 16,
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
+      "in_channels": 3,
+      "num_position_embeddings": 2304
+    }
+  },
+  "orlm_zig_tests": {
+    "command": "/opt/zig/0.14.1/zig build test -Dcpu_only=true",
+    "passed": 54,
+    "total": 54
+  },
+  "rendered_1080p_e2e": {
+    "image_shape": [
+      1080,
+      1920,
+      3
+    ],
+    "num_tiles": 5,
+    "num_visual_tokens": 720,
+    "out_hidden_size": 1024,
+    "all_finite": true,
+    "mrope_total_len": 749,
+    "mrope_delta": -640
+  },
+  "latency_benchmarks": {
+    "1080p": {
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "num_tiles": 5,
+      "tile_kinds": [
+        "global",
+        "crop",
+        "crop",
+        "crop",
+        "crop"
+      ],
+      "num_visual_tokens": 720,
+      "median_ms": 20.337,
+      "min_ms": 20.253,
+      "p95_ms": 20.797,
+      "runs_ms": [
+        23.054,
+        20.797,
+        20.455,
+        20.306,
+        20.284,
+        20.337,
+        20.532,
+        20.349,
+        20.302,
+        20.258,
+        20.253,
+        20.311,
+        20.277,
+        20.344,
+        20.405
+      ],
+      "params": 82482432
+    },
+    "2k": {
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+      "resolution": [
+        2560,
+        1440
+      ],
+      "num_tiles": 5,
+      "tile_kinds": [
+        "global",
+        "crop",
+        "crop",
+        "crop",
+        "crop"
+      ],
+      "num_visual_tokens": 720,
+      "median_ms": 21.145,
+      "min_ms": 21.019,
+      "p95_ms": 21.184,
+      "runs_ms": [
+        21.162,
+        21.171,
+        21.074,
+        21.143,
+        21.118,
+        21.145,
+        21.184,
+        21.019,
+        21.07,
+        21.218
+      ],
+      "params": 82482432
+    },
+    "4k": {
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "num_tiles": 5,
+      "tile_kinds": [
+        "global",
+        "crop",
+        "crop",
+        "crop",
+        "crop"
+      ],
+      "num_visual_tokens": 720,
+      "median_ms": 23.556,
+      "min_ms": 23.455,
+      "p95_ms": 23.68,
+      "runs_ms": [
+        23.596,
+        23.651,
+        23.533,
+        23.555,
+        23.551,
+        23.508,
+        23.68,
+        23.755,
+        23.556,
+        23.455
+      ],
+      "params": 82482432
+    }
+  },
+  "frozen_eval_suite": {
+    "path": "eval_data/pc_screen_coord_v1.jsonl",
+    "count": 500,
+    "file_sha256": "180f4717f272cb25fd41a2257e28c5bffda7e31d5bcd47e96621c39f1fed2f88",
+    "file_bytes": 462930
+  },
+  "three_shard_factory": {
+    "shards": [
+      {
+        "shard_id": 0,
+        "num_shards": 3,
+        "count": 10000,
+        "dropped_dups": 6,
+        "rendered_pngs": 20,
+        "elapsed_sec": 15.777,
+        "samples_per_sec": 633.8,
+        "domain_counts": {
+          "web_app": 1210,
+          "electron_app": 1187,
+          "gtk_desktop": 1229,
+          "terminal": 1226,
+          "code_ide": 1237,
+          "browser": 1202,
+          "system_dialog": 1208,
+          "desktop_web": 370,
+          "desktop_os": 372,
+          "desktop_gtk": 199,
+          "desktop_ide": 383,
+          "desktop_term": 177
+        },
+        "category_counts": {
+          "standard_control": 2276,
+          "dense_small_icon": 2622,
+          "text_line_loc": 1697,
+          "multi_window_occlusion": 1682,
+          "cross_resolution_gen": 1723
+        },
+        "resolution_counts": {
+          "1920x1080": 3284,
+          "2560x1440": 3351,
+          "3840x2160": 3365
+        },
+        "source_counts": {
+          "procedural_pc_layout": 8499,
+          "screenspot_os_atlas_style": 1501
+        },
+        "shard_jsonl": "artifacts/core_v3/pc_ui_shards/shard_00.jsonl"
+      },
+      {
+        "shard_id": 1,
+        "num_shards": 3,
+        "count": 10000,
+        "dropped_dups": 12,
+        "rendered_pngs": 20,
+        "elapsed_sec": 14.682,
+        "samples_per_sec": 681.1,
+        "domain_counts": {
+          "gtk_desktop": 1221,
+          "terminal": 1231,
+          "desktop_web": 360,
+          "browser": 1238,
+          "system_dialog": 1209,
+          "web_app": 1192,
+          "electron_app": 1206,
+          "code_ide": 1215,
+          "desktop_os": 372,
+          "desktop_ide": 394,
+          "desktop_term": 168,
+          "desktop_gtk": 194
+        },
+        "category_counts": {
+          "dense_small_icon": 2669,
+          "text_line_loc": 1677,
+          "cross_resolution_gen": 1688,
+          "standard_control": 2253,
+          "multi_window_occlusion": 1713
+        },
+        "resolution_counts": {
+          "2560x1440": 3384,
+          "3840x2160": 3292,
+          "1920x1080": 3324
+        },
+        "source_counts": {
+          "procedural_pc_layout": 8512,
+          "screenspot_os_atlas_style": 1488
+        },
+        "shard_jsonl": "artifacts/core_v3/pc_ui_shards/shard_01.jsonl"
+      },
+      {
+        "shard_id": 2,
+        "num_shards": 3,
+        "count": 10000,
+        "dropped_dups": 11,
+        "rendered_pngs": 20,
+        "elapsed_sec": 16.543,
+        "samples_per_sec": 604.5,
+        "domain_counts": {
+          "code_ide": 1222,
+          "desktop_web": 366,
+          "system_dialog": 1209,
+          "web_app": 1247,
+          "electron_app": 1195,
+          "gtk_desktop": 1194,
+          "terminal": 1193,
+          "browser": 1219,
+          "desktop_term": 198,
+          "desktop_ide": 396,
+          "desktop_gtk": 183,
+          "desktop_os": 378
+        },
+        "category_counts": {
+          "text_line_loc": 1683,
+          "standard_control": 2271,
+          "cross_resolution_gen": 1697,
+          "dense_small_icon": 2626,
+          "multi_window_occlusion": 1723
+        },
+        "resolution_counts": {
+          "3840x2160": 3358,
+          "2560x1440": 3319,
+          "1920x1080": 3323
+        },
+        "source_counts": {
+          "procedural_pc_layout": 8479,
+          "screenspot_os_atlas_style": 1521
+        },
+        "shard_jsonl": "artifacts/core_v3/pc_ui_shards/shard_02.jsonl"
+      }
+    ],
+    "aggregate_samples": 30000,
+    "aggregate_samples_per_sec": 1919.4,
+    "projected_1m_minutes": 8.68,
+    "dedup_audit": {
+      "passed": true,
+      "eval_count": 500,
+      "total_train_samples": 30000,
+      "per_shard_counts": {
+        "shard_00.jsonl": 10000,
+        "shard_01.jsonl": 10000,
+        "shard_02.jsonl": 10000
+      },
+      "eval_scene_overlap": 0,
+      "eval_sample_overlap": 0,
+      "eval_inst_bbox_overlap": 0,
+      "inter_shard_sample_overlap": 0,
+      "eval_overlap_rate": 0.0
+    }
+  },
+  "gates": {
+    "anyres_params_le_90m": true,
+    "orlm_129_tensor_contract": true,
+    "orlm_zig_54_tests_pass": true,
+    "latency_1080p_lt_45ms": true,
+    "frozen_eval_500_balanced": true,
+    "zero_train_eval_overlap": true
+  },
+  "all_gates_passed": true,
+  "report_sha256": "b10fc3b8b49608b539ac1249f577098d35a36351c5231df503912084cda45a37"
+}
