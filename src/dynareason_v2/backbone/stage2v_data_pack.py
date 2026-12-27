@@ -72,7 +72,7 @@ def _sample_compositional_label(rng: random.Random, kind: str) -> str:
     return "配置任务"
 
 
-def generate_universal_ui_scene(*, shard_id: int, index: int, use_universal_labels: bool = True, all_resolutions: bool = False) -> dict[str, Any]:
+def generate_universal_ui_scene(*, shard_id: int, index: int, use_universal_labels: bool = True, all_resolutions: bool = False, force_occlusion: bool | None = None) -> dict[str, Any]:
     """Generate high-res PC UI scene with compositional universal labels (strictly 0% eval word/scene overlap)."""
     seed = derive_deterministic_seed("stage2v_ui_train_v2", shard_id, index)
     rng = random.Random(seed)
@@ -81,7 +81,7 @@ def generate_universal_ui_scene(*, shard_id: int, index: int, use_universal_labe
     w, h = res_pool[(shard_id + index) % len(res_pool)]
     theme = "dark" if (index + shard_id) % 2 == 0 else "light"
     dpi = DPI_SCALES[(index + shard_id) % len(DPI_SCALES)]
-    occ = (dom == "system_dialog") or (index % 4 == 0)
+    occ = ((dom == "system_dialog") or (index % 4 == 0)) if force_occlusion is None else bool(force_occlusion)
     scene = generate_pc_ui_scene(domain=dom, width=w, height=h, theme=theme, dpi_scale=dpi, seed=seed, split=f"train_shard_{shard_id}", force_occlusion=occ)
     if use_universal_labels:
         for wg in scene["widgets"]:

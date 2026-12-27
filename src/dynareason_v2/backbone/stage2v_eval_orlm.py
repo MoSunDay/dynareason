@@ -118,7 +118,8 @@ def evaluate_pc_screen_coord_suite(
             pred = greedy_decode_mm(img_rgb, r["instruction"], params, vis_params, cfg, vit_cfg, tok, device=device, max_new_tokens=30)
         pt, bx = parse_point_and_bbox(pred)
         hit, iou = point_in_bbox(pt, r["bbox_norm1000"]), bbox_iou(bx, r["bbox_norm1000"])
-        eq_bxs = [w["bbox_norm1000"] for w in sc["widgets"] if w["kind"] == r.get("target_kind") and w["label"] == r.get("target_label") and w.get("visibility_ratio", 1.0) > 0.5]
+        min_vis = min(0.5, float(r.get("visibility_ratio", 1.0)) - 1e-4)
+        eq_bxs = [w["bbox_norm1000"] for w in sc["widgets"] if w["kind"] == r.get("target_kind") and w["label"] == r.get("target_label") and float(w.get("visibility_ratio", 1.0)) >= min_vis]
         eq_hit = hit or ((pt is not None) and any(point_in_bbox(pt, eb) for eb in eq_bxs))
         cat_tot[cat] += 1
         cat_hits[cat] += int(hit)

@@ -38,6 +38,7 @@ def init_gui_actor_pointer_params(ptr_cfg: Mapping[str, int], *, seed: int = 42,
     return {
         "rgb_c1_w": w((48, 3, 3, 3), 0.08), "rgb_c1_b": z((48,)), "rgb_c2_w": w((96, 48, 3, 3), 0.05), "rgb_c2_b": z((96,)),
         "rgb_c3_w": w((hd, 96, 3, 3), 0.04), "rgb_c3_b": z((hd,)), "rgb_down_w": w((d, hd, 3, 3), 0.03), "rgb_down_b": z((d,)),
+        "lc_c1_w": w((32, 6, 5, 5), 0.04), "lc_c1_b": z((32,)), "lc_c2_w": w((64, 32, 3, 3), 0.04), "lc_c2_b": z((64,)), "lc_c3_w": w((hd, 64, 3, 3), 0.04), "lc_c3_b": z((hd,)), "lc_o_w": z((hd, hd, 3, 3)), "lc_o_b": z((hd,)),
         "v16_w": w((d, vd)), "v16_b": z((d,)), "r16_w": w((ld, vd), 0.01), "r16_b": z((ld,)), "pos_w": w((d, 12)), "pos_b": z((d,)),
         "conv1_w": w((d, d, 3, 5), 0.03), "conv1_b": z((d,)), "conv2_w": w((d, d, 3, 5), 0.03), "conv2_b": z((d,)), "conv3_w": w((d, d, 3, 3), 0.03), "conv3_b": z((d,)),
         "q_in_w": w((d, ld)), "q_in_b": z((d,)), "q_c_w": w((d, ld)), "q_c_b": z((d,)), "q_cpos_w": w((d, 8)), "q_cpos_b": z((d,)),
@@ -46,7 +47,7 @@ def init_gui_actor_pointer_params(ptr_cfg: Mapping[str, int], *, seed: int = 42,
         "vx_q_w": w((d, d)), "vx_k_w": w((d, d)), "vx_v_w": w((d, d)), "vx_o_w": w((d, d)), "vx_mlp1_w": w((d * 2, d)), "vx_mlp1_b": z((d * 2,)), "vx_mlp2_w": w((d, d * 2)), "vx_mlp2_b": z((d,)),
         "hi_fuse_w": w((hd, d + hd + 12, 1, 1), 0.04), "hi_fuse_b": z((hd,)), "mk_w": w((hd, hd)), "mq_w": w((hd, d)), "mqp_w": w((hd, d)),
         "hm_c1_w": w((96, hd + 3 * nh + 5, 3, 5), 0.03), "hm_c1_b": z((96,)), "hm_c2_w": w((96, 96, 3, 5), 0.03), "hm_c2_b": z((96,)), "hm_c3_w": w((96, 96, 3, 3), 0.03), "hm_c3_b": z((96,)),
-        "ct_pos_w": w((96, 4), 0.02), "ct_qkv_w": w((288, 96), 0.02), "ct_o_w": z((96, 96)), "ct_o_b": z((96,)), "hm_out_w": w((5, 96, 1, 1), 0.02), "hm_out_b": z((5,)),
+        "row_c_w": z((96, 192, 1, 1)), "row_c_b": z((96,)), "ct_pos_w": w((96, 4), 0.02), "ct_qkv_w": w((288, 96), 0.02), "ct_o_w": z((96, 96)), "ct_o_b": z((96,)), "hm_out_w": w((5, 96, 1, 1), 0.02), "hm_out_b": z((5,)),
         "act_w": w((na, d)), "act_b": z((na,)),
     }
 
@@ -155,11 +156,9 @@ def forward_gui_actor_pointer(
     crop_tiles = {t["tile_id"]: t for t in tiles if t["kind"] == "crop"}
     if crop_tiles:
         (th, tw), (tids_g, b_chw) = next((k, v) for k, v in grp.items() if any(tid in crop_tiles for tid in v[0]))
-        k_idx = [i for i, tid in enumerate(tids_g) if tid in crop_tiles]
-        b_chw, sel_meta = b_chw[k_idx], [crop_tiles[tids_g[i]] for i in k_idx]
+        k_idx = [i for i, tid in enumerate(tids_g) if tid in crop_tiles]; b_chw, sel_meta = b_chw[k_idx], [crop_tiles[tids_g[i]] for i in k_idx]
     else:
-        (th, tw), (tids_g, b_chw) = next(iter(grp.items()))
-        sel_meta = [next(t for t in tiles if t["tile_id"] == tid) for tid in tids_g]
+        (th, tw), (tids_g, b_chw) = next(iter(grp.items())); sel_meta = [next(t for t in tiles if t["tile_id"] == tid) for tid in tids_g]
     gh, gw, n_t = th // ps, tw // ps, len(sel_meta)
     hh, hw = gh * 2, gw * 2  # 44x80 per crop tile -> 88x160 full-screen resolution!
     with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.float16, enabled=(device.type == "cuda")):
@@ -169,8 +168,10 @@ def forward_gui_actor_pointer(
     rgb_f = F.gelu(F.conv2d(b_chw.float(), ptr_params["rgb_c1_w"], ptr_params["rgb_c1_b"], stride=2, padding=1))
     rgb_f = F.gelu(F.conv2d(rgb_f, ptr_params["rgb_c2_w"], ptr_params["rgb_c2_b"], stride=2, padding=1))
     rgb_hi = F.gelu(F.conv2d(rgb_f, ptr_params["rgb_c3_w"], ptr_params["rgb_c3_b"], stride=2, padding=1))
-    if rgb_hi.shape[2:] != (hh, hw):
-        rgb_hi = F.interpolate(rgb_hi, size=(hh, hw), mode="bilinear", align_corners=False)
+    if rgb_hi.shape[2:] != (hh, hw): rgb_hi = F.interpolate(rgb_hi, size=(hh, hw), mode="bilinear", align_corners=False)
+    if "lc_c1_w" in ptr_params:
+        xf = b_chw.float(); lf = F.max_pool2d(F.gelu(F.conv2d(F.gelu(F.conv2d(F.gelu(F.conv2d(torch.cat([xf, (xf - F.avg_pool2d(xf, 15, stride=1, padding=7)).abs()], dim=1), ptr_params["lc_c1_w"], ptr_params["lc_c1_b"], stride=2, padding=2)), ptr_params["lc_c2_w"], ptr_params["lc_c2_b"], stride=2, padding=1)), ptr_params["lc_c3_w"], ptr_params["lc_c3_b"], padding=1)), 2)
+        rgb_hi = rgb_hi + F.conv2d(lf if lf.shape[2:] == (hh, hw) else F.interpolate(lf, size=(hh, hw), mode="bilinear", align_corners=False), ptr_params["lc_o_w"], ptr_params["lc_o_b"], padding=1)
     rgb_lo = F.gelu(F.conv2d(rgb_hi, ptr_params["rgb_down_w"], ptr_params["rgb_down_b"], stride=2, padding=1)).permute(0, 2, 3, 1)
     coords_lo = torch.stack([_raster_coords(gh, gw, tm["norm_bbox"], device) for tm in sel_meta], dim=0)
     coords_hi = torch.stack([_raster_coords(hh, hw, tm["norm_bbox"], device) for tm in sel_meta], dim=0)
@@ -199,8 +200,7 @@ def forward_gui_actor_pointer(
     pos_hi = _pos_features_2d(coords_hi).permute(0, 3, 1, 2).unsqueeze(0).expand(qn, -1, -1, -1, -1).reshape(qn * n_t, 12, hh, hw)
     v_hi = F.gelu(F.conv2d(torch.cat([vq_up, rgb_rep, pos_hi], dim=1), ptr_params["hi_fuse_w"], ptr_params["hi_fuse_b"]))  # [qn*n_t, 128, hh, hw]
     # Learned 8-head explicit query-token & holistic-query bilinear match maps directly at 44x80!
-    hd_m = v_hi.shape[1]
-    dh_m = hd_m // nh
+    hd_m = v_hi.shape[1]; dh_m = hd_m // nh
     k_m = F.linear(v_hi.permute(0, 2, 3, 1), ptr_params["mk_w"]).view(qn, n_t * hh * hw, nh, dh_m)
     q_m = F.linear(q, ptr_params["mq_w"]).view(qn, q.shape[1], nh, dh_m)
     q_mean = (q * qm.unsqueeze(-1)).sum(1) / qm.sum(1, keepdim=True).clamp(min=1.0)
@@ -226,20 +226,24 @@ def forward_gui_actor_pointer(
     hm = F.gelu(F.conv2d(torch.cat([v_hi, sim_24, r5_hi], dim=1), ptr_params["hm_c1_w"], ptr_params["hm_c1_b"], padding=(1, 2)))
     hm = hm + F.gelu(F.conv2d(hm, ptr_params["hm_c2_w"], ptr_params["hm_c2_b"], padding=(1, 2)))
     hm = hm + F.gelu(F.conv2d(hm, ptr_params["hm_c3_w"], ptr_params["hm_c3_b"], padding=(1, 1)))
+    if "row_c_w" in ptr_params:
+        hm = hm + F.conv2d(torch.cat([hm.amax(dim=3, keepdim=True), hm.mean(dim=3, keepdim=True)], dim=1), ptr_params["row_c_w"], ptr_params["row_c_b"])
     if "ct_qkv_w" in ptr_params:
         tc = coords_hi.mean(dim=(1, 2))
         tp = F.linear(torch.cat([tc, tc * 2.0 - 1.0], dim=-1), ptr_params["ct_pos_w"]).unsqueeze(0)
         tm_qkv = F.linear(hm.amax(dim=(2, 3)).view(qn, n_t, 96) + tp, ptr_params["ct_qkv_w"]).chunk(3, dim=-1)
         hm = hm + F.linear(_mha(tm_qkv[0], tm_qkv[1], tm_qkv[2], 4), ptr_params["ct_o_w"], ptr_params["ct_o_b"]).view(qn * n_t, 96, 1, 1)
     hm_5 = F.conv2d(hm, ptr_params["hm_out_w"], ptr_params["hm_out_b"]).view(qn, n_t, 5, hh, hw)
-    logits_4hw = hm_5[:, :, 0]
-    off_4hw = 0.025 * torch.tanh(hm_5[:, :, 1:3].permute(0, 1, 3, 4, 2))
-    wh_4hw = torch.sigmoid(hm_5[:, :, 3:5].permute(0, 1, 3, 4, 2))
-    pts_4hw = (coords_hi.unsqueeze(0) + off_4hw).clamp(0.0, 1.0)
-    logits = logits_4hw.reshape(qn, -1)
-    probs = F.softmax(logits, dim=-1)
+    logits_4hw, off_4hw = hm_5[:, :, 0], 0.025 * torch.tanh(hm_5[:, :, 1:3].permute(0, 1, 3, 4, 2))
+    wh_4hw, pts_4hw = torch.sigmoid(hm_5[:, :, 3:5].permute(0, 1, 3, 4, 2)), (coords_hi.unsqueeze(0) + off_4hw).clamp(0.0, 1.0)
+    logits = logits_4hw.reshape(qn, -1); probs = F.softmax(logits, dim=-1)
     pt_pred, wh_pred = _peak_local_decode(logits_4hw, pts_4hw, wh_4hw) if use_peak_local_decode else (torch.einsum("qn,qnd->qd", probs, pts_4hw.reshape(qn, -1, 2)), torch.einsum("qn,qnd->qd", probs, wh_4hw.reshape(qn, -1, 2)))
-    return {"logits": logits, "coords": coords_hi.reshape(-1, 2), "pt_pred": pt_pred, "wh_pred": wh_pred, "act_logits": F.linear(q_mean, ptr_params["act_w"], ptr_params["act_b"])}
+    res = {"logits": logits, "logits_4hw": logits_4hw, "pts_4hw": pts_4hw, "wh_4hw": wh_4hw, "coords": coords_hi.reshape(-1, 2), "pt_pred": pt_pred, "wh_pred": wh_pred, "act_logits": F.linear(q_mean, ptr_params["act_w"], ptr_params["act_b"]), "h_bpe": h_bpe, "mb": mb, "h_chr": h_chr, "mc_m": mc_m, "q_mean": q_mean}
+    if use_peak_local_decode and "gl_ic1_w" in ptr_params:
+        from .gui_actor_glimpse import forward_foveated_glimpse
+        gl = forward_foveated_glimpse(image_rgb, res, ptr_params, vis_params, vit_cfg, device)
+        res["pt_pred"], res["wh_pred"], res["glimpse"] = gl["pt_pred"], gl["wh_pred"], gl
+    return res
 
 def predict_pc_screen_coord_pointer(
     image_rgb: np.ndarray, instruction: str, llm_params: Mapping[str, Any], vis_params: Mapping[str, torch.Tensor],

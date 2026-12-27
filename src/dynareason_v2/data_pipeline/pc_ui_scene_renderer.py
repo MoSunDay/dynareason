@@ -10,6 +10,8 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from .pc_ui_icon_glyphs import draw_pc_icon_glyph
+
 UI_DOMAINS: tuple[str, ...] = (
     "web_app", "electron_app", "gtk_desktop", "terminal", "code_ide", "browser", "system_dialog",
 )
@@ -289,27 +291,7 @@ def _load_font(size: int, mono: bool = False) -> ImageFont.FreeTypeFont | ImageF
 
 
 def _draw_icon_glyph(draw: ImageDraw.ImageDraw, box: Sequence[int], glyph: str, color: tuple[int, int, int]) -> None:
-    x1, y1, x2, y2 = (int(v) for v in box)
-    cx, cy, r = (x1 + x2) // 2, (y1 + y2) // 2, max(3, min(x2 - x1, y2 - y1) // 3)
-    if glyph == "close":
-        draw.line([(x1 + 4, y1 + 4), (x2 - 4, y2 - 4)], fill=color, width=2)
-        draw.line([(x1 + 4, y2 - 4), (x2 - 4, y1 + 4)], fill=color, width=2)
-    elif glyph in ("add", "zoom_in"):
-        draw.line([(cx, y1 + 3), (cx, y2 - 3)], fill=color, width=2)
-        draw.line([(x1 + 3, cy), (x2 - 3, cy)], fill=color, width=2)
-    elif glyph in ("minimize", "zoom_out"):
-        draw.line([(x1 + 3, cy), (x2 - 3, cy)], fill=color, width=2)
-    elif glyph in ("maximize", "split"):
-        draw.rectangle([x1 + 4, y1 + 4, x2 - 4, y2 - 4], outline=color, width=2)
-    elif glyph in ("play", "next"):
-        draw.polygon([(x1 + 4, y1 + 3), (x2 - 3, cy), (x1 + 4, y2 - 3)], fill=color)
-    elif glyph == "back":
-        draw.polygon([(x2 - 4, y1 + 3), (x1 + 3, cy), (x2 - 4, y2 - 3)], fill=color)
-    elif glyph in ("search", "refresh", "settings", "clock"):
-        draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=color, width=2)
-    else:
-        draw.rectangle([cx - r, cy - r, cx + r, cy + r], outline=color, width=1)
-        draw.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=color)
+    draw_pc_icon_glyph(draw, box, glyph, color)
 
 
 def render_scene_to_image(scene: Mapping[str, Any]) -> Image.Image:
