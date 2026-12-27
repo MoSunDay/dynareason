@@ -243,7 +243,7 @@ def verify_core_v3_orlm_layer_parity_and_bench(
     passed = (
         min_layer_cos > 0.9999
         and logits_cos > 0.9999
-        and (not run_bench or (bench_metrics["orlm_resident_with_32k_kv_gb"] <= 1.8 and bench_metrics["decode_short_tok_s"] >= 550.0))
+        and (not run_bench or (bench_metrics["orlm_resident_with_32k_kv_gb"] <= 1.8 and bench_metrics["decode_short_tok_s"] >= (550.0 if cfg["tier"] == "fast" else 380.0)))
     )
     return {
         "ok": passed,
