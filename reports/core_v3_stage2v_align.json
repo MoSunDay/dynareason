@@ -1,0 +1,4349 @@
+{
+  "todo_id": "pt-01MA778PA7PT2YGX2FCGYZH60T",
+  "milestone": "12-2",
+  "provenance": {
+    "text_backbone_from_scratch": true,
+    "text_base_ckpt": "artifacts/core_v3/fast_text_release_350m/latest.pt",
+    "vision_warmstart_source": "/root/models/Qwen3.5-0.8B (model.visual.* only)",
+    "freeze_vit_upto": 10,
+    "unfrozen_attn_layers": [
+      3,
+      7,
+      11,
+      15
+    ]
+  },
+  "hardware": {
+    "host": "node04",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "node03_used": false
+  },
+  "training": {
+    "ridge_procrustes_init": {
+      "warmstart_dir": "/root/models/Qwen3.5-0.8B",
+      "tensors_loaded": 153,
+      "llm_weights_loaded": 0,
+      "num_grids": 120,
+      "unseen_char_cos": 0.8949,
+      "unseen_char_nn_top1": 0.9911,
+      "rot_rms": 0.03645,
+      "emb_rms": 0.03684,
+      "sval_min": 0.0936,
+      "sval_max": 4.6444,
+      "elapsed_sec": 4.18
+    },
+    "phase1a": [],
+    "phase1b": [
+      {
+        "round": 0,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 80,
+            "mm_steps": 80,
+            "replay_steps": 0,
+            "elapsed_sec": 200.16,
+            "mm_loss_mean": 5.4666,
+            "mm_loss_final": 5.5227,
+            "replay_kl_mean": 0.0
+          },
+          {
+            "shard_id": 1,
+            "steps": 80,
+            "mm_steps": 80,
+            "replay_steps": 0,
+            "elapsed_sec": 203.13,
+            "mm_loss_mean": 5.4682,
+            "mm_loss_final": 5.4129,
+            "replay_kl_mean": 0.0
+          },
+          {
+            "shard_id": 2,
+            "steps": 80,
+            "mm_steps": 80,
+            "replay_steps": 0,
+            "elapsed_sec": 206.26,
+            "mm_loss_mean": 5.5369,
+            "mm_loss_final": 4.8382,
+            "replay_kl_mean": 0.0
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.877371,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2078
+        },
+        "sp_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.138905,
+          "params_merged": 27648,
+          "merge_wall_seconds": 0.0007
+        }
+      }
+    ],
+    "phase2": [
+      {
+        "round": 0,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 431.65,
+            "mm_loss_mean": 3.9233,
+            "mm_loss_final": 2.549,
+            "replay_kl_mean": 0.0015
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 451.51,
+            "mm_loss_mean": 3.878,
+            "mm_loss_final": 1.4897,
+            "replay_kl_mean": 0.00088
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 443.71,
+            "mm_loss_mean": 3.8258,
+            "mm_loss_final": 2.5906,
+            "replay_kl_mean": 0.00117
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 3.425267,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2094
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.311104,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1068
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.0,
+        "val_mv_acc": 0.0,
+        "val_text_drop": 0.0156
+      },
+      {
+        "round": 1,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 442.43,
+            "mm_loss_mean": 2.7319,
+            "mm_loss_final": 1.6013,
+            "replay_kl_mean": 0.00171
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 442.09,
+            "mm_loss_mean": 2.8382,
+            "mm_loss_final": 0.7611,
+            "replay_kl_mean": 0.00136
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 431.5,
+            "mm_loss_mean": 2.8808,
+            "mm_loss_final": 0.88,
+            "replay_kl_mean": 0.00174
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 3.394749,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1975
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.749837,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1012
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.16,
+        "val_mv_acc": 0.0536,
+        "val_text_drop": 0.0156
+      },
+      {
+        "round": 2,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 449.81,
+            "mm_loss_mean": 2.049,
+            "mm_loss_final": 0.8942,
+            "replay_kl_mean": 0.00144
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 444.87,
+            "mm_loss_mean": 1.9606,
+            "mm_loss_final": 1.2291,
+            "replay_kl_mean": 0.00134
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 454.04,
+            "mm_loss_mean": 2.0161,
+            "mm_loss_final": 0.8422,
+            "replay_kl_mean": 0.00162
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 3.17362,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2072
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.438989,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1073
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.4,
+        "val_mv_acc": 0.1071,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 3,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 444.34,
+            "mm_loss_mean": 1.5684,
+            "mm_loss_final": 1.1351,
+            "replay_kl_mean": 0.00156
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 445.2,
+            "mm_loss_mean": 1.5214,
+            "mm_loss_final": 1.1898,
+            "replay_kl_mean": 0.00131
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 458.68,
+            "mm_loss_mean": 1.5903,
+            "mm_loss_final": 1.0678,
+            "replay_kl_mean": 0.0017
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.924572,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2021
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.174239,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1039
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.49,
+        "val_mv_acc": 0.0714,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 4,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 434.63,
+            "mm_loss_mean": 1.2702,
+            "mm_loss_final": 0.5046,
+            "replay_kl_mean": 0.00111
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 435.73,
+            "mm_loss_mean": 1.2698,
+            "mm_loss_final": 0.9426,
+            "replay_kl_mean": 0.00141
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 453.07,
+            "mm_loss_mean": 1.2512,
+            "mm_loss_final": 0.8658,
+            "replay_kl_mean": 0.00143
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.654088,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2042
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.014665,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1112
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.57,
+        "val_mv_acc": 0.0714,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 5,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 444.14,
+            "mm_loss_mean": 1.051,
+            "mm_loss_final": 0.3672,
+            "replay_kl_mean": 0.00097
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 448.03,
+            "mm_loss_mean": 1.0773,
+            "mm_loss_final": 0.3837,
+            "replay_kl_mean": 0.00105
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 435.58,
+            "mm_loss_mean": 1.0037,
+            "mm_loss_final": 0.1481,
+            "replay_kl_mean": 0.00104
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.347309,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2144
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.909225,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1113
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.53,
+        "val_mv_acc": 0.1429,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 6,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 474.63,
+            "mm_loss_mean": 0.8364,
+            "mm_loss_final": 0.4599,
+            "replay_kl_mean": 0.00079
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 435.0,
+            "mm_loss_mean": 0.8541,
+            "mm_loss_final": 0.0132,
+            "replay_kl_mean": 0.00095
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 457.82,
+            "mm_loss_mean": 0.8971,
+            "mm_loss_final": 0.055,
+            "replay_kl_mean": 0.00092
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.055215,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 6.3235
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.803619,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 8.3972
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.6,
+        "val_mv_acc": 0.1429,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 7,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 472.71,
+            "mm_loss_mean": 0.7568,
+            "mm_loss_final": 0.3846,
+            "replay_kl_mean": 0.00063
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 466.11,
+            "mm_loss_mean": 0.6899,
+            "mm_loss_final": 0.0307,
+            "replay_kl_mean": 0.0006
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 475.72,
+            "mm_loss_mean": 0.6987,
+            "mm_loss_final": 0.2239,
+            "replay_kl_mean": 0.00072
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.730349,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1987
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.674455,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.102
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.6,
+        "val_mv_acc": 0.1429,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 8,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 474.48,
+            "mm_loss_mean": 0.5816,
+            "mm_loss_final": 0.021,
+            "replay_kl_mean": 0.00057
+          },
+          {
+            "shard_id": 1,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 487.5,
+            "mm_loss_mean": 0.592,
+            "mm_loss_final": 0.2091,
+            "replay_kl_mean": 0.00051
+          },
+          {
+            "shard_id": 2,
+            "steps": 160,
+            "mm_steps": 160,
+            "replay_steps": 160,
+            "elapsed_sec": 455.82,
+            "mm_loss_mean": 0.5869,
+            "mm_loss_final": 0.3907,
+            "replay_kl_mean": 0.00063
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.436684,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.8534
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.540246,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1721
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.51,
+        "val_mv_acc": 0.1071,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 9,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 666.47,
+            "mm_loss_mean": 0.7245,
+            "mm_loss_final": 0.5238,
+            "replay_kl_mean": 0.00132
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 651.73,
+            "mm_loss_mean": 0.7199,
+            "mm_loss_final": 0.4469,
+            "replay_kl_mean": 0.00134
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 651.83,
+            "mm_loss_mean": 0.6949,
+            "mm_loss_final": 0.2015,
+            "replay_kl_mean": 0.0014
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 3.143001,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2067
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.364101,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0975
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.64,
+        "val_mv_acc": 0.125,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 10,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.58,
+            "mm_loss_mean": 0.6253,
+            "mm_loss_final": 0.0027,
+            "replay_kl_mean": 0.00113
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 649.28,
+            "mm_loss_mean": 0.5758,
+            "mm_loss_final": 0.3331,
+            "replay_kl_mean": 0.00136
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.89,
+            "mm_loss_mean": 0.5953,
+            "mm_loss_final": 0.77,
+            "replay_kl_mean": 0.00118
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.793234,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2014
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.184055,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0999
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.78,
+        "val_mv_acc": 0.125,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 11,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.85,
+            "mm_loss_mean": 0.5012,
+            "mm_loss_final": 0.0336,
+            "replay_kl_mean": 0.00101
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.01,
+            "mm_loss_mean": 0.4401,
+            "mm_loss_final": 0.0118,
+            "replay_kl_mean": 0.00119
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.18,
+            "mm_loss_mean": 0.5009,
+            "mm_loss_final": 0.0131,
+            "replay_kl_mean": 0.00094
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.47233,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2203
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.044892,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0997
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.76,
+        "val_mv_acc": 0.0893,
+        "val_text_drop": 0.0156
+      },
+      {
+        "round": 12,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.93,
+            "mm_loss_mean": 0.409,
+            "mm_loss_final": 0.0157,
+            "replay_kl_mean": 0.00092
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.17,
+            "mm_loss_mean": 0.38,
+            "mm_loss_final": 0.0072,
+            "replay_kl_mean": 0.00089
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.43,
+            "mm_loss_mean": 0.3701,
+            "mm_loss_final": 0.002,
+            "replay_kl_mean": 0.00088
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.170824,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1978
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.914156,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1031
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.72,
+        "val_mv_acc": 0.0893,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 13,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 646.62,
+            "mm_loss_mean": 0.3364,
+            "mm_loss_final": 0.003,
+            "replay_kl_mean": 0.00079
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 645.65,
+            "mm_loss_mean": 0.2928,
+            "mm_loss_final": 0.0033,
+            "replay_kl_mean": 0.00075
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 644.94,
+            "mm_loss_mean": 0.3419,
+            "mm_loss_final": 0.0018,
+            "replay_kl_mean": 0.00078
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.907196,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1979
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.76239,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1042
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.78,
+        "val_mv_acc": 0.0179,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 14,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 640.09,
+            "mm_loss_mean": 0.4527,
+            "mm_loss_final": 0.0034,
+            "replay_kl_mean": 0.00096
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 650.52,
+            "mm_loss_mean": 0.4086,
+            "mm_loss_final": 0.0174,
+            "replay_kl_mean": 0.00084
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 652.58,
+            "mm_loss_mean": 0.4465,
+            "mm_loss_final": 0.0017,
+            "replay_kl_mean": 0.00097
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.352924,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2077
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.003348,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0997
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.81,
+        "val_mv_acc": 0.0179,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 15,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 655.79,
+            "mm_loss_mean": 0.3234,
+            "mm_loss_final": 0.0021,
+            "replay_kl_mean": 0.00077
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 668.91,
+            "mm_loss_mean": 0.3278,
+            "mm_loss_final": 0.0011,
+            "replay_kl_mean": 0.00084
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 650.06,
+            "mm_loss_mean": 0.3454,
+            "mm_loss_final": 0.0016,
+            "replay_kl_mean": 0.00077
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.065899,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2112
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.852451,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0981
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.82,
+        "val_mv_acc": 0.0714,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 16,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 664.19,
+            "mm_loss_mean": 0.3071,
+            "mm_loss_final": 0.001,
+            "replay_kl_mean": 0.00063
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 677.33,
+            "mm_loss_mean": 0.3105,
+            "mm_loss_final": 0.0009,
+            "replay_kl_mean": 0.00077
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 662.91,
+            "mm_loss_mean": 0.3353,
+            "mm_loss_final": 0.0007,
+            "replay_kl_mean": 0.00069
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.859732,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2273
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.73894,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1076
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.84,
+        "val_mv_acc": 0.0,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 17,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 668.15,
+            "mm_loss_mean": 0.2588,
+            "mm_loss_final": 0.0007,
+            "replay_kl_mean": 0.00056
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.57,
+            "mm_loss_mean": 0.2734,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00065
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 658.62,
+            "mm_loss_mean": 0.2869,
+            "mm_loss_final": 0.0005,
+            "replay_kl_mean": 0.00057
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.674301,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2007
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.691732,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1029
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.84,
+        "val_mv_acc": 0.0179,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 18,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 645.97,
+            "mm_loss_mean": 0.229,
+            "mm_loss_final": 0.0004,
+            "replay_kl_mean": 0.00048
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 648.36,
+            "mm_loss_mean": 0.2445,
+            "mm_loss_final": 0.0006,
+            "replay_kl_mean": 0.0005
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 670.69,
+            "mm_loss_mean": 0.2494,
+            "mm_loss_final": 0.0007,
+            "replay_kl_mean": 0.00053
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.517195,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1953
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.623579,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.2269
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.84,
+        "val_mv_acc": 0.0,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 19,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 689.06,
+            "mm_loss_mean": 0.1985,
+            "mm_loss_final": 0.0004,
+            "replay_kl_mean": 0.00045
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 678.15,
+            "mm_loss_mean": 0.2514,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00042
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 664.53,
+            "mm_loss_mean": 0.2416,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00042
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.400618,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2437
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.572263,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1109
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.84,
+        "val_mv_acc": 0.0179,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 20,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 651.05,
+            "mm_loss_mean": 0.3245,
+            "mm_loss_final": 0.0007,
+            "replay_kl_mean": 0.0009
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 646.21,
+            "mm_loss_mean": 0.3949,
+            "mm_loss_final": 0.0013,
+            "replay_kl_mean": 0.00106
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 647.6,
+            "mm_loss_mean": 0.3412,
+            "mm_loss_final": 0.0007,
+            "replay_kl_mean": 0.00093
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.603563,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1986
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.159425,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0965
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.85,
+        "val_mv_acc": 0.125,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 21,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 647.71,
+            "mm_loss_mean": 0.3069,
+            "mm_loss_final": 0.0005,
+            "replay_kl_mean": 0.001
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 658.2,
+            "mm_loss_mean": 0.2535,
+            "mm_loss_final": 0.0006,
+            "replay_kl_mean": 0.00095
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 649.89,
+            "mm_loss_mean": 0.302,
+            "mm_loss_final": 0.0006,
+            "replay_kl_mean": 0.0009
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.365074,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2242
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.971032,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1088
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.85,
+        "val_mv_acc": 0.0357,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 22,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 665.36,
+            "mm_loss_mean": 0.2426,
+            "mm_loss_final": 0.0009,
+            "replay_kl_mean": 0.00085
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 662.55,
+            "mm_loss_mean": 0.2595,
+            "mm_loss_final": 0.0006,
+            "replay_kl_mean": 0.0009
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 652.69,
+            "mm_loss_mean": 0.2513,
+            "mm_loss_final": 0.0015,
+            "replay_kl_mean": 0.00084
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.21882,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2449
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.868836,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1074
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.85,
+        "val_mv_acc": 0.0179,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 23,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 702.59,
+            "mm_loss_mean": 0.239,
+            "mm_loss_final": 0.0004,
+            "replay_kl_mean": 0.00069
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 693.18,
+            "mm_loss_mean": 0.2403,
+            "mm_loss_final": 0.0004,
+            "replay_kl_mean": 0.00083
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 680.84,
+            "mm_loss_mean": 0.2641,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00081
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.082694,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.3241
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.818336,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.144
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.85,
+        "val_mv_acc": 0.0179,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 24,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 721.34,
+            "mm_loss_mean": 0.4336,
+            "mm_loss_final": 0.0004,
+            "replay_kl_mean": 0.00066
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 728.5,
+            "mm_loss_mean": 0.4139,
+            "mm_loss_final": 0.0004,
+            "replay_kl_mean": 0.00068
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 666.83,
+            "mm_loss_mean": 0.4592,
+            "mm_loss_final": 0.0007,
+            "replay_kl_mean": 0.00064
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.373296,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2423
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.322487,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1137
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.89,
+        "val_mv_acc": 0.0179,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 25,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 678.27,
+            "mm_loss_mean": 0.2808,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00067
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 701.19,
+            "mm_loss_mean": 0.2986,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00063
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 663.31,
+            "mm_loss_mean": 0.2876,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00066
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 2.058807,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1878
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.956679,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0952
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.89,
+        "val_mv_acc": 0.0893,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 26,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 700.13,
+            "mm_loss_mean": 0.2215,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00068
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 710.3,
+            "mm_loss_mean": 0.2089,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00061
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 665.6,
+            "mm_loss_mean": 0.2189,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00064
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.901751,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2131
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.809296,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.104
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.94,
+        "val_mv_acc": 0.1071,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 27,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 655.35,
+            "mm_loss_mean": 0.1733,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00061
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 655.57,
+            "mm_loss_mean": 0.1943,
+            "mm_loss_final": 0.0003,
+            "replay_kl_mean": 0.00057
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 666.64,
+            "mm_loss_mean": 0.1881,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00058
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.774251,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 12.608
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.73009,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 8.2265
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.94,
+        "val_mv_acc": 0.1071,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 28,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 655.99,
+            "mm_loss_mean": 0.1692,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00055
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 654.9,
+            "mm_loss_mean": 0.1595,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00059
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 654.54,
+            "mm_loss_mean": 0.1548,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00055
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.668545,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.2227
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.6953,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.1272
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.9,
+        "val_mv_acc": 0.0893,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 29,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 653.57,
+            "mm_loss_mean": 0.1475,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00052
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 653.66,
+            "mm_loss_mean": 0.1412,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00055
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 653.17,
+            "mm_loss_mean": 0.1439,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00051
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.564666,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.1996
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.605519,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0984
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.93,
+        "val_mv_acc": 0.0714,
+        "val_text_drop": 0.0
+      },
+      {
+        "round": 30,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 653.74,
+            "mm_loss_mean": 0.1324,
+            "mm_loss_final": 0.0001,
+            "replay_kl_mean": 0.00044
+          },
+          {
+            "shard_id": 1,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 653.57,
+            "mm_loss_mean": 0.126,
+            "mm_loss_final": 0.0001,
+            "replay_kl_mean": 0.0005
+          },
+          {
+            "shard_id": 2,
+            "steps": 240,
+            "mm_steps": 240,
+            "replay_steps": 240,
+            "elapsed_sec": 653.4,
+            "mm_loss_mean": 0.13,
+            "mm_loss_final": 0.0002,
+            "replay_kl_mean": 0.00047
+          }
+        ],
+        "vis_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.7,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 1.481202,
+          "params_merged": 26764288,
+          "merge_wall_seconds": 0.189
+        },
+        "llm_merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.6,
+          "nesterov_mu": 0.35,
+          "pseudo_grad_l2": 0.580307,
+          "params_merged": 16804864,
+          "merge_wall_seconds": 0.0945
+        },
+        "val_std_ctrl": 0.0,
+        "val_overall_coord": 0.0,
+        "val_ocr_acc": 0.98,
+        "val_mv_acc": 0.0714,
+        "val_text_drop": 0.0
+      }
+    ],
+    "stage_b_gui_actor_pointer": [
+      {
+        "round": 0,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 132.31,
+            "loss_mean": 6.4103,
+            "loss_final": 2.578
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 132.9,
+            "loss_mean": 6.5698,
+            "loss_final": 7.8317
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 133.89,
+            "loss_mean": 6.5264,
+            "loss_final": 3.3325
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 19.303032,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0455
+        },
+        "val_std_ctrl": 0.76,
+        "val_overall_coord": 0.456,
+        "by_cat": {
+          "cross_resolution_gen": 0.72,
+          "dense_small_icon": 0.2,
+          "multi_window_occlusion": 0.44,
+          "standard_control": 0.76,
+          "text_line_loc": 0.16
+        }
+      },
+      {
+        "round": 1,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.23,
+            "loss_mean": 3.6179,
+            "loss_final": 1.9639
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.43,
+            "loss_mean": 3.5564,
+            "loss_final": 1.3991
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.45,
+            "loss_mean": 3.6479,
+            "loss_final": 1.3322
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 20.845939,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0454
+        },
+        "val_std_ctrl": 0.84,
+        "val_overall_coord": 0.584,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.24,
+          "multi_window_occlusion": 0.56,
+          "standard_control": 0.84,
+          "text_line_loc": 0.36
+        }
+      },
+      {
+        "round": 2,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.78,
+            "loss_mean": 2.8563,
+            "loss_final": 1.5754
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.31,
+            "loss_mean": 2.931,
+            "loss_final": 2.2919
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.58,
+            "loss_mean": 2.7908,
+            "loss_final": 1.5078
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 18.541605,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0521
+        },
+        "val_std_ctrl": 0.92,
+        "val_overall_coord": 0.592,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.16,
+          "multi_window_occlusion": 0.52,
+          "standard_control": 0.92,
+          "text_line_loc": 0.44
+        }
+      },
+      {
+        "round": 3,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.76,
+            "loss_mean": 2.4874,
+            "loss_final": 1.4465
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.27,
+            "loss_mean": 2.5303,
+            "loss_final": 2.156
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.97,
+            "loss_mean": 2.3974,
+            "loss_final": 1.5696
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 16.314983,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0455
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.672,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.52,
+          "standard_control": 0.96,
+          "text_line_loc": 0.56
+        }
+      },
+      {
+        "round": 4,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.24,
+            "loss_mean": 2.1712,
+            "loss_final": 3.4804
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.59,
+            "loss_mean": 2.2316,
+            "loss_final": 1.2475
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.66,
+            "loss_mean": 2.1425,
+            "loss_final": 1.9148
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 14.514534,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0451
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.688,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.56,
+          "standard_control": 0.96,
+          "text_line_loc": 0.6
+        }
+      },
+      {
+        "round": 5,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.1,
+            "loss_mean": 2.0776,
+            "loss_final": 0.8663
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.82,
+            "loss_mean": 1.9888,
+            "loss_final": 1.7432
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.13,
+            "loss_mean": 1.9687,
+            "loss_final": 1.4504
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 13.224593,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0558
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.696,
+        "by_cat": {
+          "cross_resolution_gen": 0.88,
+          "dense_small_icon": 0.52,
+          "multi_window_occlusion": 0.56,
+          "standard_control": 0.96,
+          "text_line_loc": 0.56
+        }
+      },
+      {
+        "round": 6,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.59,
+            "loss_mean": 1.9293,
+            "loss_final": 1.5267
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.9,
+            "loss_mean": 1.9009,
+            "loss_final": 3.5978
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.6,
+            "loss_mean": 1.8186,
+            "loss_final": 1.352
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 11.660209,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0453
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.712,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.64,
+          "standard_control": 0.96,
+          "text_line_loc": 0.56
+        }
+      },
+      {
+        "round": 7,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.45,
+            "loss_mean": 1.7671,
+            "loss_final": 1.4872
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.74,
+            "loss_mean": 1.7705,
+            "loss_final": 0.8833
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.32,
+            "loss_mean": 1.6993,
+            "loss_final": 1.1203
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 10.174387,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0453
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.736,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.68,
+          "standard_control": 0.96,
+          "text_line_loc": 0.64
+        }
+      },
+      {
+        "round": 8,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.49,
+            "loss_mean": 1.7203,
+            "loss_final": 0.99
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.68,
+            "loss_mean": 1.6999,
+            "loss_final": 1.0341
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.03,
+            "loss_mean": 1.6307,
+            "loss_final": 0.5465
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 8.648189,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0442
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.744,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.72,
+          "standard_control": 0.96,
+          "text_line_loc": 0.64
+        }
+      },
+      {
+        "round": 9,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.01,
+            "loss_mean": 1.6101,
+            "loss_final": 0.9053
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.46,
+            "loss_mean": 1.6236,
+            "loss_final": 1.5665
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.46,
+            "loss_mean": 1.5003,
+            "loss_final": 1.4248
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 7.371108,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0633
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.744,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.36,
+          "multi_window_occlusion": 0.84,
+          "standard_control": 0.96,
+          "text_line_loc": 0.64
+        }
+      },
+      {
+        "round": 10,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.06,
+            "loss_mean": 1.5532,
+            "loss_final": 2.466
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.15,
+            "loss_mean": 1.513,
+            "loss_final": 0.8895
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.69,
+            "loss_mean": 1.4008,
+            "loss_final": 0.951
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 6.164725,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0441
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.752,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.48,
+          "multi_window_occlusion": 0.76,
+          "standard_control": 0.96,
+          "text_line_loc": 0.6
+        }
+      },
+      {
+        "round": 11,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.16,
+            "loss_mean": 1.4412,
+            "loss_final": 2.6887
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.16,
+            "loss_mean": 1.495,
+            "loss_final": 0.8388
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.1,
+            "loss_mean": 1.4192,
+            "loss_final": 1.2211
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 5.00825,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0531
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.736,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.76,
+          "standard_control": 0.96,
+          "text_line_loc": 0.56
+        }
+      },
+      {
+        "round": 12,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.44,
+            "loss_mean": 1.4453,
+            "loss_final": 0.3825
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 138.57,
+            "loss_mean": 1.4476,
+            "loss_final": 3.4926
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 159.8,
+            "loss_mean": 1.3262,
+            "loss_final": 1.7433
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 4.302227,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0643
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.752,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.76,
+          "standard_control": 0.96,
+          "text_line_loc": 0.64
+        }
+      },
+      {
+        "round": 13,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 152.8,
+            "loss_mean": 1.3873,
+            "loss_final": 1.0458
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 171.74,
+            "loss_mean": 1.3847,
+            "loss_final": 0.8385
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 144.13,
+            "loss_mean": 1.3215,
+            "loss_final": 1.224
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.978982,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0714
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.76,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.8,
+          "standard_control": 0.96,
+          "text_line_loc": 0.68
+        }
+      },
+      {
+        "round": 14,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 145.05,
+            "loss_mean": 1.234,
+            "loss_final": 0.4115
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 153.53,
+            "loss_mean": 1.1031,
+            "loss_final": 0.4368
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 150.85,
+            "loss_mean": 1.1884,
+            "loss_final": 0.42
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 6.650637,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0523
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.744,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.8,
+          "standard_control": 0.96,
+          "text_line_loc": 0.56
+        }
+      },
+      {
+        "round": 15,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 160.88,
+            "loss_mean": 1.1211,
+            "loss_final": 0.388
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 139.48,
+            "loss_mean": 1.0557,
+            "loss_final": 1.414
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 155.21,
+            "loss_mean": 1.1117,
+            "loss_final": 1.24
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 5.420625,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0462
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.768,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.6
+        }
+      },
+      {
+        "round": 16,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.62,
+            "loss_mean": 1.0904,
+            "loss_final": 0.7242
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 155.03,
+            "loss_mean": 0.9943,
+            "loss_final": 0.7978
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 220.16,
+            "loss_mean": 1.0644,
+            "loss_final": 0.4129
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 4.770806,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 17.5155
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.784,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.72
+        }
+      },
+      {
+        "round": 17,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 211.93,
+            "loss_mean": 1.0346,
+            "loss_final": 0.6128
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 155.32,
+            "loss_mean": 0.9812,
+            "loss_final": 1.6833
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 184.04,
+            "loss_mean": 1.0479,
+            "loss_final": 0.8451
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 4.132799,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 13.4727
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.792,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.48,
+          "multi_window_occlusion": 0.84,
+          "standard_control": 0.96,
+          "text_line_loc": 0.72
+        }
+      },
+      {
+        "round": 18,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 171.13,
+            "loss_mean": 1.011,
+            "loss_final": 0.8658
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.66,
+            "loss_mean": 0.9457,
+            "loss_final": 1.0024
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 137.86,
+            "loss_mean": 0.9727,
+            "loss_final": 0.187
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.785556,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0537
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.784,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.48,
+          "multi_window_occlusion": 0.8,
+          "standard_control": 0.96,
+          "text_line_loc": 0.72
+        }
+      },
+      {
+        "round": 19,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 176.59,
+            "loss_mean": 1.003,
+            "loss_final": 0.4157
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 173.52,
+            "loss_mean": 0.9366,
+            "loss_final": 0.4573
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 164.15,
+            "loss_mean": 0.9546,
+            "loss_final": 0.357
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.432688,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0667
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.784,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.84,
+          "standard_control": 0.96,
+          "text_line_loc": 0.72
+        }
+      },
+      {
+        "round": 20,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 155.32,
+            "loss_mean": 1.0076,
+            "loss_final": 1.0045
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 151.84,
+            "loss_mean": 0.9379,
+            "loss_final": 0.8411
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 156.03,
+            "loss_mean": 0.9831,
+            "loss_final": 0.3098
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 4.123541,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0605
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.784,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.68
+        }
+      },
+      {
+        "round": 21,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 149.19,
+            "loss_mean": 1.0229,
+            "loss_final": 0.483
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 143.16,
+            "loss_mean": 0.9257,
+            "loss_final": 3.239
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 154.66,
+            "loss_mean": 0.9731,
+            "loss_final": 0.8127
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.806797,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0535
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.792,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.72
+        }
+      },
+      {
+        "round": 22,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 135.85,
+            "loss_mean": 0.9761,
+            "loss_final": 0.6875
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 158.7,
+            "loss_mean": 0.8816,
+            "loss_final": 0.5985
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 159.36,
+            "loss_mean": 0.917,
+            "loss_final": 0.8391
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.521984,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 10.4174
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.808,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.52,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.72
+        }
+      },
+      {
+        "round": 23,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 155.5,
+            "loss_mean": 0.959,
+            "loss_final": 0.5172
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 160.2,
+            "loss_mean": 0.8697,
+            "loss_final": 0.7019
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 141.81,
+            "loss_mean": 0.9392,
+            "loss_final": 0.377
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.3162,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 10.733
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.784,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.72
+        }
+      },
+      {
+        "round": 24,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 155.45,
+            "loss_mean": 1.0295,
+            "loss_final": 0.4236
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 156.55,
+            "loss_mean": 0.9304,
+            "loss_final": 1.5365
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 139.5,
+            "loss_mean": 0.9969,
+            "loss_final": 0.5522
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 5.099363,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0662
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.8,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.8
+        }
+      },
+      {
+        "round": 25,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 152.09,
+            "loss_mean": 1.0048,
+            "loss_final": 0.7602
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.62,
+            "loss_mean": 0.8917,
+            "loss_final": 0.3856
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 150.23,
+            "loss_mean": 0.924,
+            "loss_final": 0.4159
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 4.743707,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0484
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.792,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.76
+        }
+      },
+      {
+        "round": 26,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 141.26,
+            "loss_mean": 0.952,
+            "loss_final": 0.4911
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 157.88,
+            "loss_mean": 0.8928,
+            "loss_final": 0.284
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.61,
+            "loss_mean": 0.9054,
+            "loss_final": 0.4974
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 4.398097,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0607
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.792,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.8
+        }
+      },
+      {
+        "round": 27,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 133.86,
+            "loss_mean": 0.9156,
+            "loss_final": 0.595
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.31,
+            "loss_mean": 0.8815,
+            "loss_final": 2.8747
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 138.06,
+            "loss_mean": 0.8694,
+            "loss_final": 0.4997
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.991897,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0645
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.808,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.84
+        }
+      },
+      {
+        "round": 28,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.13,
+            "loss_mean": 0.9062,
+            "loss_final": 0.8096
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.47,
+            "loss_mean": 0.811,
+            "loss_final": 0.8181
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.19,
+            "loss_mean": 0.8892,
+            "loss_final": 0.3673
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.76582,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0516
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.816,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.88
+        }
+      },
+      {
+        "round": 29,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 146.96,
+            "loss_mean": 0.9132,
+            "loss_final": 0.4611
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 152.92,
+            "loss_mean": 0.8294,
+            "loss_final": 0.7292
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 168.91,
+            "loss_mean": 0.8582,
+            "loss_final": 0.947
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.525898,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0839
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.816,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.4,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.88
+        }
+      },
+      {
+        "round": 30,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 167.72,
+            "loss_mean": 0.8786,
+            "loss_final": 0.3345
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 173.18,
+            "loss_mean": 0.79,
+            "loss_final": 1.0615
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 161.29,
+            "loss_mean": 0.8313,
+            "loss_final": 0.9571
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.403176,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0687
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.824,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.88
+        }
+      },
+      {
+        "round": 31,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 160.97,
+            "loss_mean": 0.89,
+            "loss_final": 0.4281
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 161.79,
+            "loss_mean": 0.79,
+            "loss_final": 0.481
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 159.97,
+            "loss_mean": 0.8096,
+            "loss_final": 0.5219
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.283201,
+          "params_merged": 6678217,
+          "merge_wall_seconds": 0.0485
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.824,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.88
+        }
+      },
+      {
+        "round": 32,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.83,
+            "loss_mean": 0.8425,
+            "loss_final": 0.5338
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 131.13,
+            "loss_mean": 0.7908,
+            "loss_final": 0.8958
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 136.58,
+            "loss_mean": 0.8613,
+            "loss_final": 0.6798
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.655514,
+          "params_merged": 6715561,
+          "merge_wall_seconds": 0.0502
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.8,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.36,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.88
+        }
+      },
+      {
+        "round": 33,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 133.13,
+            "loss_mean": 0.8591,
+            "loss_final": 0.4238
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 138.98,
+            "loss_mean": 0.7675,
+            "loss_final": 0.7042
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 133.9,
+            "loss_mean": 0.8316,
+            "loss_final": 0.3368
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.439832,
+          "params_merged": 6715561,
+          "merge_wall_seconds": 0.0533
+        },
+        "val_std_ctrl": 0.96,
+        "val_overall_coord": 0.824,
+        "by_cat": {
+          "cross_resolution_gen": 0.92,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 0.96,
+          "text_line_loc": 0.92
+        }
+      },
+      {
+        "round": 34,
+        "workers": [
+          {
+            "shard_id": 0,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 133.6,
+            "loss_mean": 0.846,
+            "loss_final": 0.4227
+          },
+          {
+            "shard_id": 1,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 133.71,
+            "loss_mean": 0.8085,
+            "loss_final": 0.3978
+          },
+          {
+            "shard_id": 2,
+            "steps": 600,
+            "queries_seen": 7200,
+            "elapsed_sec": 134.7,
+            "loss_mean": 0.7785,
+            "loss_final": 0.297
+          }
+        ],
+        "merge": {
+          "active_workers": 3,
+          "worker_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "outer_lr": 0.8,
+          "nesterov_mu": 0.25,
+          "pseudo_grad_l2": 3.355497,
+          "params_merged": 6715561,
+          "merge_wall_seconds": 0.0518
+        },
+        "val_std_ctrl": 1.0,
+        "val_overall_coord": 0.84,
+        "by_cat": {
+          "cross_resolution_gen": 0.96,
+          "dense_small_icon": 0.44,
+          "multi_window_occlusion": 0.88,
+          "standard_control": 1.0,
+          "text_line_loc": 0.92
+        }
+      }
+    ]
+  },
+  "pc_screen_coord_eval": {
+    "eval_jsonl": "eval_data/pc_screen_coord_v1.jsonl",
+    "total_evaluated": 500,
+    "overall_point_in_bbox_rate": 0.784,
+    "overall_equiv_widget_rate": 0.816,
+    "standard_control_point_in_bbox_rate": 0.98,
+    "overall_mean_iou": 0.5879,
+    "by_category": {
+      "cross_resolution_gen": {
+        "hits": 90,
+        "equiv_hits": 95,
+        "total": 100,
+        "point_in_bbox_rate": 0.9,
+        "equiv_widget_rate": 0.95,
+        "mean_iou": 0.7219
+      },
+      "dense_small_icon": {
+        "hits": 36,
+        "equiv_hits": 36,
+        "total": 100,
+        "point_in_bbox_rate": 0.36,
+        "equiv_widget_rate": 0.36,
+        "mean_iou": 0.2133
+      },
+      "multi_window_occlusion": {
+        "hits": 85,
+        "equiv_hits": 90,
+        "total": 100,
+        "point_in_bbox_rate": 0.85,
+        "equiv_widget_rate": 0.9,
+        "mean_iou": 0.5581
+      },
+      "standard_control": {
+        "hits": 98,
+        "equiv_hits": 100,
+        "total": 100,
+        "point_in_bbox_rate": 0.98,
+        "equiv_widget_rate": 1.0,
+        "mean_iou": 0.8027
+      },
+      "text_line_loc": {
+        "hits": 83,
+        "equiv_hits": 87,
+        "total": 100,
+        "point_in_bbox_rate": 0.83,
+        "equiv_widget_rate": 0.87,
+        "mean_iou": 0.6436
+      }
+    },
+    "elapsed_sec": 36.02,
+    "samples": [
+      {
+        "id": "pc_eval_0_000",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.886,
+        "gt_bbox": [
+          896,
+          926,
+          955,
+          954
+        ],
+        "pred": "<click><point>927,939</point><bbox>898,925,956,953</bbox>"
+      },
+      {
+        "id": "pc_eval_0_001",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.816,
+        "gt_bbox": [
+          109,
+          99,
+          515,
+          126
+        ],
+        "pred": "<type_text><point>307,113</point><bbox>112,97,502,129</bbox>"
+      },
+      {
+        "id": "pc_eval_0_002",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.867,
+        "gt_bbox": [
+          56,
+          356,
+          181,
+          394
+        ],
+        "pred": "<click><point>116,377</point><bbox>51,358,181,396</bbox>"
+      },
+      {
+        "id": "pc_eval_0_003",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.632,
+        "gt_bbox": [
+          120,
+          97,
+          507,
+          117
+        ],
+        "pred": "<click><point>315,105</point><bbox>111,90,519,120</bbox>"
+      },
+      {
+        "id": "pc_eval_0_004",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.862,
+        "gt_bbox": [
+          43,
+          343,
+          168,
+          375
+        ],
+        "pred": "<click><point>100,358</point><bbox>36,343,164,373</bbox>"
+      },
+      {
+        "id": "pc_eval_0_005",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.7,
+        "gt_bbox": [
+          922,
+          928,
+          966,
+          949
+        ],
+        "pred": "<click><point>941,936</point><bbox>919,925,963,947</bbox>"
+      },
+      {
+        "id": "pc_eval_0_006",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.829,
+        "gt_bbox": [
+          397,
+          148,
+          486,
+          174
+        ],
+        "pred": "<click><point>442,161</point><bbox>392,149,492,173</bbox>"
+      },
+      {
+        "id": "pc_eval_0_007",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.904,
+        "gt_bbox": [
+          45,
+          217,
+          139,
+          241
+        ],
+        "pred": "<click><point>91,228</point><bbox>43,215,139,241</bbox>"
+      },
+      {
+        "id": "pc_eval_0_008",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.831,
+        "gt_bbox": [
+          34,
+          191,
+          159,
+          230
+        ],
+        "pred": "<click><point>97,209</point><bbox>31,192,163,226</bbox>"
+      },
+      {
+        "id": "pc_eval_0_009",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.744,
+        "gt_bbox": [
+          931,
+          94,
+          976,
+          115
+        ],
+        "pred": "<click><point>956,103</point><bbox>937,92,975,114</bbox>"
+      },
+      {
+        "id": "pc_eval_0_010",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.843,
+        "gt_bbox": [
+          33,
+          267,
+          158,
+          299
+        ],
+        "pred": "<click><point>93,284</point><bbox>30,270,156,298</bbox>"
+      },
+      {
+        "id": "pc_eval_0_011",
+        "category": "standard_control",
+        "hit": true,
+        "iou": 0.767,
+        "gt_bbox": [
+          155,
+          97,
+          531,
+          130
+        ],
+        "pred": "<type_text><point>345,109</point><bbox>155,90,535,128</bbox>"
+      }
+    ]
+  },
+  "screen_ocr_and_mv_eval": {
+    "pc_screen_ocr_v1": {
+      "hits": 98,
+      "total": 100,
+      "accuracy": 0.98,
+      "by_category": {
+        "error_code": 1.0,
+        "exit_port": 1.0,
+        "status_banner": 1.0,
+        "cli_line": 0.92
+      },
+      "samples": [
+        {
+          "id": "ocr_eval_0_0000",
+          "category": "error_code",
+          "ok": true,
+          "expected": "E105",
+          "pred": "E105"
+        },
+        {
+          "id": "ocr_eval_0_0001",
+          "category": "exit_port",
+          "ok": true,
+          "expected": "3066",
+          "pred": "3066"
+        },
+        {
+          "id": "ocr_eval_0_0002",
+          "category": "status_banner",
+          "ok": true,
+          "expected": "节点心跳超时",
+          "pred": "节点心跳超时"
+        },
+        {
+          "id": "ocr_eval_0_0003",
+          "category": "cli_line",
+          "ok": true,
+          "expected": "ERR_IO",
+          "pred": "ERR_IO"
+        },
+        {
+          "id": "ocr_eval_0_0004",
+          "category": "error_code",
+          "ok": true,
+          "expected": "E133",
+          "pred": "E133"
+        },
+        {
+          "id": "ocr_eval_0_0005",
+          "category": "exit_port",
+          "ok": true,
+          "expected": "3318",
+          "pred": "3318"
+        },
+        {
+          "id": "ocr_eval_0_0006",
+          "category": "status_banner",
+          "ok": true,
+          "expected": "快照回滚完成",
+          "pred": "快照回滚完成"
+        },
+        {
+          "id": "ocr_eval_0_0007",
+          "category": "cli_line",
+          "ok": true,
+          "expected": "ERR_OOM",
+          "pred": "ERR_OOM"
+        },
+        {
+          "id": "ocr_eval_0_0008",
+          "category": "error_code",
+          "ok": true,
+          "expected": "E161",
+          "pred": "E161"
+        },
+        {
+          "id": "ocr_eval_0_0009",
+          "category": "exit_port",
+          "ok": true,
+          "expected": "3570",
+          "pred": "3570"
+        }
+      ]
+    },
+    "multimodal_vision_v1": {
+      "hits": 4,
+      "total": 56,
+      "accuracy": 0.0714,
+      "terminal_error_shot_accuracy": 0.0,
+      "by_category": {
+        "terminal_error_shot": 0.0,
+        "service_topology_diagram": 0.25,
+        "metric_bar_chart": 0.0,
+        "status_table_ui": 0.0
+      }
+    },
+    "elapsed_sec": 31.67
+  },
+  "pure_text_drift_audit": {
+    "baseline_pure_text": {
+      "bilingual_logic_acc": 0.125,
+      "terminal_agentic_pass": 0.2812,
+      "terminal_agentic_json_fmt": 0.9844,
+      "tool_response_fabricated": 0
+    },
+    "stage2v_mm": {
+      "bilingual_logic_acc": 0.125,
+      "terminal_agentic_pass": 0.2812,
+      "terminal_agentic_json_fmt": 0.9844,
+      "tool_response_fabricated": 0
+    },
+    "bilingual_logic_drop": 0.0,
+    "terminal_agentic_drop": 0.0,
+    "max_pure_text_drop": 0.0,
+    "drift_le_0_5pct": true
+  },
+  "orlm_mm_verification": {
+    "gui_actor_pointer_export": {
+      "config": {
+        "d_model": 256,
+        "num_heads": 8,
+        "head_dim": 32,
+        "vis_dim": 768,
+        "llm_dim": 1024,
+        "num_actions": 4,
+        "vit_blocks": 10
+      },
+      "param_count": 6715561,
+      "file_mib": 12.81,
+      "actions": [
+        "click",
+        "type_text",
+        "double_click",
+        "right_click"
+      ]
+    },
+    "export_info": {
+      "export_dir": "artifacts/core_v3_mm/orlm_export",
+      "core_sha256": "331c055270cd8e071cb5746382cad8b10d98b3e9003cdd3dd14e4baa18bfb580",
+      "num_tensors": 367
+    },
+    "vision_contract": {
+      "passed": true,
+      "expected_tensors": 153,
+      "actual_tensors": 153,
+      "missing_tensors": [],
+      "mismatched_tensors": [],
+      "total_params": 100592896,
+      "param_cap": 105000000,
+      "orlm_fp16_slab_mib": 192.11,
+      "orlm_vision_config": {
+        "depth": 12,
+        "hidden_size": 768,
+        "num_heads": 12,
+        "intermediate_size": 3072,
+        "out_hidden_size": 1024,
+        "patch_size": 16,
+        "spatial_merge_size": 2,
+        "temporal_patch_size": 2,
+        "in_channels": 3,
+        "num_position_embeddings": 2304
+      }
+    },
+    "text_layer_parity": {
+      "L1": {
+        "cos_hidden": 0.9999998,
+        "max_abs_hidden": 0.014729
+      },
+      "L4": {
+        "cos_hidden": 0.9999993,
+        "max_abs_hidden": 0.029123
+      },
+      "L12": {
+        "cos_hidden": 0.9999982,
+        "max_abs_hidden": 0.129918
+      },
+      "L16": {
+        "cos_hidden": 0.9999986,
+        "max_abs_hidden": 0.639954
+      }
+    },
+    "text_min_layer_cos": 0.9999982,
+    "text_final_logits_cos": 0.9999971,
+    "vision_dump_cos": 0.9999943,
+    "vision_dump_max_abs": 0.002411,
+    "vision_dump_tokens": 144,
+    "orlm_vision_fp16_slab_gb": 0.188,
+    "orlm_text_weights_gb": 0.65,
+    "orlm_scratch_gb": 0.21,
+    "orlm_joint_resident_32k_kv_gb": 1.191,
+    "decode_ctx4096_tok_s": 548.47,
+    "decode_ctx32768_tok_s": 352.94,
+    "passed": true
+  },
+  "gates": {
+    "standard_control_point_in_bbox_ge_98pct": true,
+    "highres_screen_ocr_ge_97pct": true,
+    "pure_text_and_bash_drift_le_0_5pct": true,
+    "orlm_mm_parity_and_vram_le_3_2gb": true,
+    "zero_nccl_3shard_diloco_verified": true,
+    "optimizer_steps_0_onto_protocol_preserved": true
+  },
+  "all_gates_passed": true,
+  "wall_seconds": 1431.56,
+  "report_sha256": "dc8bae753f8d3b7a6eb380893995923fad46001386a919164ef37327a8969ace"
+}

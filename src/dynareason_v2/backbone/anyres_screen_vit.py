@@ -14,7 +14,7 @@ import torch.nn.functional as F
 
 from .core_v3_config import make_core_v3_config
 
-MAX_ANYRES_VIT_PARAMS = 90_000_000
+MAX_ANYRES_VIT_PARAMS = 105_000_000
 ORLM_MAX_VIT_BLOCKS = 32
 
 
@@ -45,7 +45,7 @@ def make_anyres_vit_config(
         "rope_theta": float(vis.get("rope_theta", 10000.0)), "layer_norm_eps": float(vis.get("layer_norm_eps", 1e-6)),
         "mrope_section": tuple(int(x) for x in base.get("mrope_section", (11, 11, 10))),
         "global_max_side": int(vis.get("global_max_side", 512)),
-        "crop_tile_w": int(vis.get("crop_tile_w", 512)), "crop_tile_h": int(vis.get("crop_tile_h", 288)),
+        "crop_tile_w": int(vis.get("crop_tile_w", 640)), "crop_tile_h": int(vis.get("crop_tile_h", 352)),
         "max_crops": int(vis.get("max_crops", 4)),
     }
 
@@ -118,8 +118,8 @@ def plan_anyres_tiles(width: int, height: int, vit_cfg: Mapping[str, Any], *, in
     max_crops = int(vit_cfg.get("max_crops", 4))
     if not include_local_crops or max_crops <= 0 or max(width, height) <= g_max:
         return tiles
-    cw = _align_dim(int(vit_cfg.get("crop_tile_w", 512)), align)
-    ch = _align_dim(int(vit_cfg.get("crop_tile_h", 288)), align)
+    cw = _align_dim(int(vit_cfg.get("crop_tile_w", 640)), align)
+    ch = _align_dim(int(vit_cfg.get("crop_tile_h", 352)), align)
     tile_aspect = float(cw) / float(ch)
     cands = [(r, c) for r in range(1, max_crops + 1) for c in range(1, max_crops + 1) if 2 <= r * c <= max_crops]
     best_r, best_c = min(cands, key=lambda rc: (abs(((width / rc[1]) / max(1.0, height / rc[0])) - tile_aspect), -(rc[0] * rc[1])))
@@ -191,29 +191,49 @@ def _apply_rope_half(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> t
     return (xf * cos + torch.cat([-xf[..., half:], xf[..., :half]], dim=-1) * sin).to(dtype=x.dtype)
 
 
-def forward_anyres_vit_batch(
-    patches_batch: torch.Tensor, grid_h: int, grid_w: int, params: Mapping[str, torch.Tensor], vit_cfg: Mapping[str, Any]
+def forward_anyres_vit_blocks(
+    patches_batch: torch.Tensor, grid_h: int, grid_w: int, params: Mapping[str, torch.Tensor], vit_cfg: Mapping[str, Any], *, freeze_upto: int = 0, num_blocks: int | None = None
 ) -> torch.Tensor:
-    """Run batched 10-layer AnyRes ViT + 2x2 Pixel-Shuffle PatchMerger -> `[B, N/4, out_hidden]`."""
+    """Run AnyRes ViT patch_embed + 2D pos_embed + Transformer blocks -> `[B, N, hidden]` (supports frozen prefix)."""
     bsz, n_p, _ = patches_batch.shape
     dim, heads, dh, merge, eps = int(vit_cfg["hidden_size"]), int(vit_cfg["num_heads"]), int(vit_cfg["head_dim"]), int(vit_cfg["spatial_merge_size"]), float(vit_cfg["layer_norm_eps"])
-    wd = params["model.visual.patch_embed.proj.weight"].dtype
-    hidden = F.linear(patches_batch.to(wd), params["model.visual.patch_embed.proj.weight"].reshape(dim, -1), params["model.visual.patch_embed.proj.bias"].to(wd))
-    hidden = hidden + interpolate_pos_embed_2d(params["model.visual.pos_embed.weight"], grid_h, grid_w, merge, int(vit_cfg["num_grid_per_side"])).unsqueeze(0)
-    cos, sin = build_vit_rope_2d(grid_h, grid_w, merge, dh, float(vit_cfg["rope_theta"]), hidden.device)
+    cos, sin = build_vit_rope_2d(grid_h, grid_w, merge, dh, float(vit_cfg["rope_theta"]), patches_batch.device)
     cos4, sin4 = cos.view(1, 1, n_p, dh), sin.view(1, 1, n_p, dh)
-    for bi in range(int(vit_cfg["depth"])):
+    outer_g = torch.is_grad_enabled()
+    with torch.set_grad_enabled(outer_g and freeze_upto <= 0):
+        wd = params["model.visual.patch_embed.proj.weight"].dtype
+        hidden = F.linear(patches_batch.to(wd), params["model.visual.patch_embed.proj.weight"].reshape(dim, -1), params["model.visual.patch_embed.proj.bias"].to(wd))
+        hidden = hidden + interpolate_pos_embed_2d(params["model.visual.pos_embed.weight"], grid_h, grid_w, merge, int(vit_cfg["num_grid_per_side"])).unsqueeze(0)
+    for bi in range(int(vit_cfg["depth"]) if num_blocks is None else min(int(vit_cfg["depth"]), int(num_blocks))):
         b = f"model.visual.blocks.{bi}"
-        x = F.layer_norm(hidden.float(), (dim,), params[f"{b}.norm1.weight"], params[f"{b}.norm1.bias"], eps).to(wd)
-        qkv = F.linear(x, params[f"{b}.attn.qkv.weight"], params[f"{b}.attn.qkv.bias"].to(wd)).view(bsz, n_p, 3, heads, dh).permute(2, 0, 3, 1, 4)
-        attn = F.scaled_dot_product_attention(_apply_rope_half(qkv[0], cos4, sin4), _apply_rope_half(qkv[1], cos4, sin4), qkv[2], is_causal=False)
-        hidden = hidden + F.linear(attn.transpose(1, 2).contiguous().view(bsz, n_p, dim), params[f"{b}.attn.proj.weight"], params[f"{b}.attn.proj.bias"].to(wd))
-        x2 = F.layer_norm(hidden.float(), (dim,), params[f"{b}.norm2.weight"], params[f"{b}.norm2.bias"], eps).to(wd)
-        m = F.gelu(F.linear(x2, params[f"{b}.mlp.linear_fc1.weight"], params[f"{b}.mlp.linear_fc1.bias"].to(wd)), approximate="tanh")
-        hidden = hidden + F.linear(m, params[f"{b}.mlp.linear_fc2.weight"], params[f"{b}.mlp.linear_fc2.bias"].to(wd))
-    normed = F.layer_norm(hidden.float(), (dim,), params["model.visual.merger.norm.weight"], params["model.visual.merger.norm.bias"], eps).to(wd)
+        w_dt = params[f"{b}.attn.qkv.weight"].dtype
+        with torch.set_grad_enabled(outer_g and bi >= freeze_upto):
+            h_in = hidden.to(w_dt)
+            x = F.layer_norm(h_in.float(), (dim,), params[f"{b}.norm1.weight"].float(), params[f"{b}.norm1.bias"].float(), eps).to(w_dt)
+            qkv = F.linear(x, params[f"{b}.attn.qkv.weight"], params[f"{b}.attn.qkv.bias"].to(w_dt)).view(bsz, n_p, 3, heads, dh).permute(2, 0, 3, 1, 4)
+            attn = F.scaled_dot_product_attention(_apply_rope_half(qkv[0], cos4, sin4), _apply_rope_half(qkv[1], cos4, sin4), qkv[2], is_causal=False)
+            h_in = h_in + F.linear(attn.transpose(1, 2).contiguous().view(bsz, n_p, dim), params[f"{b}.attn.proj.weight"], params[f"{b}.attn.proj.bias"].to(w_dt))
+            x2 = F.layer_norm(h_in.float(), (dim,), params[f"{b}.norm2.weight"].float(), params[f"{b}.norm2.bias"].float(), eps).to(w_dt)
+            m = F.gelu(F.linear(x2, params[f"{b}.mlp.linear_fc1.weight"], params[f"{b}.mlp.linear_fc1.bias"].to(w_dt)), approximate="tanh")
+            hidden = h_in + F.linear(m, params[f"{b}.mlp.linear_fc2.weight"], params[f"{b}.mlp.linear_fc2.bias"].to(w_dt))
+    return hidden
+
+
+def forward_anyres_vit_merger(hidden: torch.Tensor, params: Mapping[str, torch.Tensor], vit_cfg: Mapping[str, Any]) -> torch.Tensor:
+    """Run 2x2 Pixel-Shuffle PatchMerger (`norm -> linear_fc1 -> exact GELU -> linear_fc2`) -> `[B, N/4, out_hidden]`."""
+    bsz, n_p, dim = hidden.shape
+    merge, eps = int(vit_cfg["spatial_merge_size"]), float(vit_cfg["layer_norm_eps"])
+    wd = params["model.visual.merger.linear_fc1.weight"].dtype
+    normed = F.layer_norm(hidden.float(), (dim,), params["model.visual.merger.norm.weight"].float(), params["model.visual.merger.norm.bias"].float(), eps).to(wd)
     mg = F.gelu(F.linear(normed.reshape(bsz, n_p // (merge * merge), int(vit_cfg["merge_dim"])), params["model.visual.merger.linear_fc1.weight"], params["model.visual.merger.linear_fc1.bias"].to(wd)), approximate="none")
     return F.linear(mg, params["model.visual.merger.linear_fc2.weight"], params["model.visual.merger.linear_fc2.bias"].to(wd))
+
+
+def forward_anyres_vit_batch(
+    patches_batch: torch.Tensor, grid_h: int, grid_w: int, params: Mapping[str, torch.Tensor], vit_cfg: Mapping[str, Any], *, freeze_upto: int = 0
+) -> torch.Tensor:
+    """Run batched AnyRes ViT + 2x2 Pixel-Shuffle PatchMerger -> `[B, N/4, out_hidden]`."""
+    return forward_anyres_vit_merger(forward_anyres_vit_blocks(patches_batch, grid_h, grid_w, params, vit_cfg, freeze_upto=freeze_upto), params, vit_cfg)
 
 
 def encode_anyres_screen(
@@ -235,11 +255,8 @@ def encode_anyres_screen(
     tiles = plan_anyres_tiles(w, h, vit_cfg, include_local_crops=include_local_crops)
     # Transfer uint8 compactly over PCIe first, then normalize directly on GPU (zero CPU-GPU sync stall)
     arr_dev = arr.to(device=dev)
-    img_chw = arr_dev.permute(2, 0, 1).unsqueeze(0).to(dtype=dtype)
-    if arr.dtype == torch.uint8:
-        img_chw = img_chw.mul(1.0 / 127.5).sub(1.0)
-    else:
-        img_chw = img_chw.sub(0.5).mul(2.0)
+    img_chw = arr_dev.permute(2, 0, 1).unsqueeze(0).to(dtype=torch.float32)
+    img_chw = img_chw.mul(1.0 / 127.5).sub(1.0) if arr.dtype == torch.uint8 else img_chw.sub(0.5).mul(2.0)
     groups: dict[tuple[int, int], list[dict[str, Any]]] = {}
     for t in tiles:
         groups.setdefault((t["target_h"], t["target_w"]), []).append(t)
@@ -250,7 +267,8 @@ def encode_anyres_screen(
             for t in grp:
                 x1, y1, x2, y2 = t["px_bbox"]
                 c = img_chw[:, :, y1:y2, x1:x2]
-                crops.append(c if (c.shape[2] == th and c.shape[3] == tw) else F.interpolate(c, size=(th, tw), mode="bilinear", align_corners=False))
+                c = c if (c.shape[2] == th and c.shape[3] == tw) else F.interpolate(c, size=(th, tw), mode="bilinear", align_corners=False, antialias=True)
+                crops.append(c.to(dtype=dtype))
             emb = forward_anyres_vit_batch(extract_merged_patches_tensor(torch.cat(crops, dim=0), vit_cfg), th // int(vit_cfg["patch_size"]), tw // int(vit_cfg["patch_size"]), params, vit_cfg)
             for idx, t in enumerate(grp):
                 per_tile[t["tile_id"]] = emb[idx]
