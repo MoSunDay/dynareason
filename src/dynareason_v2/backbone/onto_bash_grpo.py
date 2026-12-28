@@ -99,12 +99,12 @@ def train_onto_bash_grpo_shard(
     clip_eps: float = 0.20,
     rollout_temp: float = 0.0,
     seed: int = 20261102,
-    device: str = "cuda:0",
+    device: str = "cuda:0", tier: str = "fast",
 ) -> dict[str, Any]:
     """Single-GPU zero-NCCL GRPO worker for mid-session .dkwp v2 hot-swap + pure-Bash retention."""
     t0 = time.monotonic()
     dev = torch.device(device)
-    cfg = make_core_v3_config("fast", vision_enabled=False)
+    cfg = make_core_v3_config(tier, vision_enabled=False)
     tok = Tokenizer.from_file(str(tokenizer_json))
     ref_flat = torch.load(base_ckpt, map_location="cpu", weights_only=False).get("model")
     ref_params = init_core_v3_params(cfg, seed=0, dtype=torch.bfloat16, device=dev)
@@ -253,12 +253,12 @@ def run_3shard_onto_bash_grpo(
     merge_existing_shards: bool = False,
     resume_ckpt: Path | None = None,
     seed: int = 20261102,
-    device: str = "cuda:0",
+    device: str = "cuda:0", tier: str = "fast",
 ) -> dict[str, Any]:
     """Full 11-2 pipeline: xianmeng-42 RO audit, BEFORE eval, 3-shard zero-NCCL GRPO, .dkwp v2 weight-plane & dual gates."""
     t0 = time.monotonic()
     dev = torch.device(device)
-    cfg = make_core_v3_config("fast", vision_enabled=False)
+    cfg = make_core_v3_config(tier, vision_enabled=False)
     tok = Tokenizer.from_file(str(tokenizer_json))
     server_url = os.environ.get("OPENCODER_SERVER_URL", "http://127.0.0.1:8091")
     xm_before = audit_readonly_xianmeng_snapshot(server=server_url, env_name="xianmeng-42")
@@ -292,7 +292,7 @@ def run_3shard_onto_bash_grpo(
                 blob = torch.load(sp_i, map_location="cpu", weights_only=False)
                 shard_logs.append(blob["stats"]); w_lora = blob["lora"]
             else:
-                res = train_onto_bash_grpo_shard(base_ckpt=base_ckpt, orlm_export_dir=orlm_export_dir, tokenizer_json=tokenizer_json, out_dir=out_dir, shard_id=sid, num_shards=num_shards, cur_flat_cpu=cur_flat, round_idx=r_idx, onto_tasks_per_shard=onto_tasks_per_shard, bash_retain_per_shard=bash_retain_per_shard, batch_tasks=batch_tasks, lr=r_lr, kl_beta=kl_beta, start_layer=start_layer, rollout_temp=rollout_temp, seed=seed, device=device)
+                res = train_onto_bash_grpo_shard(base_ckpt=base_ckpt, orlm_export_dir=orlm_export_dir, tokenizer_json=tokenizer_json, out_dir=out_dir, shard_id=sid, num_shards=num_shards, cur_flat_cpu=cur_flat, round_idx=r_idx, onto_tasks_per_shard=onto_tasks_per_shard, bash_retain_per_shard=bash_retain_per_shard, batch_tasks=batch_tasks, lr=r_lr, kl_beta=kl_beta, start_layer=start_layer, rollout_temp=rollout_temp, seed=seed, device=device, tier=tier)
                 shard_logs.append(res["stats"]); w_lora = torch.load(res["shard_path"], map_location="cpu", weights_only=False)["lora"]
             worker_flats.append(merge_lora_into_flat_state(cur_flat, w_lora, alpha=64.0, rank=32))
         cur_flat, _, m_stats = diloco_outer_merge(cur_flat, worker_flats, outer_lr=1.0, outer_momentum=None, nesterov_mu=0.0)
@@ -314,7 +314,7 @@ def run_3shard_onto_bash_grpo(
 
     # Export clean ORLM directory inside stage4_onto_bash_grpo_350m/orlm_export (10-3 export stays untouched!)
     stage4_export = out_dir / "orlm_export"
-    exp_manifest = export_frozen_core_v3_for_orlm(source_ckpt=stage4_onto_ckpt, out_dir=stage4_export)
+    exp_manifest = export_frozen_core_v3_for_orlm(source_ckpt=stage4_onto_ckpt, out_dir=stage4_export, tier=tier, hook_layers=(20, 21, 22, 23) if tier == "main" else (12, 13, 14, 15))
     wp_report, dkwp_readouts = fit_and_verify_dkwp_v2_weight_plane(
         stage4_export, onto_eval_tasks, save_seq_h_phi_path=out_dir / "seq_h_phi_stage4.pt", seed=20261102, device=device,
     )

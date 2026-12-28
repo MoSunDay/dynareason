@@ -131,6 +131,7 @@ def forward_ontology_moe_hook(
     top_k: int = 2,
     abstain_threshold: float = 0.0,
     fact_gate_floor: float = 0.0,
+    pinned_turn_weight: bool = False,
     tier2_state: Mapping[str, Any] | None = None,
 ) -> tuple[torch.Tensor, dict[str, Any]]:
     """Combine frozen base FFN with external Hybrid Ontology-MoE (E_rule + E_fact) and optional Tier-2.
@@ -150,14 +151,16 @@ def forward_ontology_moe_hook(
         top_k=top_k,
         abstain_threshold=abstain_threshold,
     )
-    has_active = route["topk_weights"].numel() > 0 and bool((route["topk_weights"] > 0.0).any().item())
+    if pinned_turn_weight and len(shard_list) > 0:
+        eff_idx = torch.zeros((h.shape[0], h.shape[1], 1), device=h.device, dtype=torch.long)
+        eff_w = torch.ones((h.shape[0], h.shape[1], 1), device=h.device, dtype=torch.float32)
+        has_active = True
+    else:
+        eff_idx, eff_w = route["topk_indices"], route["topk_weights"]
+        has_active = eff_w.numel() > 0 and bool((eff_w > 0.0).any().item())
     if has_active:
-        rule_delta = forward_rule_experts_sparse(
-            h, route["topk_indices"], route["topk_weights"], shard_list, layer_idx=layer_idx
-        )
-        fact_delta = forward_fact_experts_sparse(
-            h, layer_params["fact_query"], route["topk_indices"], route["topk_weights"], shard_list, gate_floor=fact_gate_floor
-        )
+        rule_delta = forward_rule_experts_sparse(h, eff_idx, eff_w, shard_list, layer_idx=layer_idx)
+        fact_delta = forward_fact_experts_sparse(h, layer_params["fact_query"], eff_idx, eff_w, shard_list, gate_floor=fact_gate_floor)
         gamma = torch.tanh(layer_params["gamma"].to(device=h.device, dtype=torch.float32))
         onto_delta = gamma * (rule_delta + fact_delta)
     else:

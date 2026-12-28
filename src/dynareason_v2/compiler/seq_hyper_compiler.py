@@ -149,7 +149,7 @@ def encode_seq_shard_features(
 
         s_vec = _mean_token_embed(subj, tokenize_fn, ew)
         r_vec = _mean_token_embed(rel, tokenize_fn, ew)
-        entity_sem_vecs.append(F.normalize(0.85 * s_vec + 0.15 * r_vec, dim=0, eps=1e-8))
+        entity_sem_vecs.append(F.normalize(0.95 * s_vec + 0.05 * r_vec, dim=0, eps=1e-8))
         zero_v = torch.zeros(d_model, device=dev, dtype=torch.float32)
 
         # Single no-grad forward pass over canonical triple "{subj} {rel} =" + val_ids[:-1] (zero prompt leakage!)
@@ -173,7 +173,7 @@ def encode_seq_shard_features(
         subj_vecs, rel_vecs, prev_vecs, ctx_vecs, next_vecs = [zero_v], [zero_v], [zero_v], [zero_v], [zero_v]
         step_ids, is_bos, fact_mask_vals = [0], [True], [0]
 
-    sem_anchor = F.normalize(ctx_vecs[0].float(), dim=0, eps=1e-8) if (use_ctx and ctx_vecs) else (F.normalize(torch.stack(entity_sem_vecs, dim=0).mean(dim=0), dim=0, eps=1e-8) if entity_sem_vecs else _mean_token_embed(rule_summary, tokenize_fn, ew))
+    sem_anchor = F.normalize(torch.stack(entity_sem_vecs, dim=0).mean(dim=0), dim=0, eps=1e-8) if entity_sem_vecs else (F.normalize(ctx_vecs[0].float(), dim=0, eps=1e-8) if (use_ctx and ctx_vecs) else _mean_token_embed(rule_summary, tokenize_fn, ew))
     joined = " | ".join(text_chunks)
     return {
         "shard_id": shard_id,

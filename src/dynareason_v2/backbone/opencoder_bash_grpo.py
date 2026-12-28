@@ -99,11 +99,12 @@ def train_bash_grpo_shard(
     clip_eps: float = 0.20,
     seed: int = 20261101,
     device: str = "cuda:0",
+    tier: str = "fast",
 ) -> dict[str, Any]:
     """Single-GPU zero-NCCL mini-batch GRPO worker with full-depth LoRA-FA, turn-level credit & k3 KL."""
     t0 = time.monotonic()
     dev = torch.device(device)
-    cfg = make_core_v3_config("fast", vision_enabled=False)
+    cfg = make_core_v3_config(tier, vision_enabled=False)
     tok = Tokenizer.from_file(str(tokenizer_json))
     ref_flat = torch.load(base_ckpt, map_location="cpu", weights_only=False).get("model")
     ref_params = init_core_v3_params(cfg, seed=0, dtype=torch.bfloat16, device=dev)
@@ -235,11 +236,12 @@ def run_3shard_diloco_bash_grpo(
     kl_beta: float = 0.04,
     seed: int = 20261101,
     device: str = "cuda:0",
+    tier: str = "fast",
 ) -> dict[str, Any]:
     """Run full 11-1 pipeline: escape audit, baseline eval, multi-round 3-shard zero-NCCL mini-batch GRPO & post-eval."""
     t0 = time.monotonic()
     dev = torch.device(device)
-    cfg = make_core_v3_config("fast", vision_enabled=False)
+    cfg = make_core_v3_config(tier, vision_enabled=False)
     tok = Tokenizer.from_file(str(tokenizer_json))
     eval_tasks = build_grpo_task_pool(split="eval", seed=seed)
 
@@ -268,7 +270,7 @@ def run_3shard_diloco_bash_grpo(
                 out_dir=out_dir, shard_id=sid, num_shards=num_shards, cur_flat_cpu=cur_flat,
                 round_idx=r_idx, focus_templates=(focus_tpls or None), train_tasks_per_shard=train_tasks_per_shard,
                 batch_tasks=batch_tasks, rank=rank, alpha=alpha, start_layer=start_layer, lr=r_lr, kl_beta=kl_beta,
-                seed=seed, device=device,
+                seed=seed, device=device, tier=tier,
             )
             shard_logs.append(res["stats"])
             w_lora = torch.load(res["shard_path"], map_location="cpu", weights_only=False)["lora"]

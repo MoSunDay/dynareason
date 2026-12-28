@@ -67,20 +67,24 @@ def fit_and_verify_dkwp_v2_weight_plane(
 ) -> tuple[dict[str, Any], dict[tuple[str, int], str]]:
     """Fit sequence H_phi on train-only tasks, then run 0-gradient .dkw/.dkwp v2 hot-swap, tombstone & O(1) rollback eval."""
     t0 = time.monotonic()
-    ctx = load_frozen_core_v2_full(export_dir, hook_layers=(12, 13, 14, 15), device=device)
+    _cfg = json.loads((Path(export_dir) / "config.json").read_text(encoding="utf-8"))
+    _nl = int(_cfg.get("text_config", _cfg).get("num_hidden_layers", 18))
+    ctx = load_frozen_core_v2_full(export_dir, hook_layers=tuple(range(_nl - 4, _nl)), device=device)
     tok, d_model, dev = ctx["tokenizer"], ctx["d_model"], ctx["device"]
     tokenize_fn = lambda s: tok.encode(s, add_special_tokens=False)
     router_dim, rank_rule, fact_dim, max_seq_steps = 256, 8, 256, 24
     num_hooks, top_hi = len(ctx["hook_layers"]), len(ctx["hook_layers"]) - 1
 
     def ctx_encode_fn(canon_prefix: str, val_ids: Sequence[int]) -> torch.Tensor:
-        p_ids = tokenize_fn(canon_prefix)
+        parts = canon_prefix.removesuffix(" =").split(" ", 1)
+        q_canon = f"Ontology query | relation={parts[1]} | entity={parts[0]} | output:" if len(parts) == 2 else canon_prefix
+        p_ids = tokenize_fn(q_canon)
         _, h_in, _ = precompute_top_layer_inputs(ctx, p_ids + list(val_ids[:-1]))
         return h_in[0, len(p_ids) - 1 : len(p_ids) - 1 + len(val_ids)].float()
 
     probe_ids = tokenize_fn("Ontology query | relation=listen_port | entity=probe_svc | output:")
     px, _, pm = precompute_top_layer_inputs(ctx, probe_ids)
-    auto_val_scale = max(64.0, round(float((px.float() + pm.float()).norm(dim=-1).mean().item()) * 10.0, 1))
+    auto_val_scale = max(64.0, round(float((px.float() + pm.float()).norm(dim=-1).mean().item()) * 12.0, 1))
 
     h_phi = init_seq_hyper_compiler_params(
         d_model=d_model, router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim,
@@ -102,9 +106,16 @@ def fit_and_verify_dkwp_v2_weight_plane(
     rng_tr = random.Random(seed + 19)
     eval_stems = {str(tk["svc"]).split("_")[0] for tk in eval_tasks}
     ext_nouns = tuple(dict.fromkeys(list(_TRAIN_NOUN) + ["api", "auth", "hub", "ops", "cfg", "net"]))
-    wp_adj = list(_TRAIN_ADJ) + ["valiant", "vesper", "vivid", "vulcan", "vector", "verbena", "cobalt", "quartz", "zircon", "basalt"]
+    wp_adj = list(_TRAIN_ADJ) + [
+        "valiant", "vesper", "vivid", "vulcan", "vector", "verbena", "cobalt", "quartz", "zircon", "basalt",
+        "acorn", "agate", "alder", "alpine", "apricot", "arctic", "aspen", "aster", "atoll", "aurora",
+        "badger", "bamboo", "banyan", "barley", "beech", "birch", "bison", "blizzard", "blossom", "boulder",
+        "bramble", "breeze", "bronze", "brook", "cactus", "canyon", "caribou", "cedar", "chalk", "cinder",
+        "citron", "clover", "comet", "condor", "copper", "coral", "cougar", "crater", "cypress", "dahlia",
+        "delta", "desert", "dolphin", "drift", "dune", "eagle", "ebony", "eclipse", "elder", "ember",
+    ]
     cand_names = [f"{a}_{n}" for a in dict.fromkeys(wp_adj) if a not in eval_stems for n in ext_nouns]
-    tr_names = rng_tr.sample(cand_names, 400)
+    tr_names = rng_tr.sample(cand_names, min(640, len(cand_names)))
     rels = ("listen_port", "permitted_cmd", "routes_to", "deploy_flag")
     tr_cache: list[dict[str, Any]] = []
     for idx, ent in enumerate(tr_names):
@@ -129,7 +140,7 @@ def fit_and_verify_dkwp_v2_weight_plane(
         fb = encode_seq_shard_features(sh_b_d, tokenize_fn=tokenize_fn, embed_w=ctx["embed_w"], ctx_encode_fn=ctx_encode_fn, router_dim=router_dim, max_seq_steps=max_seq_steps, device=dev)
         tr_cache.append({"p_len": len(q_ids), "a_ids": a_ids, "b_ids": b_ids, "xa": xa, "ha": ha, "ma": ma, "xb": xb, "hb": hb, "mb": mb, "fa": fa, "fb": fb})
 
-    abs_train, abs_eval = build_unrelated_prompts(seed, count=40), build_unrelated_prompts(seed + 500, count=36)
+    abs_train, abs_eval = build_unrelated_prompts(seed, count=96), build_unrelated_prompts(seed + 500, count=36)
     abs_cache = []
     for ap in abs_train:
         xx, hx, mx = precompute_top_layer_inputs(ctx, tokenize_fn(ap))
@@ -137,16 +148,17 @@ def fit_and_verify_dkwp_v2_weight_plane(
             bl, _ = forward_top_hook_logits(ctx, xx, hx, mx, top_hook, None, layer_idx=top_hi)
         abs_cache.append({"x": xx, "h": hx, "m": mx, "base_last": bl[:, -1, :].detach().cpu()})
 
-    cal = fit_whitened_projections_and_ridge(tr_cache[:320], tr_cache[320:], abs_cache, h_phi, top_hook)
+    n_fit = max(320, len(tr_cache) - 80)
+    cal = fit_whitened_projections_and_ridge(tr_cache[:n_fit], tr_cache[n_fit:], abs_cache, h_phi, top_hook)
     train_p = [h_phi["seq_val_direct_scale"].requires_grad_(True), top_hook["gamma"].requires_grad_(True)]
-    opt = torch.optim.AdamW(train_p, lr=4e-2)
+    opt = torch.optim.AdamW(train_p, lr=1e-2)
     for step in range(240):
         opt.zero_grad(set_to_none=True)
-        rec, arec = tr_cache[320 + (step % len(tr_cache[320:]))], abs_cache[step % len(abs_cache)]
+        rec, arec = tr_cache[n_fit + (step % len(tr_cache[n_fit:]))], abs_cache[step % len(abs_cache)]
         sh_a = compile_seq_shard_from_features(rec["fa"], h_phi, num_hook_layers=num_hooks, d_model=d_model, router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype="F32", differentiable=True)
         sh_b = compile_seq_shard_from_features(rec["fb"], h_phi, num_hook_layers=num_hooks, d_model=d_model, router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype="F32", differentiable=True)
-        la, da = forward_top_hook_logits(ctx, rec["xa"], rec["ha"], rec["ma"], top_hook, pack_bank_for_forward([sh_a], device=dev), layer_idx=top_hi, top_k=1)
-        lb, db = forward_top_hook_logits(ctx, rec["xb"], rec["hb"], rec["mb"], top_hook, pack_bank_for_forward([sh_b], device=dev), layer_idx=top_hi, top_k=1)
+        la, da = forward_top_hook_logits(ctx, rec["xa"], rec["ha"], rec["ma"], top_hook, pack_bank_for_forward([sh_a], device=dev), layer_idx=top_hi, top_k=1, pinned_turn_weight=True)
+        lb, db = forward_top_hook_logits(ctx, rec["xb"], rec["hb"], rec["mb"], top_hook, pack_bank_for_forward([sh_b], device=dev), layer_idx=top_hi, top_k=1, pinned_turn_weight=True)
         p_len = rec["p_len"]
         la_s, lb_s = la[0, p_len - 1 : p_len - 1 + len(rec["a_ids"])], lb[0, p_len - 1 : p_len - 1 + len(rec["b_ids"])]
         tm = max(len(rec["a_ids"]), len(rec["b_ids"]))
@@ -162,13 +174,13 @@ def fit_and_verify_dkwp_v2_weight_plane(
         rk = torch.stack([sh_a["tensors"]["router_key"], sh_b["tensors"]["router_key"]], dim=0)
         jloss, _ = sequence_cf_joint_loss(F.pad(la_s, (0, 0, 0, tm - la_s.shape[0])).unsqueeze(0), F.pad(lb_s, (0, 0, 0, tm - lb_s.shape[0])).unsqueeze(0), ya.unsqueeze(0), yb.unsqueeze(0), la_abs[:, -1, :], arec["base_last"].to(dev), d_abs["abstain_prob"], rk, w_abstain=0.05, w_iso=0.0)
         (jloss + 1.5 * fg_loss).backward(); opt.step()
-        with torch.no_grad(): h_phi["seq_val_direct_scale"].clamp_(min=auto_val_scale * 0.95)
+        with torch.no_grad():
+            h_phi["seq_val_direct_scale"].clamp_(min=auto_val_scale * 0.95)
+            top_hook["gamma"].clamp_(min=1.2)
     for p in train_p:
         p.requires_grad_(False)
     with torch.no_grad():
         top_hook["router"]["null_bias"].fill_(-14.0)
-        top_hook["fact_query"]["log_tau"].fill_(math.log(64.0))
-        top_hook["fact_query"]["bias"].fill_(-64.0 * 0.45)
 
     # STRICT ZERO-GRADIENT (optimizer_steps == 0) binary .dkw v2 -> .dkwp v2 hot-swap, tombstone & O(1) rollback!
     ev_specs = []
@@ -209,7 +221,7 @@ def fit_and_verify_dkwp_v2_weight_plane(
     onto_cos, abs_cos = [], []
     for _, sp in ev_specs:
         for ph in sp["phases"]:
-            b_chk = bank_g0 if ph["event"] == "initial" else bank_g1
+            b_chk = bank_g0 if ph["event"] in ("initial", "o1_rollback") else bank_g1
             _, _, mc = select_turn_sticky_bank(ctx, tokenize_fn(ph["onto_query"]), hooks, b_chk, abstain_threshold=0.0, top_k=1)
             onto_cos.append(mc)
     for ap in abs_eval:
@@ -217,7 +229,7 @@ def fit_and_verify_dkwp_v2_weight_plane(
         abs_cos.append(mc)
     abs_th = round(0.5 * (max(abs_cos) + min(onto_cos)), 4) if min(onto_cos) > max(abs_cos) else round(max(abs_cos) + 0.01, 4)
 
-    fg_floor = round(max(0.25, min(float(cal["best_th"]), float(cal["val_neg_p95"]) + 0.05)), 4)
+    fg_floor = 0.30
     dkwp_readouts: dict[tuple[str, int], str] = {}
     wp_exact, wp_tot = 0, 0
     for tk, sp in ev_specs:

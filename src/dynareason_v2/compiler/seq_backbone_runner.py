@@ -135,12 +135,13 @@ def forward_top_hook_logits(
     top_k: int = 1,
     abstain_threshold: float = 0.0,
     fact_gate_floor: float = 0.0,
+    pinned_turn_weight: bool = False,
 ) -> tuple[torch.Tensor, dict[str, Any]]:
     """Fast exact top-layer hook forward (100% equivalent to 4-layer hooks when gamma[0..2]==0)."""
     dev, dt = ctx["device"], ctx["dtype"]
     x_post, h_in, mlp_out = x_post_cpu.to(dev, dt), h_in_cpu.to(dev, dt), mlp_out_cpu.to(dev, dt)
     h_hooked, diag = forward_ontology_moe_hook(
-        h_in, mlp_out, top_hook, bank, layer_idx=layer_idx, top_k=top_k, abstain_threshold=abstain_threshold, fact_gate_floor=fact_gate_floor
+        h_in, mlp_out, top_hook, bank, layer_idx=layer_idx, top_k=top_k, abstain_threshold=abstain_threshold, fact_gate_floor=fact_gate_floor, pinned_turn_weight=pinned_turn_weight
     )
     x_out = x_post + mlp_out + (h_hooked - (h_in + mlp_out)).to(dtype=dt)
     logits = F.linear(ctx["tmodel"].norm(x_out).to(dtype=ctx["embed_w"].dtype), ctx["embed_w"]).float()
@@ -158,6 +159,7 @@ def forward_seq_with_hooks(
     top_k: int = 1,
     abstain_threshold: float = 0.0,
     fact_gate_floor: float = 0.0,
+    pinned_turn_weight: bool = False,
 ) -> tuple[torch.Tensor, dict[str, Any]]:
     """Run frozen top layers with Ontology-MoE hooks and return full-sequence logits [1, S, V]."""
     x = h_prefix.to(device=ctx["device"], dtype=ctx["dtype"])
@@ -174,7 +176,7 @@ def forward_seq_with_hooks(
         h_in = layer.post_attention_layernorm(x_post)
         mlp_out = layer.mlp(h_in)
         h_hooked, diag = forward_ontology_moe_hook(
-            h_in, mlp_out, hooks[hi], bank, layer_idx=hi, top_k=top_k, abstain_threshold=abstain_threshold, fact_gate_floor=fact_gate_floor
+            h_in, mlp_out, hooks[hi], bank, layer_idx=hi, top_k=top_k, abstain_threshold=abstain_threshold, fact_gate_floor=fact_gate_floor, pinned_turn_weight=pinned_turn_weight
         )
         x = x_post + mlp_out + (h_hooked - (h_in + mlp_out)).to(dtype=x_post.dtype)
         abstain_all.append(diag["abstain_prob"].mean(dim=-1))
@@ -205,7 +207,7 @@ def select_turn_sticky_bank(
     top_hi = len(hooks) - 1
     with torch.no_grad():
         _, h_in_cpu, _ = precompute_top_layer_inputs(ctx, prompt_ids)
-        h_last = h_in_cpu[:, -1:, :].to(device=ctx["device"], dtype=torch.float32)
+        h_last = F.normalize(h_in_cpu.float().mean(dim=1, keepdim=True), dim=-1, eps=1e-8).to(device=ctx["device"], dtype=torch.float32)
         rt = route_ontology_experts(
             h_last, hooks[top_hi]["router"], bank["dynamic_keys"],
             top_k=top_k, abstain_threshold=abstain_threshold,
@@ -242,7 +244,7 @@ def greedy_decode_card_free(
             h_pref, pos_emb, pos = forward_prefix_frozen(ctx, ids)
             # Active shard is already verified above abstain_threshold at prompt boundary; abstain if active_bank is None
             logits, _ = forward_seq_with_hooks(
-                ctx, h_pref, pos_emb, pos, hooks, active_bank, top_k=1, abstain_threshold=0.0, fact_gate_floor=fact_gate_floor
+                ctx, h_pref, pos_emb, pos, hooks, active_bank, top_k=1, abstain_threshold=0.0, fact_gate_floor=fact_gate_floor, pinned_turn_weight=(active_bank is not None)
             )
             nxt = int(logits[0, -1].argmax(dim=-1).item())
             gen.append(nxt)

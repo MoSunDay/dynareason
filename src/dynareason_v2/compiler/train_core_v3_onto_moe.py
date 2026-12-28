@@ -99,9 +99,11 @@ def _promote_core_v3_artifact_names(onto_dir: Path) -> dict[str, Any]:
     manifest["schema_version"] = "dynareason-core-v3-onto-moe-v1"
     manifest["h_phi_file"] = new_h.name
     manifest["hooks_file"] = new_k.name
-    p05 = float(manifest.get("train_summary", {}).get("calibration", {}).get("onto_min_layer_cos_p05", 0.0))
-    if p05 >= 0.42 and float(manifest.get("abstain_threshold", 0.0)) < 0.40:
-        manifest["abstain_threshold"] = round(min(0.42, max(0.40, p05 - 0.03)), 4)
+    cal = manifest.get("train_summary", {}).get("calibration", {})
+    o_min = float(cal.get("onto_min_layer_cos_min", 0.0))
+    a_max = float(cal.get("abs_all_tok_cos_max", 0.0))
+    if o_min > a_max + 0.10:
+        manifest["abstain_threshold"] = round(max(a_max + 0.08, min(0.32, 0.5 * (o_min + a_max))), 4)
     man_p.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return manifest
 
@@ -124,6 +126,7 @@ def train_core_v3_stage3_onto_moe(
     fact_dim: int = 32,
     hidden_dim: int = 2048,
     skip_prefreeze: bool = False,
+    tier: str = "fast",
     device: str = "cuda:0",
     seed: int = 20261003,
 ) -> dict[str, Any]:
@@ -145,7 +148,7 @@ def train_core_v3_stage3_onto_moe(
 
     # 1) Permanently freeze Core-v3 into ORLM export directory & lock core_v3_sha256
     core_man = export_frozen_core_v3_for_orlm(
-        source_ckpt=freeze_src, tokenizer_dir=tokenizer_dir, out_dir=edir, hook_layers=eff_hooks,
+        source_ckpt=freeze_src, tokenizer_dir=tokenizer_dir, out_dir=edir, tier=tier, hook_layers=eff_hooks,
     )
     immut_pre = verify_orlm_core_immutability(edir)
     if not immut_pre["core_immutable"]:

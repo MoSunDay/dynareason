@@ -4,6 +4,24 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Parse optional --profile {fast_350m,main_450m}
+PROFILE=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --profile) PROFILE="${2:-}"; shift 2 ;;
+    --profile=*) PROFILE="${1#*=}"; shift ;;
+    *) shift ;;
+  esac
+done
+if [[ "${PROFILE}" == "main_450m" ]]; then
+  TIER="${TIER:-main}"
+  SHARDS_DIR="${SHARDS_DIR:-${REPO_ROOT}/artifacts/core_v3_main/pretrain_shards}"
+  WORK_DIR="${WORK_DIR:-${REPO_ROOT}/artifacts/core_v3_main/diloco_run_main}"
+  SEQ_LEN="${SEQ_LEN:-1024}"
+elif [[ "${PROFILE}" == "fast_350m" ]]; then
+  TIER="${TIER:-fast}"
+fi
+
 PYTHON_BIN="${PYTHON_BIN:-${REPO_ROOT}/.venv/bin/python}"
 TIER="${TIER:-fast}"
 GPU_IDS="${GPU_IDS:-0,1,2}"

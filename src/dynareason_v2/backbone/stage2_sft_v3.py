@@ -114,8 +114,10 @@ def evaluate_masked_val_loss(
     return {"val_loss": round(ml, 6), "val_ppl": round(math.exp(min(ml, 20.0)), 4), "val_asst_tokens": tot_toks}
 
 
-def _collect_trainable_tensors(params: Mapping[str, Any]) -> list[torch.Tensor]:
-    ts = [params["embed_tokens.weight"], params["norm.weight"], *[v for lw in params["layers"] for v in lw.values()]]
+def _collect_trainable_tensors(params: Mapping[str, Any], *, freeze_embed: bool = False) -> list[torch.Tensor]:
+    ts = ([params["norm.weight"]] if freeze_embed else [params["embed_tokens.weight"], params["norm.weight"]]) + [v for lw in params["layers"] for v in lw.values()]
+    if freeze_embed:
+        params["embed_tokens.weight"].requires_grad_(False)
     for t in ts:
         t.requires_grad_(True)
     return ts
@@ -151,7 +153,7 @@ def _train_inner_steps(
         if vt == 0:
             continue
         with torch.amp.autocast(device_type=device.type, dtype=torch.float16, enabled=(device.type == "cuda")):
-            logits = forward_core_v3(x, params, cfg, loop_steps=1)["logits"]
+            logits = forward_core_v3(x, params, cfg, loop_steps=1, use_grad_checkpoint=(cfg["tier"] == "main"))["logits"]
             loss = F.cross_entropy(logits.float().reshape(-1, logits.size(-1)), y.reshape(-1), ignore_index=-100) / float(grad_accum)
         if not torch.isfinite(loss):
             nan_steps += 1
@@ -217,7 +219,7 @@ def run_stage2_sft_annealing(
     *, stage1_ckpt: Path, shards_dir: Path, tokenizer_json: Path, out_dir: Path,
     tier: str = "fast", epochs: int = 2, grad_accum: int = 2, max_seq_len: int = 1536,
     max_lr: float = 1.0e-4, min_lr: float = 1.0e-5, diloco_workers: int = 1, outer_every_steps: int = 200,
-    device: str = "cuda:0", seed: int = 20261002, use_leaf_compile: bool = True,
+    device: str = "cuda:0", seed: int = 20261002, use_leaf_compile: bool = True, freeze_embed: bool = False,
 ) -> dict[str, Any]:
     """Run Stage-2 progressive multi-turn SFT annealing (1-GPU or parallel 3xV100 zero-NCCL DiLoCo H=200)."""
     t0 = time.perf_counter()
@@ -252,7 +254,7 @@ def run_stage2_sft_annealing(
         total_opt = max(1, sum(len(_build_bucketed_batches(all_train, max_seq_len=max_seq_len, rng=random.Random(seed + i), max_turns_filter=mf)) for i, mf in enumerate(epoch_plans)) // grad_accum)
         if use_leaf_compile and dev.type == "cuda":
             set_leaf_compile_active(True)
-        trainable = _collect_trainable_tensors(params)
+        trainable = _collect_trainable_tensors(params, freeze_embed=freeze_embed)
         opt = torch.optim.AdamW(trainable, lr=max_lr, betas=(0.9, 0.95), weight_decay=0.02, fused=(dev.type == "cuda"))
         scaler = torch.amp.GradScaler(dev.type, init_scale=32.0, growth_interval=2000, enabled=(dev.type == "cuda"))
         for ep, max_t in enumerate(epoch_plans, start=1):

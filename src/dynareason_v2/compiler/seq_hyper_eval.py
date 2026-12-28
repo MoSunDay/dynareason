@@ -129,18 +129,20 @@ def run_seq_hyper_compiler_experiment(
     ctx = load_frozen_core_v2_full(model_dir, hook_layers=hook_layers, device=device)
     tok, d_model, dev = ctx["tokenizer"], ctx["d_model"], ctx["device"]
     tokenize_fn = lambda s: tok.encode(s, add_special_tokens=False)
-    router_dim, rank_rule, fact_dim, max_seq_steps = 256, 8, 128, 24
+    router_dim, rank_rule, fact_dim, max_seq_steps = 256, 8, 256, 24
     num_hooks, top_hi = len(ctx["hook_layers"]), len(ctx["hook_layers"]) - 1
 
     def ctx_encode_fn(canon_prefix: str, val_ids: Sequence[int]) -> torch.Tensor:
-        p_ids = tokenize_fn(canon_prefix)
+        parts = canon_prefix.removesuffix(" =").split(" ", 1)
+        q_canon = f"Ontology query | relation={parts[1]} | entity={parts[0]} | output:" if len(parts) == 2 else canon_prefix
+        p_ids = tokenize_fn(q_canon)
         _, h_in, _ = precompute_top_layer_inputs(ctx, p_ids + list(val_ids[:-1]))
         return h_in[0, len(p_ids) - 1 : len(p_ids) - 1 + len(val_ids)].float()
 
     probe_ids = tokenize_fn("Ontology query | relation=listen_port | entity=probe_svc | output:")
     probe_x, _, probe_m = precompute_top_layer_inputs(ctx, probe_ids)
     res_norm = float((probe_x.float() + probe_m.float()).norm(dim=-1).mean().item())
-    auto_val_scale = max(24.0, round(res_norm * 3.5, 1))
+    auto_val_scale = max(64.0, round(res_norm * 12.0, 1))
     h_phi = init_seq_hyper_compiler_params(
         d_model=d_model, router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim,
         num_hook_layers=num_hooks, max_seq_steps=max_seq_steps, seed=seed, device=dev,
@@ -160,9 +162,9 @@ def run_seq_hyper_compiler_experiment(
         for rk in ("rule_basis_gate", "rule_basis_up", "rule_basis_down", "seq_val_w2", "seq_step_k_subj"):
             h_phi[rk].zero_()
 
-    train_eps = build_seq_cf_episodes(split="train", seed=seed, train_count=360)
+    train_eps = build_seq_cf_episodes(split="train", seed=seed, train_count=640)
     eval_eps = build_seq_cf_episodes(split="eval", seed=seed)
-    abs_train = build_unrelated_prompts(seed, count=48)
+    abs_train = build_unrelated_prompts(seed, count=96)
     abs_eval = build_unrelated_prompts(seed + 500, count=24)
 
     tr_cache: list[dict[str, Any]] = []
@@ -182,7 +184,7 @@ def run_seq_hyper_compiler_experiment(
             base_logits, _ = forward_top_hook_logits(ctx, xx, hx, mx, top_hook, None, layer_idx=top_hi)
         abs_cache.append({"x": xx, "h": hx, "m": mx, "base_last": base_logits[:, -1, :].detach().cpu()})
 
-    tr_fit, tr_val = tr_cache[:288], tr_cache[288:]
+    tr_fit, tr_val = tr_cache[:560], tr_cache[560:]
     cal_stats = fit_whitened_projections_and_ridge(tr_fit, tr_val, abs_cache, h_phi, top_hook)
     calibrated_fact_th = cal_stats["best_th"]
 
@@ -200,8 +202,8 @@ def run_seq_hyper_compiler_experiment(
         sh_a = compile_seq_shard_from_features(rec["fa"], h_phi, num_hook_layers=num_hooks, d_model=d_model, router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype="F32", differentiable=True)
         sh_b = compile_seq_shard_from_features(rec["fb"], h_phi, num_hook_layers=num_hooks, d_model=d_model, router_dim=router_dim, rank_rule=rank_rule, fact_dim=fact_dim, weight_dtype="F32", differentiable=True)
         bank_a, bank_b = pack_bank_for_forward([sh_a], device=dev), pack_bank_for_forward([sh_b], device=dev)
-        la_full, da = forward_top_hook_logits(ctx, rec["xa"], rec["ha"], rec["ma"], top_hook, bank_a, layer_idx=top_hi, top_k=1)
-        lb_full, db = forward_top_hook_logits(ctx, rec["xb"], rec["hb"], rec["mb"], top_hook, bank_b, layer_idx=top_hi, top_k=1)
+        la_full, da = forward_top_hook_logits(ctx, rec["xa"], rec["ha"], rec["ma"], top_hook, bank_a, layer_idx=top_hi, top_k=1, pinned_turn_weight=True)
+        lb_full, db = forward_top_hook_logits(ctx, rec["xb"], rec["hb"], rec["mb"], top_hook, bank_b, layer_idx=top_hi, top_k=1, pinned_turn_weight=True)
         p_len = rec["p_len"]
         la_seq, lb_seq = la_full[0, p_len - 1 : p_len - 1 + len(rec["a_ids"])], lb_full[0, p_len - 1 : p_len - 1 + len(rec["b_ids"])]
         t_max = max(len(rec["a_ids"]), len(rec["b_ids"]))
